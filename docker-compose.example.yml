@@ -1,8 +1,13 @@
-version: '3.1'
 services:
   pokerplanning:
     image: ghcr.io/jbridenthal/pokerplanning:master
     container_name: pokerplanningserver
-    ports:
-      - "80:80"
-      - "443:443"
+    environment:
+      ASPNETCORE_HTTP_PORTS: 8080
+    expose:
+      - "8080"
+    networks:
+      - proxy
+networks:
+  proxy:
+    name: pokerplanning_proxy

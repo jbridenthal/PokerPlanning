@@ -1,11 +1,11 @@
 # PokerPlanning
-Poker planning tool using .Net Core, C#, Blazor, SingalR and MudBlazor https://mudblazor.com/
+Poker planning tool built with .NET 11, C#, Blazor WebAssembly, SignalR, and MudBlazor.
 
 This project was just a weekend project mainly to learn singalR and Blazor. While this project does work I have not been happy with the coding of it and have been working on refactoring it so that I can easily add new components for graphs.
 
 ![Build](https://github.com/jbridenthal/PokerPlanning/actions/workflows/docker-image.yml/badge.svg)
 
 ## Deployment
-Use docker-compose.example.yml to deploy to a server using docker image.
+Use docker-compose.example.yml to deploy to a server using docker image. The app exposes port 8080 on the `pokerplanning_proxy` Docker network; attach your reverse proxy to that network and terminate HTTPS on the proxy at port 443.
 
 

@@ -1,24 +1,21 @@
-﻿@inject ISnackbar Snackbar
-
-
 <MudDialog>
     <TitleContent>
         <MudText Typo="Typo.h6">
             <MudIcon Icon="@Icons.Material.Filled.Create" Class="mr-3 mb-n1"/>
-           CreateRoom
+           Create a room
         </MudText>
     </TitleContent>
     <DialogContent>
-        <MudTextField @bind-Value="@newRoomName" Label="Room Name"/>
+        <MudTextField @bind-Value="@newRoomName" Label="Room Name" Required="true" MaxLength="48" />
     </DialogContent>
     <DialogActions>
         <MudButton OnClick="Cancel">Cancel</MudButton>
-        <MudButton Color="Color.Error" OnClick="CreateRoom">Create Room</MudButton>
+        <MudButton Color="Color.Primary" Disabled="@string.IsNullOrWhiteSpace(newRoomName)" OnClick="CreateRoom">Create room</MudButton>
     </DialogActions>
 </MudDialog>
 
 @code {
-    [CascadingParameter] MudDialogInstance MudDialog { get; set; }
+    [CascadingParameter] IMudDialogInstance MudDialog { get; set; } = null!;
     private string newRoomName = string.Empty;
 
     private void Cancel()
@@ -28,7 +25,10 @@
 
     private void CreateRoom()
     {
-        //Snackbar.Add($"Room {newRoomName} Created", Severity.Success);
-        MudDialog.Close(DialogResult.Ok(newRoomName));
+        var roomName = newRoomName.Trim();
+        if (!string.IsNullOrWhiteSpace(roomName))
+        {
+            MudDialog.Close(DialogResult.Ok(roomName));
+        }
     }
 }

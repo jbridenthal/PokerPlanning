@@ -1,82 +1,114 @@
 ﻿@inject IDialogService _dialogService
 @inject IHubService _hubService
+@implements IDisposable
 
-<MudGrid Justify="Justify.Center" Class="d-inline-flex pt-2">
-    <MudItem xs="10">
-        <MudButton Variant="Variant.Outlined" Color="Color.Secondary" EndIcon="@Icons.Filled.AddCircle" FullWidth="true" OnClick="@(() => CreateRoom())"><MudText> Create Room</MudText></MudButton>
-    </MudItem>
-     @foreach (var room in Rooms.Keys.Where(k=>k != LOBBY))
+<div class="rooms-list @(DrawerMode ? "rooms-list-drawer" : string.Empty)"
+     style="@(DrawerMode ? "display:flex;flex-direction:column;box-sizing:border-box;width:100%;height:100%;min-height:0;padding:24px;" : null)">
+    <div class="rooms-list-title">
+        <MudText Class="eyebrow">TEAM SPACES</MudText>
+        <MudText Typo="Typo.h6" Class="panel-title">Planning rooms</MudText>
+    </div>
+    <div class="rooms-list-create">
+        <MudButton Variant="Variant.Filled"
+                   Color="Color.Primary"
+                   StartIcon="@Icons.Material.Filled.Add"
+                   Class="create-room-button"
+                   Style="@(DrawerMode ? "width:100%;" : null)"
+                   OnClick="CreateRoom">
+            New room
+        </MudButton>
+    </div>
+
+    @if (Rooms.Keys.Any(k => k != LOBBY))
     {
-        <MudItem xs="10">
-            @*MudBadge has bug stopping button from being full width*@
-            @*<MudBadge Style="display:inherit" Content="@Rooms[room].Count()" Color="Color.Info" FullWidth="true" Overlap="true" Bordered="true">*@
-            <MudButton  Class="d-inline-flex" Variant="@GetConnectedRoomVariant(room)" Color="Color.Primary" FullWidth="true" OnClick="@(() => JoinRoom(room))">
-               <MudText>@GetRoomButtonTitle(room)</MudText> 
-            </MudButton>
-            @* </MudBadge>*@
-        </MudItem>
+        <div class="room-grid"
+             style="@(DrawerMode ? "display:grid;grid-template-columns:minmax(0,1fr);align-content:start;flex:1;min-height:0;min-width:0;width:100%;overflow-y:auto;" : null)">
+            @foreach (var room in Rooms.Keys.Where(k => k != LOBBY))
+            {
+                <MudButton Class="@GetRoomCardClass(room)"
+                           Variant="Variant.Text"
+                           FullWidth="true"
+                           Style="@(DrawerMode ? "width:100%;min-height:88px;" : null)"
+                           OnClick="@(() => JoinRoom(room))">
+                    <div class="room-card-content">
+                        <span class="room-card-icon">
+                            <MudIcon Icon="@Icons.Material.Filled.MeetingRoom" />
+                        </span>
+                        <span class="room-card-copy">
+                            <span class="room-card-name">@room</span>
+                            <span class="room-card-meta">@Rooms[room].Count participant@(Rooms[room].Count == 1 ? "" : "s")</span>
+                        </span>
+                        @if (room == CurrentRoom)
+                        {
+                            <MudChip T="string" Size="Size.Small" Color="Color.Success" Class="room-current-chip">In this room</MudChip>
+                        }
+                        else
+                        {
+                            <MudIcon Icon="@Icons.Material.Filled.ArrowForward" Class="room-card-arrow" />
+                        }
+                    </div>
+                </MudButton>
+            }
+        </div>
     }
-</MudGrid>
+    else
+    {
+        <div class="rooms-empty">
+            <MudAvatar Color="Color.Default" Class="rooms-empty-icon">
+                <MudIcon Icon="@Icons.Material.Filled.MeetingRoom" />
+            </MudAvatar>
+            <MudText Typo="Typo.subtitle1" Class="rooms-empty-title">No active rooms yet</MudText>
+            <MudText Class="panel-description">Create a room and invite your team to start estimating.</MudText>
+        </div>
+    }
+</div>
 @code {
-    
-    const string LOBBY = "Lobby";
+    private const string LOBBY = "Lobby";
 
-    private Dictionary<string, List<string>> Rooms { get; set; } = new Dictionary<string, List<string>>();
+    [Parameter]
+    public bool DrawerMode { get; set; }
+
+    private Dictionary<string, List<string>> Rooms { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 
     private string CurrentRoom { get; set; } = string.Empty;
 
-    protected override async Task OnInitializedAsync()
+    protected override void OnInitialized()
     {
-        StateHasChanged();
         _hubService.OnChange += StateHasChanged;
         _hubService.OnRoomsUpdated += RoomsUpdated;
     }
 
-
-    async Task CreateRoom()
+    private async Task CreateRoom()
     {
-        var dialog = _dialogService.Show<CreateRoomDialog>();
+        var dialog = await _dialogService.ShowAsync<CreateRoomDialog>();
         var result = await dialog.Result;
 
-        if (!result.Cancelled && !string.IsNullOrWhiteSpace(result.Data.ToString()))
+        if (result is { Canceled: false, Data: string roomName } && !string.IsNullOrWhiteSpace(roomName))
         {
-            await _hubService.JoinRoom(result.Data.ToString());
+            await _hubService.JoinRoom(roomName);
         }
     }
 
-    async Task JoinRoom(string room)
+    private Task JoinRoom(string room)
     {
-        await _hubService.JoinRoom(room);
+        return _hubService.JoinRoom(room);
     }
 
     private void RoomsUpdated(object sender, Dictionary<string, List<string>> rooms)
     {
         Rooms = rooms;
         CurrentRoom = GetConnectedRoom();
+        _ = InvokeAsync(StateHasChanged);
     }
 
-    private Variant GetConnectedRoomVariant(string room)
-    {
-        return room == CurrentRoom ? Variant.Filled : Variant.Outlined;
-    }
+    private string GetRoomCardClass(string room) =>
+        room == CurrentRoom ? "room-card room-card-current" : "room-card";
 
-    private string GetRoomButtonTitle(string room)
-    {
-        return room == CurrentRoom ? $"Currently in {room}" : $"Join {room} : Users {Rooms[room].Count()}";
-    }
+    private string GetConnectedRoom() => _hubService.CurrentUser.Room ?? LOBBY;
 
-    private string GetConnectedRoom()
+    public void Dispose()
     {
-        if (Rooms != null)
-        {
-            foreach(var room in Rooms)
-            {
-                if(room.Value.Contains(_hubService.CurrentUser.ID))
-                {
-                    return room.Key;
-                }
-            }
-        }
-        return "Lobby";
+        _hubService.OnChange -= StateHasChanged;
+        _hubService.OnRoomsUpdated -= RoomsUpdated;
     }
 }
