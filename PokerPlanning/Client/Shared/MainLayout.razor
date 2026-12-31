@@ -1,92 +1,196 @@
-﻿@inject IHubService _hubService;
-@inject IDialogService _dialogService
+@inject IHubService _hubService
+@inject IStringLocalizer<AppStrings> L
 @inherits LayoutComponentBase
+@implements IDisposable
 
 <CascadingValue Value="this">
+    <a class="skip-link" href="#main-content">@L["Skip to main content"]</a>
     <MudThemeProvider Theme="MyCustomTheme" />
+    <MudPopoverProvider />
     <MudDialogProvider />
     <MudSnackbarProvider />
-    <MudLayout>
-        <MudAppBar Fixed="false" Elevation="1">
-            <MudChip Icon="@Icons.Filled.MeetingRoom" Size="Size.Large" Color="Color.Tertiary" Disabled="@DisableButtons" Edge="Edge.Start" OnClick="@((e) => DrawerToggle())">Rooms</MudChip>
-            <MudSpacer />
-            <MudText Typo="Typo.h5" Class="ml-3">Planning Poker</MudText><MudSpacer />
-            <MudChip CloseIcon="@Icons.Filled.Person" OnClose="Closed" Size="Size.Large" Color="Color.Tertiary" Disabled="@DisableButtons" OnClick="@((e) => UserDrawerToggle())">@_hubService.CurrentUser?.Name</MudChip>
-        </MudAppBar>
-        <MudDrawer @bind-Open="_roomDrawerOpen" Elevation="2" ClipMode="DrawerClipMode.Always" Class="d-inline-flex">
-            <RoomsList></RoomsList>
-        </MudDrawer>
-        <MudDrawer @bind-Open="_userDrawerOpen" Elevation="2" Anchor="Anchor.End" DisableOverlay="true" ClipMode="DrawerClipMode.Always" Class="d-inline-flex">
-            <UserInformation></UserInformation>
-        </MudDrawer>
-        <MudMainContent>
-            <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge">
-                @Body
-            </MudContainer>
-            <footer>
-                <MudIconButton Icon="@Icons.Custom.Brands.GitHub" Color="Color.Inherit" /><MudLink Href="https://github.com/jbridenthal/PokerPlanning" Target="_blank" Color="Color.Dark">https://github.com/jbridenthal/PokerPlanning</MudLink>
-                @*<MudButton Variant="Variant.Text" OnClick="()=> ShowChangeNotes()">Change Notes</MudButton>*@
+
+    <MudLayout Class="@(_hubService.IsConnected ? "app-shell" : "app-shell app-shell-no-header")">
+        @if (_hubService.IsConnected)
+        {
+            <MudAppBar Fixed="false" Elevation="0" Class="app-header">
+                <MudAvatar Color="Color.Primary" Class="brand-mark">
+                    <span class="material-symbols-outlined" aria-hidden="true">cards_stack</span>
+                </MudAvatar>
+                <div class="brand-copy">
+                    <MudText Typo="Typo.subtitle1" Class="brand-name">Poker Planning</MudText>
+                    <MudText Typo="Typo.caption" Class="brand-caption">@L["TEAM ESTIMATION"]</MudText>
+                </div>
+
+                <MudSpacer />
+
+                <div class="header-controls">
+                    <MudButton Variant="Variant.Text"
+                               Color="Color.Default"
+                               Class="header-action"
+                               StartIcon="@Icons.Material.Filled.MeetingRoom"
+                               aria-label="@L["Open rooms"]"
+                               aria-expanded="@_roomDrawerOpen"
+                               aria-controls="room-drawer"
+                               OnClick="@DrawerToggle">
+                        <span class="header-action-label">@L["Rooms"]</span>
+                    </MudButton>
+                    <MudButton Variant="Variant.Text"
+                               Color="Color.Default"
+                               Class="header-user"
+                               aria-expanded="@_userDrawerOpen"
+                               aria-controls="user-drawer"
+                               OnClick="@UserDrawerToggle">
+                        <MudAvatar Size="Size.Small" Color="Color.Primary" Class="user-avatar" aria-hidden="true">@UserInitials</MudAvatar>
+                        <span class="header-user-copy">
+                            <span class="header-user-name">@_hubService.CurrentUser?.Name</span>
+                            <span class="header-user-role">@L[AppStrings.RoleKey(_hubService.CurrentUser?.Role ?? Role.Observer)]</span>
+                        </span>
+                        <MudIcon Icon="@Icons.Material.Filled.ExpandMore" Size="Size.Small" />
+                    </MudButton>
+                </div>
+            </MudAppBar>
+
+            <MudDrawer @bind-Open="_roomDrawerOpen"
+                       id="room-drawer"
+                       Width="min(520px, 94vw)"
+                       Elevation="0"
+                       Anchor="Anchor.End"
+                       Variant="DrawerVariant.Temporary"
+                       ClipMode="DrawerClipMode.Never"
+                       Class="app-drawer room-drawer">
+                <RoomsList DrawerMode="true" OnRoomSelected="CloseRoomDrawer" />
+            </MudDrawer>
+            <MudDrawer @bind-Open="_userDrawerOpen"
+                       id="user-drawer"
+                       Width="min(520px, 94vw)"
+                       Elevation="0"
+                       Anchor="Anchor.End"
+                       Variant="DrawerVariant.Temporary"
+                       Class="app-drawer user-drawer">
+                <UserInformation OnSaved="CloseUserDrawer" />
+            </MudDrawer>
+        }
+
+        <MudMainContent Class="app-main">
+            <main id="main-content" tabindex="-1" class="app-main-content">
+                <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="app-container">
+                    @Body
+                </MudContainer>
+            </main>
+            <footer class="app-footer">
+                <span class="app-footer-tagline">@L["Make every estimate a team decision."]</span>
+                <div class="footer-language-selector">
+                    <LanguageSelector />
+                </div>
+                <a href="https://github.com/jbridenthal/PokerPlanning"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    <MudIcon Icon="@Icons.Custom.Brands.GitHub" Size="Size.Small" />
+                    <span>@L["View on GitHub"]</span>
+                </a>
             </footer>
         </MudMainContent>
-
     </MudLayout>
-
 </CascadingValue>
+
 @code {
-    bool _roomDrawerOpen = false;
-    bool _userDrawerOpen = false;
+    private bool _roomDrawerOpen;
+    private bool _userDrawerOpen;
+    private static readonly string[] AppFontFamily =
+    [
+        "Noto Sans",
+        "Noto Nastaliq Urdu",
+        "Noto Sans Arabic",
+        "Noto Sans Bengali",
+        "Noto Sans Devanagari",
+        "Noto Sans Gujarati",
+        "Noto Sans Gurmukhi",
+        "Noto Sans Kannada",
+        "Noto Sans Malayalam",
+        "Noto Sans Tamil",
+        "Noto Sans Telugu",
+        "Segoe UI",
+        "sans-serif"
+    ];
 
+    private readonly MudTheme MyCustomTheme = new()
+    {
+        PaletteLight = new PaletteLight
+        {
+            Primary = "#6258E8",
+            Secondary = "#0B6F53",
+            Tertiary = "#637083",
+            Background = "#F6F7FB",
+            Surface = "#FFFFFF",
+            AppbarBackground = "#FFFFFF",
+            AppbarText = "#20283A",
+            DrawerBackground = "#FFFFFF",
+            DrawerText = "#20283A",
+            TextPrimary = "#20283A",
+            TextSecondary = "#626B7C",
+            LinesDefault = "#E7EAF0",
+            LinesInputs = "#858F9F"
+        },
+        Typography = new Typography
+        {
+            Default = new DefaultTypography { FontFamily = AppFontFamily },
+            H1 = new H1Typography { FontFamily = AppFontFamily },
+            H2 = new H2Typography { FontFamily = AppFontFamily },
+            H3 = new H3Typography { FontFamily = AppFontFamily },
+            H4 = new H4Typography { FontFamily = AppFontFamily },
+            H5 = new H5Typography { FontFamily = AppFontFamily },
+            H6 = new H6Typography { FontFamily = AppFontFamily },
+            Subtitle1 = new Subtitle1Typography { FontFamily = AppFontFamily },
+            Subtitle2 = new Subtitle2Typography { FontFamily = AppFontFamily },
+            Body1 = new Body1Typography { FontFamily = AppFontFamily },
+            Body2 = new Body2Typography { FontFamily = AppFontFamily },
+            Button = new ButtonTypography { FontFamily = AppFontFamily },
+            Caption = new CaptionTypography { FontFamily = AppFontFamily },
+            Overline = new OverlineTypography { FontFamily = AppFontFamily }
+        }
+    };
 
-    protected override async Task OnInitializedAsync()
+    private string UserInitials
+    {
+        get
+        {
+            var name = _hubService.CurrentUser?.Name?.Trim();
+            if (string.IsNullOrWhiteSpace(name))
+            {
+                return "?";
+            }
+
+            var words = name.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            return words.Length > 1
+                ? $"{words[0][0]}{words[^1][0]}".ToUpperInvariant()
+                : name[..Math.Min(2, name.Length)].ToUpperInvariant();
+        }
+    }
+
+    protected override void OnInitialized()
     {
         _hubService.OnChange += StateHasChanged;
     }
 
-    MudTheme MyCustomTheme = new MudTheme()
-        {
-            Palette = new Palette()
-            {
-                Primary = Colors.Blue.Darken3,
-                Secondary = Colors.Green.Darken3,
-                AppbarBackground = Colors.BlueGrey.Lighten1,
-                AppbarText = Colors.Grey.Darken3,
-                Tertiary = Colors.BlueGrey.Lighten1
-            },
-
-            Typography = new Typography()
-            {
-                Default = new Default()
-                {
-                    FontFamily = new[] { "Poppins", "Helvetica", "Arial", "sans-serif" }
-                }
-            }
-        };
-
-
-    void DrawerToggle()
+    private void DrawerToggle()
     {
+        _userDrawerOpen = false;
         _roomDrawerOpen = !_roomDrawerOpen;
     }
-    void UserDrawerToggle()
+
+    private void UserDrawerToggle()
     {
+        _roomDrawerOpen = false;
         _userDrawerOpen = !_userDrawerOpen;
     }
-    async Task ShowChangeNotes()
-    {
-        DialogOptions options = new DialogOptions() { MaxWidth = MaxWidth.Medium, FullWidth = true };
-        var dialog = _dialogService.Show<ChangeNotes>("Change Notes", options);
-    }
 
-    async Task Closed()
-    {
-        //this is only needed so the mudchip icon can be at the end
-    }
+    private void CloseRoomDrawer() => _roomDrawerOpen = false;
 
+    private void CloseUserDrawer() => _userDrawerOpen = false;
 
     public void Dispose()
     {
-        _hubService.OnChange += StateHasChanged;
+        _hubService.OnChange -= StateHasChanged;
     }
-
-    private bool DisableButtons => !_hubService.IsConnected;
 }

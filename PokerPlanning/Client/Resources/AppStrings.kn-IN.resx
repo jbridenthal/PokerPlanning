@@ -1,0 +1,279 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Not found" xml:space="preserve">
+    <value>ಸಿಕ್ಕಿಲ್ಲ</value>
+  </data>
+  <data name="Sorry, there's nothing at this address." xml:space="preserve">
+    <value>ಕ್ಷಮಿಸಿ, ಈ ವಿಳಾಸದಲ್ಲಿ ಏನೂ ಇಲ್ಲ.</value>
+  </data>
+  <data name="Poker Planning" xml:space="preserve">
+    <value>Poker Planning</value>
+  </data>
+  <data name="PLANNING, WITH EVERYONE IN THE ROOM" xml:space="preserve">
+    <value>ರೂಂನಲ್ಲಿ ಎಲ್ಲರೂ ಜೊತೆಯಲ್ಲಿ ಯೋಜನೆ</value>
+  </data>
+  <data name="Better estimates." xml:space="preserve">
+    <value>ಉತ್ತಮ ಅಂದಾಜುಗಳು.</value>
+  </data>
+  <data name="Stronger teams." xml:space="preserve">
+    <value>ಬಲವಾದ ತಂಡಗಳು.</value>
+  </data>
+  <data name="Bring your team together, share perspectives, and find a confident estimate for the work ahead." xml:space="preserve">
+    <value>ನಿಮ್ಮ ತಂಡವನ್ನು ಒಟ್ಟುಗೂಡಿಸಿ, ದೃಷ್ಟಿಕೋನಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಿ ಮತ್ತು ಮುಂದಿನ ಕೆಲಸಕ್ಕಾಗಿ ಆತ್ಮವಿಶ್ವಾಸದ ಅಂದಾಜನ್ನು ಕಂಡುಕೊಳ್ಳಿ.</value>
+  </data>
+  <data name="Vote independently" xml:space="preserve">
+    <value>ಸ್ವತಂತ್ರವಾಗಿ ಮತ ಚಲಾಯಿಸಿ</value>
+  </data>
+  <data name="Reveal together" xml:space="preserve">
+    <value>ಒಟ್ಟಿಗೆ ಬಹಿರಂಗಪಡಿಸಿ</value>
+  </data>
+  <data name="Move forward as a team" xml:space="preserve">
+    <value>ತಂಡವಾಗಿ ಮುನ್ನಡೆಯಿರಿ</value>
+  </data>
+  <data name="Loading Poker Planning" xml:space="preserve">
+    <value>ಲೋಡ್ ಆಗುತ್ತಿದೆ Poker Planning</value>
+  </data>
+  <data name="Joining your planning room" xml:space="preserve">
+    <value>ನಿಮ್ಮ ಯೋಜನಾ ಕೋಣೆಗೆ ಸೇರುತ್ತಿದೆ</value>
+  </data>
+  <data name="Join your team" xml:space="preserve">
+    <value>ನಿಮ್ಮ ತಂಡಕ್ಕೆ ಸೇರಿಕೊಳ್ಳಿ</value>
+  </data>
+  <data name="Choose a name and role to get started." xml:space="preserve">
+    <value>ಪ್ರಾರಂಭಿಸಲು ಹೆಸರು ಮತ್ತು ಪಾತ್ರವನ್ನು ಆಯ್ಕೆಮಾಡಿ.</value>
+  </data>
+  <data name="Your name and role are saved on this device." xml:space="preserve">
+    <value>ನಿಮ್ಮ ಹೆಸರು ಮತ್ತು ಪಾತ್ರವನ್ನು ಈ ಸಾಧನದಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ.</value>
+  </data>
+  <data name="TEAM ESTIMATION" xml:space="preserve">
+    <value>ತಂಡದ ಅಂದಾಜು</value>
+  </data>
+  <data name="Rooms" xml:space="preserve">
+    <value>ಕೊಠಡಿಗಳು</value>
+  </data>
+  <data name="Open rooms" xml:space="preserve">
+    <value>ತೆರೆದ ಕೊಠಡಿಗಳು</value>
+  </data>
+  <data name="Make every estimate a team decision." xml:space="preserve">
+    <value>ಪ್ರತಿ ಅಂದಾಜು ತಂಡದ ನಿರ್ಧಾರವನ್ನು ಮಾಡಿ.</value>
+  </data>
+  <data name="View on GitHub" xml:space="preserve">
+    <value>GitHub ನಲ್ಲಿ ವೀಕ್ಷಿಸಿ</value>
+  </data>
+  <data name="TEAM SPACES" xml:space="preserve">
+    <value>ತಂಡದ ಸ್ಥಳಗಳು</value>
+  </data>
+  <data name="Planning rooms" xml:space="preserve">
+    <value>ಯೋಜನಾ ಕೊಠಡಿಗಳು</value>
+  </data>
+  <data name="New room" xml:space="preserve">
+    <value>ಹೊಸ ಕೊಠಡಿ</value>
+  </data>
+  <data name="Connecting to planning rooms…" xml:space="preserve">
+    <value>ಯೋಜನಾ ಕೊಠಡಿಗಳಿಗೆ ಸಂಪರ್ಕಿಸಲಾಗುತ್ತಿದೆ...</value>
+  </data>
+  <data name="{0} participants" xml:space="preserve">
+    <value>{0} ಭಾಗವಹಿಸುವವರು</value>
+  </data>
+  <data name="Current room" xml:space="preserve">
+    <value>ಈ ಕೋಣೆಯಲ್ಲಿ</value>
+  </data>
+  <data name="No active rooms yet" xml:space="preserve">
+    <value>ಇನ್ನೂ ಯಾವುದೇ ಸಕ್ರಿಯ ಕೊಠಡಿಗಳಿಲ್ಲ</value>
+  </data>
+  <data name="Create a room and invite your team to start estimating." xml:space="preserve">
+    <value>ಕೊಠಡಿಯನ್ನು ರಚಿಸಿ ಮತ್ತು ಅಂದಾಜು ಮಾಡಲು ನಿಮ್ಮ ತಂಡವನ್ನು ಆಹ್ವಾನಿಸಿ.</value>
+  </data>
+  <data name="Create a room" xml:space="preserve">
+    <value>ಒಂದು ಕೋಣೆಯನ್ನು ರಚಿಸಿ</value>
+  </data>
+  <data name="Give your team a shared space to plan together." xml:space="preserve">
+    <value>ಒಟ್ಟಿಗೆ ಯೋಜಿಸಲು ನಿಮ್ಮ ತಂಡಕ್ಕೆ ಹಂಚಿಕೆಯ ಸ್ಥಳವನ್ನು ನೀಡಿ.</value>
+  </data>
+  <data name="Room name" xml:space="preserve">
+    <value>ಕೋಣೆಯ ಹೆಸರು</value>
+  </data>
+  <data name="Room name is required!" xml:space="preserve">
+    <value>ಕೋಣೆಯ ಹೆಸರು ಅಗತ್ಯವಿದೆ!</value>
+  </data>
+  <data name="Sizing scale" xml:space="preserve">
+    <value>ಅಂದಾಜಿನ ಮಾಪಕ</value>
+  </data>
+  <data name="Current (1-11)" xml:space="preserve">
+    <value>ಪ್ರಸ್ತುತ (1-11)</value>
+  </data>
+  <data name="Fibonacci" xml:space="preserve">
+    <value>ಫಿಬೊನಾಚಿ</value>
+  </data>
+  <data name="T-shirt sizes" xml:space="preserve">
+    <value>ಟಿ-ಶರ್ಟ್ ಗಾತ್ರಗಳು</value>
+  </data>
+  <data name="Custom numbers" xml:space="preserve">
+    <value>ಕಸ್ಟಮ್ ಸಂಖ್ಯೆಗಳು</value>
+  </data>
+  <data name="Custom sizes" xml:space="preserve">
+    <value>ಕಸ್ಟಮ್ ಗಾತ್ರಗಳು</value>
+  </data>
+  <data name="Separate sizes with commas, for example: 1, 2, 3, 5, 8." xml:space="preserve">
+    <value>ಗಾತ್ರಗಳನ್ನು ಅಲ್ಪವಿರಾಮಗಳಿಂದ ಬೇರ್ಪಡಿಸಿ, ಉದಾಹರಣೆಗೆ: 1, 2, 3, 5, 8.</value>
+  </data>
+  <data name="Enter 1 to 20 unique positive numbers separated by commas." xml:space="preserve">
+    <value>ಅಲ್ಪವಿರಾಮಗಳಿಂದ ಬೇರ್ಪಡಿಸಿದ 1 ರಿಂದ 20 ಅನನ್ಯ ಧನಾತ್ಮಕ ಸಂಖ್ಯೆಗಳನ್ನು ನಮೂದಿಸಿ.</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>ರದ್ದುಮಾಡು</value>
+  </data>
+  <data name="Create room" xml:space="preserve">
+    <value>ಕೊಠಡಿ ರಚಿಸಿ</value>
+  </data>
+  <data name="YOUR PROFILE" xml:space="preserve">
+    <value>ನಿಮ್ಮ ಪ್ರೊಫೈಲ್</value>
+  </data>
+  <data name="Account settings" xml:space="preserve">
+    <value>ಖಾತೆ ಸೆಟ್ಟಿಂಗ್‌ಗಳು</value>
+  </data>
+  <data name="Update the name and role your team sees in planning rooms." xml:space="preserve">
+    <value>ಯೋಜನೆ ಕೊಠಡಿಗಳಲ್ಲಿ ನಿಮ್ಮ ತಂಡವು ನೋಡುವ ಹೆಸರು ಮತ್ತು ಪಾತ್ರವನ್ನು ನವೀಕರಿಸಿ.</value>
+  </data>
+  <data name="Username" xml:space="preserve">
+    <value>ಬಳಕೆದಾರ ಹೆಸರು</value>
+  </data>
+  <data name="User name is required!" xml:space="preserve">
+    <value>ಬಳಕೆದಾರ ಹೆಸರು ಅಗತ್ಯವಿದೆ!</value>
+  </data>
+  <data name="Role" xml:space="preserve">
+    <value>ಪಾತ್ರ</value>
+  </data>
+  <data name="Save changes" xml:space="preserve">
+    <value>ಬದಲಾವಣೆಗಳನ್ನು ಉಳಿಸಿ</value>
+  </data>
+  <data name="Log out" xml:space="preserve">
+    <value>ಲಾಗ್ ಔಟ್ ಮಾಡಿ</value>
+  </data>
+  <data name="Name is required!" xml:space="preserve">
+    <value>ಹೆಸರು ಅಗತ್ಯವಿದೆ!</value>
+  </data>
+  <data name="Your name" xml:space="preserve">
+    <value>ನಿಮ್ಮ ಹೆಸರು</value>
+  </data>
+  <data name="Your role" xml:space="preserve">
+    <value>ನಿಮ್ಮ ಪಾತ್ರ</value>
+  </data>
+  <data name="Join planning" xml:space="preserve">
+    <value>ಯೋಜನೆಗೆ ಸೇರಿಕೊಳ್ಳಿ</value>
+  </data>
+  <data name="IN THIS ROOM" xml:space="preserve">
+    <value>ಈ ಕೋಣೆಯಲ್ಲಿ</value>
+  </data>
+  <data name="Participants" xml:space="preserve">
+    <value>ಭಾಗವಹಿಸುವವರು</value>
+  </data>
+  <data name="TEAM MEMBER" xml:space="preserve">
+    <value>ತಂಡದ ಸದಸ್ಯ</value>
+  </data>
+  <data name="ESTIMATE" xml:space="preserve">
+    <value>ಅಂದಾಜು</value>
+  </data>
+  <data name="Voted" xml:space="preserve">
+    <value>ಮತ ಹಾಕಿದ್ದಾರೆ</value>
+  </data>
+  <data name="Thinking" xml:space="preserve">
+    <value>ಯೋಚಿಸುತ್ತಿದೆ</value>
+  </data>
+  <data name="Waiting for teammates to join." xml:space="preserve">
+    <value>ತಂಡದ ಸಹ ಆಟಗಾರರು ಸೇರಲು ನಿರೀಕ್ಷಿಸಲಾಗುತ್ತಿದೆ.</value>
+  </data>
+  <data name="ACTIVE SESSION" xml:space="preserve">
+    <value>ಸಕ್ರಿಯ ಸೆಷನ್</value>
+  </data>
+  <data name="Choose the estimate that feels right to you." xml:space="preserve">
+    <value>ನಿಮಗೆ ಸರಿ ಎನಿಸುವ ಅಂದಾಜನ್ನು ಆರಿಸಿಕೊಳ್ಳಿ.</value>
+  </data>
+  <data name="Copy invite link" xml:space="preserve">
+    <value>ಆಹ್ವಾನ ಲಿಂಕ್ ನಕಲಿಸಿ</value>
+  </data>
+  <data name="Live session" xml:space="preserve">
+    <value>ಲೈವ್ ಸೆಷನ್</value>
+  </data>
+  <data name="Invite link copied." xml:space="preserve">
+    <value>ಆಹ್ವಾನ ಲಿಂಕ್ ಅನ್ನು ನಕಲಿಸಲಾಗಿದೆ.</value>
+  </data>
+  <data name="Could not copy the invite link. Copy this URL from your browser: {0}" xml:space="preserve">
+    <value>ಆಹ್ವಾನ ಲಿಂಕ್ ಅನ್ನು ನಕಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಿಂದ ಈ URL ಅನ್ನು ನಕಲಿಸಿ: {0}</value>
+  </data>
+  <data name="This room link is invalid or the room is no longer available. Ask the room host for a new link." xml:space="preserve">
+    <value>ಈ ಕೊಠಡಿಯ ಲಿಂಕ್ ಅಮಾನ್ಯವಾಗಿದೆ ಅಥವಾ ಕೊಠಡಿ ಇನ್ನು ಮುಂದೆ ಲಭ್ಯವಿರುವುದಿಲ್ಲ. ಹೊಸ ಲಿಂಕ್‌ಗಾಗಿ ರೂಮ್ ಹೋಸ್ಟ್ ಅನ್ನು ಕೇಳಿ.</value>
+  </data>
+  <data name="Cast your vote" xml:space="preserve">
+    <value>ನಿಮ್ಮ ಮತ ಚಲಾಯಿಸಿ</value>
+  </data>
+  <data name="Your estimate stays private until the reveal." xml:space="preserve">
+    <value>ನಿಮ್ಮ ಅಂದಾಜು ಬಹಿರಂಗವಾಗುವವರೆಗೆ ಖಾಸಗಿಯಾಗಿರುತ್ತದೆ.</value>
+  </data>
+  <data name="Team averages" xml:space="preserve">
+    <value>ತಂಡದ ಸರಾಸರಿಗಳು</value>
+  </data>
+  <data name="{0} average" xml:space="preserve">
+    <value>{0} ಸರಾಸರಿ</value>
+  </data>
+  <data name="Custom estimate" xml:space="preserve">
+    <value>ಕಸ್ಟಮ್ ಅಂದಾಜು</value>
+  </data>
+  <data name="Use estimate" xml:space="preserve">
+    <value>ಅಂದಾಜು ಬಳಸಿ</value>
+  </data>
+  <data name="Show my vote" xml:space="preserve">
+    <value>ನನ್ನ ಮತವನ್ನು ತೋರಿಸು</value>
+  </data>
+  <data name="Reveal all votes" xml:space="preserve">
+    <value>ಎಲ್ಲಾ ಮತಗಳನ್ನು ಬಹಿರಂಗಪಡಿಸಿ</value>
+  </data>
+  <data name="Reset round" xml:space="preserve">
+    <value>ಸುತ್ತಿನಲ್ಲಿ ಮರುಹೊಂದಿಸಿ</value>
+  </data>
+  <data name="A moderator can reveal or reset the room's votes." xml:space="preserve">
+    <value>ಮಾಡರೇಟರ್ ಕೋಣೆಯ ಮತಗಳನ್ನು ಬಹಿರಂಗಪಡಿಸಬಹುದು ಅಥವಾ ಮರುಹೊಂದಿಸಬಹುದು.</value>
+  </data>
+  <data name="No moderator is in this room. Any participant can reveal or reset the votes." xml:space="preserve">
+    <value>ಈ ಕೋಣೆಯಲ್ಲಿ ಯಾವುದೇ ಮಾಡರೇಟರ್ ಇಲ್ಲ. ಯಾವುದೇ ಭಾಗವಹಿಸುವವರು ಮತಗಳನ್ನು ಬಹಿರಂಗಪಡಿಸಬಹುದು ಅಥವಾ ಮರುಹೊಂದಿಸಬಹುದು.</value>
+  </data>
+  <data name="No voters yet" xml:space="preserve">
+    <value>ಇನ್ನೂ ಮತದಾರರಿಲ್ಲ</value>
+  </data>
+  <data name="All votes in" xml:space="preserve">
+    <value>ಎಲ್ಲಾ ಮತಗಳು</value>
+  </data>
+  <data name="{0} votes waiting" xml:space="preserve">
+    <value>{0} ಮತಗಳು ಕಾಯುತ್ತಿವೆ</value>
+  </data>
+  <data name="Developer" xml:space="preserve">
+    <value>ಡೆವಲಪರ್</value>
+  </data>
+  <data name="QA" xml:space="preserve">
+    <value>QA</value>
+  </data>
+  <data name="Observer" xml:space="preserve">
+    <value>ವೀಕ್ಷಕ</value>
+  </data>
+  <data name="Moderator" xml:space="preserve">
+    <value>ಮಾಡರೇಟರ್</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>ಭಾಷೆ</value>
+  </data>
+  <data name="Skip to main content" xml:space="preserve">
+    <value>ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ ತೆರಳಿ</value>
+  </data>
+</root>

@@ -1,95 +1,257 @@
-﻿@page "/"
-@using System.Globalization;
-@inject NavigationManager NavigationManager;
-@inject IJSRuntime JSRuntime;
-@inject ISnackbar Snackbar
+@page "/"
+@page "/join/{RoomCode}"
+@using System.Globalization
+@using Microsoft.JSInterop
+@inject IStringLocalizer<AppStrings> L
+@inject NavigationManager NavigationManager
+@inject IJSRuntime JSRuntime
 @inject Blazored.LocalStorage.ILocalStorageService localStorage
 @inject IHubService _hubService
 @implements IAsyncDisposable
 
+<PageTitle>@L["Poker Planning"]</PageTitle>
 
-<PageTitle>Poker Planning</PageTitle>
-
-@if (!IsConnected)
+@if (!isInitializing && !string.IsNullOrWhiteSpace(inviteError))
 {
-    <MudGrid>
-        <MudItem xl=4></MudItem>
-        <MudItem xl="4">
-            <Username @bind-UserName="@userName" @bind-SelectedRole="@role" OnConnectCallBack="Connect" />
-        </MudItem>
-        <MudItem xl=4></MudItem>
-    </MudGrid>
+    <MudAlert Severity="Severity.Error" Variant="Variant.Outlined" Class="mb-4" role="alert">
+        @inviteError
+    </MudAlert>
+}
+
+@if (isInitializing || !IsConnected || GetConnectedRoom() == LOBBY)
+{
+    <section class="welcome-page">
+        <div class="welcome-intro">
+            <div class="welcome-emblem">
+                <span class="material-symbols-outlined" aria-hidden="true">cards_stack</span>
+            </div>
+            <MudText Class="eyebrow">@L["PLANNING, WITH EVERYONE IN THE ROOM"]</MudText>
+            <MudText Typo="Typo.h1" Class="welcome-title">
+                @L["Better estimates."]<br />
+                <span>@L["Stronger teams."]</span>
+            </MudText>
+            <MudText Class="welcome-description">
+                @L["Bring your team together, share perspectives, and find a confident estimate for the work ahead."]
+            </MudText>
+            <div class="welcome-benefits">
+                <div class="welcome-benefit">
+                    <span class="benefit-index">01</span>
+                    <span>@L["Vote independently"]</span>
+                </div>
+                <div class="welcome-benefit">
+                    <span class="benefit-index">02</span>
+                    <span>@L["Reveal together"]</span>
+                </div>
+                <div class="welcome-benefit">
+                    <span class="benefit-index">03</span>
+                    <span>@L["Move forward as a team"]</span>
+                </div>
+            </div>
+        </div>
+
+        <MudPaper Elevation="0" Class="welcome-card">
+            @if (isConnecting)
+            {
+                <div class="landing-rooms">
+                    <RoomsList Loading="true" />
+                </div>
+            }
+            else if (isInitializing)
+            {
+                <div class="app-loading page-transition-loading" role="status" aria-live="polite">
+                    <span class="loading-ring" aria-hidden="true"></span>
+                    <span class="app-loading-label">
+                        @(string.IsNullOrWhiteSpace(RoomCode) ? L["Loading Poker Planning"].Value : L["Joining your planning room"].Value)
+                    </span>
+                </div>
+            }
+            else if (!IsConnected)
+            {
+                <div class="welcome-card-heading">
+                    <MudText Typo="Typo.h5" HtmlTag="h2" Class="panel-title">@L["Join your team"]</MudText>
+                    <MudText Class="panel-description">@L["Choose a name and role to get started."]</MudText>
+                </div>
+                <Username @bind-UserName="@userName"
+                          @bind-SelectedRole="@role"
+                          OnConnectCallBack="Connect" />
+                <div class="welcome-card-note">
+                    <MudIcon Icon="@Icons.Material.Filled.Lock" Size="Size.Small" />
+                    <span>@L["Your name and role are saved on this device."]</span>
+                </div>
+            }
+            else
+            {
+                <div class="landing-rooms">
+                    <RoomsList />
+                </div>
+            }
+        </MudPaper>
+    </section>
 }
 else
 {
-    if(GetConnectedRoom() != LOBBY) { 
-    <MudGrid  Class="d-flex justify-center flex-grow-1 gap-4">
-        <MudItem xl="4">
-            <MudContainer MaxWidth="MaxWidth.Medium">
-            <MudText Typo="Typo.h4">Voting</MudText>
-            <MudGrid>
-                @foreach (var size in sizeValues)
-                {
-                    <MudItem xs="3">
-                        <MudButton Disabled="GetVoteDisable()" Variant="GetVoteColor(size.ToString())" Color="Color.Primary" Size="Size.Large" OnClick="() => HandleVoting(size.ToString())"> @size </MudButton>
-                    </MudItem>
-                }
-                <MudItem xs="3">
-                    <MudButton Disabled="GetVoteDisable()" Variant="GetVoteColor('?'.ToString())" Color="Color.Primary" Size="Size.Large" OnClick="() => HandleVoting('?'.ToString())"> ? </MudButton>
-                </MudItem>
-                 <MudItem xs="3">
-                    <MudButton Disabled="GetVoteDisable()" Variant="GetVoteColor(TBD)" Color="Color.Primary" Size="Size.Large" OnClick="() => HandleVoting(TBD)"> TBD </MudButton>
-                </MudItem>
-                <MudItem xs="6" Class="flex-grow-1 align-center">
-                    <MudNumericField Disabled="GetVoteDisable()" Class="d-inline-flex" HideSpinButtons="true" Label="Custom" @bind-Value="customVote" Variant="GetVoteColor(customVote.ToString())" Clearable />
-                    <MudButton Disabled="GetVoteDisable()" Class="d-inline-flex" Color="Color.Primary" Size="Size.Large" Variant="GetVoteColor(customVote.ToString())" OnClick="() => HandleVoting(customVote.ToString())">Custom Vote</MudButton>
-                </MudItem>
-            </MudGrid>
-            <MudGrid>
-                <MudItem xs="9">
-                    <MudButton Variant="Variant.Filled" Color="Color.Tertiary" FullWidth="true" EndIcon="@Icons.Material.Filled.Person" OnClick="()=> showVotes = true" Disabled="@PersonalShowDisabled()"> <MudText>Show votes for only me</MudText> </MudButton>
-                </MudItem>
-                <MudItem xs="9">
-                    <MudButton Variant="Variant.Filled" Color="Color.Primary" FullWidth="true" EndIcon="@Icons.Material.Filled.People" OnClick="()=> HandleShowVotes()" Disabled="@ModeratorOnly()"> <MudText>Show votes for everyone</MudText></MudButton>
-                </MudItem>
-                <MudItem xs="9">
-                    <MudButton Variant="Variant.Filled" Color="Color.Secondary" FullWidth="true" OnClick="()=> HandleClearVotes()" Disabled="@ModeratorOnly()"> <MudText>Clear votes for everyone</MudText></MudButton>
-                </MudItem>
-            </MudGrid>
-            @if (ModeratorOnly())
-            {
-                <MudText Color="Color.Error">Only moderators can show or clear votes for everyone at this time</MudText>
-            }
-            </MudContainer>
-        </MudItem>
-        <MudItem xl="4">
-            <UsersList Users=@Users ShowVotes="@showVotes" Room="@GetConnectedRoom()"></UsersList>
-        </MudItem>
-    </MudGrid>
-    }
-    else
-    {
+    <section class="planning-page">
+        <header class="page-heading">
+            <div>
+                <MudText Class="eyebrow">@L["ACTIVE SESSION"]</MudText>
+                <MudText Typo="Typo.h1" Class="page-title">@GetConnectedRoom()</MudText>
+                <MudText Class="page-description">@L["Choose the estimate that feels right to you."]</MudText>
+            </div>
+            <div class="d-flex align-center flex-wrap gap-2">
+                <MudButton Variant="Variant.Outlined"
+                           Color="Color.Primary"
+                           StartIcon="@Icons.Material.Filled.Link"
+                           Disabled="@string.IsNullOrWhiteSpace(GetCurrentRoomCode())"
+                           OnClick="CopyInviteLink">
+                    @L["Copy invite link"]
+                </MudButton>
+                <MudChip T="string" Icon="@Icons.Material.Filled.Circle" Color="Color.Success" Class="live-chip">
+                    @L["Live session"]
+                </MudChip>
+            </div>
+        </header>
+        @if (!string.IsNullOrWhiteSpace(inviteLinkStatus))
+        {
+            <MudText Class="mb-3" role="status">@inviteLinkStatus</MudText>
+        }
 
-        <MudContainer MaxWidth="MaxWidth.Medium">
-      <RoomsList></RoomsList>
-      </MudContainer>
-    }
+        <div class="planning-grid">
+            <MudPaper Elevation="0" Class="panel voting-panel">
+                <div class="panel-heading voting-panel-heading">
+                    <div class="voting-panel-copy">
+                        <MudText Typo="Typo.h6" HtmlTag="h2" Class="panel-title">@L["Cast your vote"]</MudText>
+                        <MudText Class="panel-description">@L["Your estimate stays private until the reveal."]</MudText>
+                    </div>
+                    <div class="vote-panel-indicators">
+                        <div class="@VoteProgressClass" role="status" aria-live="polite">
+                            <span class="vote-progress-dot"></span>
+                            @VoteProgressLabel
+                        </div>
+                        @if (showVotes)
+                        {
+                            @if (HasAverageVotes(Role.Dev) || HasAverageVotes(Role.QA))
+                            {
+                            <div class="vote-average-summary" aria-label="@(L["Team averages"].Value)">
+                                @foreach (var voteRole in new[] { Role.Dev, Role.QA })
+                                {
+                                    @if (HasAverageVotes(voteRole))
+                                    {
+                                        <div class="vote-average-card">
+                                            <span class="vote-average-role">@L["{0} average", L[AppStrings.RoleKey(voteRole)].Value]</span>
+                                            <strong>@GetAverageDisplay(voteRole)</strong>
+                                        </div>
+                                    }
+                                }
+                            </div>
+                            }
+                        }
+                        else
+                        {
+                            <MudIcon Icon="@Icons.Material.Filled.HowToVote" Class="panel-heading-icon" />
+                        }
+                    </div>
+                </div>
+
+                <div class="vote-grid" role="group" aria-label="@(L["Cast your vote"].Value)">
+                    @foreach (var size in CurrentVoteOptions)
+                    {
+                        <MudButton Disabled="@GetVoteDisable()"
+                                   Variant="@GetVoteColor(size.ToString())"
+                                   Color="Color.Primary"
+                                   Class="@GetVoteClass(size.ToString())"
+                                   OnClick="() => HandleVoting(size.ToString())">
+                            @size
+                        </MudButton>
+                    }
+                </div>
+
+                @if (!IsTShirtDeck)
+                {
+                    <div class="custom-vote-row">
+                        <MudNumericField T="decimal"
+                                         Disabled="@GetVoteDisable()"
+                                         Class="custom-vote-field"
+                                         HideSpinButtons="true"
+                                         Label="@L["Custom estimate"]"
+                                         @bind-Value="customVote"
+                                         Variant="Variant.Outlined"
+                                         Clearable />
+                        <MudButton Disabled="@GetVoteDisable()"
+                                   Color="Color.Primary"
+                                   Variant="Variant.Filled"
+                                   Class="custom-vote-button"
+                                   OnClick="() => HandleVoting(customVote.ToString(CultureInfo.InvariantCulture))">
+                            @L["Use estimate"]
+                        </MudButton>
+                    </div>
+                }
+
+                <div class="vote-actions">
+                    <MudButton Variant="Variant.Outlined"
+                               Color="Color.Default"
+                               StartIcon="@Icons.Material.Filled.Visibility"
+                               Disabled="@PersonalShowDisabled()"
+                               OnClick="() => showVotes = true">
+                        @L["Show my vote"]
+                    </MudButton>
+                    <MudButton Variant="Variant.Filled"
+                               Color="Color.Primary"
+                               StartIcon="@Icons.Material.Filled.Groups"
+                               Disabled="@ModeratorOnly()"
+                               OnClick="HandleShowVotes">
+                        @L["Reveal all votes"]
+                    </MudButton>
+                    <MudButton Variant="Variant.Text"
+                               Color="Color.Default"
+                               StartIcon="@Icons.Material.Filled.Refresh"
+                               Disabled="@ModeratorOnly()"
+                               OnClick="HandleClearVotes">
+                        @L["Reset round"]
+                    </MudButton>
+                </div>
+
+                @if (ModeratorOnly())
+                {
+                    <MudAlert Severity="Severity.Info" Variant="Variant.Outlined" Class="moderator-note">
+                        @L["A moderator can reveal or reset the room's votes."]
+                    </MudAlert>
+                }
+                else if (!HasRoomModerator())
+                {
+                    <MudAlert Severity="Severity.Info" Variant="Variant.Outlined" Class="moderator-note">
+                        @L["No moderator is in this room. Any participant can reveal or reset the votes."]
+                    </MudAlert>
+                }
+            </MudPaper>
+
+            <MudPaper Elevation="0" Class="panel participants-panel">
+                <UsersList Users="@Users"
+                           ShowVotes="@showVotes"
+                           Room="@GetConnectedRoom()" />
+            </MudPaper>
+        </div>
+    </section>
 }
 
 @code {
-    const string LOCAL_STORAGE_NAME = "PokerPlanning.UserInfo";
-    const string LOBBY = "Lobby";
+    private const string LOCAL_STORAGE_NAME = "PokerPlanning.UserInfo";
+    private const string LOBBY = "Lobby";
+    [Parameter]
+    public string? RoomCode { get; set; }
+
     private decimal customVote { get; set; }
     private string userName { get; set; } = string.Empty;
     private string userId = string.Empty;
-    private int[] sizeValues = new[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 };
     private Role role = Role.Observer;
-    private Dictionary<string, User> Users = new Dictionary<string, User>();
-    private bool showVotes = false;
-    private static Dictionary<string, List<string>> Rooms = new Dictionary<string, List<string>>();
-    private User currentUser = new();
-    private string TBD = "TBD";
-    public IMask mask1 = new RegexMask(@"^(?=.)\d*(\.\d+)?$");
+    private Dictionary<string, User> Users = new();
+    private bool showVotes;
+    private User? currentUser;
+    private string? lastProcessedInviteCode;
+    private string? inviteError;
+    private string? inviteLinkStatus;
+    private bool isInitializing = true;
+    private bool isConnecting;
+
     protected override async Task OnInitializedAsync()
     {
         _hubService.OnChange += StateHasChanged;
@@ -99,51 +261,143 @@ else
         _hubService.OnUserIDUpdated += UserIDUpdated;
         _hubService.OnUserLogOut += UserLogout;
 
-        currentUser = await localStorage.GetItemAsync<User>(LOCAL_STORAGE_NAME);
-        if (currentUser != null && !string.IsNullOrWhiteSpace(currentUser.Name))
+        try
         {
-            userName = currentUser.Name;
-            role = currentUser.Role;
-            StateHasChanged();
-            await Connect();
+            currentUser = await localStorage.GetItemAsync<User>(LOCAL_STORAGE_NAME);
+            if (currentUser != null && !string.IsNullOrWhiteSpace(currentUser.Name))
+            {
+                userName = currentUser.Name;
+                role = currentUser.Role;
+                await Connect();
+            }
+        }
+        finally
+        {
+            isInitializing = false;
         }
     }
-    async void UserLogout(object sender)
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (string.IsNullOrWhiteSpace(RoomCode))
+        {
+            lastProcessedInviteCode = null;
+            inviteError = null;
+            return;
+        }
+
+        if (_hubService.IsConnected &&
+            !string.Equals(lastProcessedInviteCode, RoomCode.Trim(), StringComparison.OrdinalIgnoreCase))
+        {
+            isInitializing = true;
+            try
+            {
+                await JoinInviteRoom();
+            }
+            finally
+            {
+                isInitializing = false;
+            }
+        }
+        else
+        {
+            await JoinInviteRoom();
+        }
+    }
+
+    private void UserLogout(object sender)
     {
         NavigationManager.NavigateTo(NavigationManager.Uri, forceLoad: true);
     }
 
-    private void UserIDUpdated(object sender, string id)
-    {
-        userId = id;
-    }
+    private void UserIDUpdated(object sender, string id) => userId = id;
 
     private void UsersUpdated(object sender, Dictionary<string, User> hubUsers)
     {
+        var previousRoom = GetConnectedRoom();
         Users = hubUsers;
+        if (Users.TryGetValue(userId, out var current))
+        {
+            role = current.Role;
+            if (!string.Equals(previousRoom, current.Room, StringComparison.OrdinalIgnoreCase))
+            {
+                showVotes = false;
+            }
+        }
     }
 
-    private void ShowVotesUpdated(object sender)
-    {
-        showVotes = true;
-    }
+    private void ShowVotesUpdated(object sender) => showVotes = true;
 
-    private void ClearVotesUpdated(object sender)
-    {
-        showVotes = false;
-    }
+    private void ClearVotesUpdated(object sender) => showVotes = false;
 
     private async Task Connect()
     {
-        await _hubService.Connect(userName, role);
+        isInitializing = true;
+        isConnecting = true;
+        try
+        {
+            await _hubService.Connect(userName, role);
+            await JoinInviteRoom();
+        }
+        finally
+        {
+            isConnecting = false;
+            isInitializing = false;
+        }
+    }
+
+    private async Task JoinInviteRoom()
+    {
+        var code = RoomCode?.Trim();
+        if (string.IsNullOrWhiteSpace(code) ||
+            !_hubService.IsConnected ||
+            string.Equals(lastProcessedInviteCode, code, StringComparison.OrdinalIgnoreCase))
+        {
+            return;
+        }
+
+        inviteError = null;
+        inviteLinkStatus = null;
+        if (await _hubService.JoinRoomByCode(code))
+        {
+            lastProcessedInviteCode = code;
+            return;
+        }
+
+        lastProcessedInviteCode = code;
+        inviteError = L["This room link is invalid or the room is no longer available. Ask the room host for a new link."].Value;
+    }
+
+    private string? GetCurrentRoomCode() =>
+        _hubService.RoomCodes.TryGetValue(GetConnectedRoom(), out var code) ? code : null;
+
+    private async Task CopyInviteLink()
+    {
+        var code = GetCurrentRoomCode();
+        if (string.IsNullOrWhiteSpace(code))
+        {
+            return;
+        }
+
+        var inviteUrl = new Uri(new Uri(NavigationManager.BaseUri), $"join/{Uri.EscapeDataString(code)}").AbsoluteUri;
+        try
+        {
+            await JSRuntime.InvokeVoidAsync("navigator.clipboard.writeText", inviteUrl);
+            inviteLinkStatus = L["Invite link copied."].Value;
+        }
+        catch (JSException)
+        {
+            inviteLinkStatus = L["Could not copy the invite link. Copy this URL from your browser: {0}", inviteUrl].Value;
+        }
     }
 
     private async Task HandleVoting(string vote)
     {
-        if(customVote.ToString() != vote)
+        if (customVote.ToString(CultureInfo.InvariantCulture) != vote)
         {
             customVote = 0;
         }
+
         await _hubService.SendVote(vote);
     }
 
@@ -154,95 +408,145 @@ else
         showVotes = false;
     }
 
-    private async Task HandleShowVotes()
-    {
-        await _hubService.ShowVotes();
-    }
-
-    private async Task HandleJoinRoomClick(string room)
-    {
-        await _hubService.JoinRoom(room);
-    }
+    private Task HandleShowVotes() => _hubService.ShowVotes();
 
     private Variant GetVoteColor(string vote)
     {
-        var user = Users.Values.Where(x => x.Name != null && x.Name.Equals(userName)).FirstOrDefault();
-        if(customVote.ToString() == vote && customVote > 0)
+        Users.TryGetValue(userId, out var user);
+        if (customVote.ToString(CultureInfo.InvariantCulture) == vote && customVote > 0)
         {
             return Variant.Filled;
         }
-        return user != null && user.Vote != null && user.Vote.Equals(vote) ? Variant.Filled : Variant.Outlined;
+
+        return _hubService.CurrentUser.Vote == vote || user?.Vote == vote
+            ? Variant.Filled
+            : Variant.Outlined;
     }
+
+    private string GetVoteClass(string vote) =>
+        GetVoteColor(vote) == Variant.Filled ? "vote-option vote-option-selected" : "vote-option";
 
     private bool GetVoteDisable()
     {
-        var user = Users.Values.Where(x => x.Name != null && x.Name.Equals(userName)).FirstOrDefault();
-        if (user != null && (user.Role == Role.Observer || user.Role == Role.Moderator))
-        {
-            return true;
-        }
-
-        if (showVotes)
-        {
-            return true;
-        }
-
-        return false;
+        Users.TryGetValue(userId, out var user);
+        return user?.Role is Role.Observer or Role.Moderator || showVotes;
     }
 
     private bool PersonalShowDisabled()
     {
-        if (Users != null && Users.ContainsKey(userId))
-        {
-            if (Users[userId].Role == Role.Observer || Users[userId].Role == Role.Moderator)
-
-            {
-                return false;
-            }
-            return string.IsNullOrWhiteSpace(Users[userId].Vote);
-        }
-        return true;
-    }
-
-    private bool IsConnectDisabled => string.IsNullOrEmpty(userName) || string.IsNullOrWhiteSpace(userName);
-
-    private bool IsConnected => _hubService.IsConnected;
-
-    private string GetConnectedRoom()
-    {
-        if (Users != null && Users.ContainsKey(userId))
-        {
-            return Users[userId].Room ?? "Lobby";
-        }
-        return "Lobby";
-    }
-
-    private bool ShowUsers()
-    {
-        if (Users.Keys.Count() >= 0 && Users.ContainsKey(userId) && Users[userId].Room != "Lobby")
+        if (!Users.TryGetValue(userId, out var user))
         {
             return true;
         }
-        return false;
+
+        return user.Role is Role.Observer or Role.Moderator ||
+            string.IsNullOrWhiteSpace(_hubService.CurrentUser.Vote);
     }
+
+    private bool IsConnected => _hubService.IsConnected;
+
+    private string GetConnectedRoom() =>
+        Users.TryGetValue(userId, out var user) ? user.Room ?? LOBBY : LOBBY;
+
+    private string[] CurrentVoteOptions
+    {
+        get
+        {
+            var room = GetConnectedRoom();
+            return _hubService.RoomVoteOptionsByName.FirstOrDefault(
+                entry => string.Equals(entry.Key, room, StringComparison.OrdinalIgnoreCase)).Value
+                ?? EstimationDecks.GetDefaultVoteOptions();
+        }
+    }
+
+    private bool IsTShirtDeck => EstimationDecks.IsTShirtDeck(CurrentVoteOptions);
+
+    private int EligibleVoterCount =>
+        Users.Values.Count(user =>
+            user.Room == GetConnectedRoom() && user.Role is Role.Dev or Role.QA);
+
+    private int PendingVoteCount =>
+        Users.Values.Count(user =>
+            user.Room == GetConnectedRoom() &&
+            user.Role is Role.Dev or Role.QA &&
+            !user.HasVoted);
+
+    private string VoteProgressLabel => EligibleVoterCount == 0
+        ? L["No voters yet"].Value
+        : PendingVoteCount == 0
+            ? L["All votes in"].Value
+            : L["{0} votes waiting", PendingVoteCount].Value;
+
+    private string VoteProgressClass => EligibleVoterCount == 0
+        ? "vote-progress vote-progress-empty"
+        : PendingVoteCount == 0
+            ? "vote-progress vote-progress-complete"
+            : "vote-progress";
+
+    private double GetAverage(Role role)
+    {
+        var votes = new List<decimal>();
+        foreach (var user in Users.Values)
+        {
+            if (user.Room == GetConnectedRoom() &&
+                user.Role == role &&
+                decimal.TryParse(user.Vote, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var vote))
+            {
+                votes.Add(vote);
+            }
+        }
+
+        return votes.Count == 0 ? 0 : (double)votes.Average();
+    }
+
+    private string GetAverageDisplay(Role role)
+    {
+        if (IsTShirtDeck)
+        {
+            return EstimationDecks.GetTShirtAverage(
+                Users.Values
+                    .Where(user => user.Room == GetConnectedRoom() && user.Role == role)
+                    .Select(user => user.Vote)) ?? string.Empty;
+        }
+
+        return GetAverage(role).ToString("0.##");
+    }
+
+    private bool HasAverageVotes(Role role) =>
+        IsTShirtDeck
+            ? EstimationDecks.GetTShirtAverage(
+                Users.Values
+                    .Where(user => user.Room == GetConnectedRoom() && user.Role == role)
+                    .Select(user => user.Vote)) is not null
+            : HasNumericVotes(role);
+
+    private bool HasNumericVotes(Role role) =>
+        Users.Values.Any(user =>
+            user.Room == GetConnectedRoom() &&
+            user.Role == role &&
+            decimal.TryParse(user.Vote, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out _));
+
+    private bool HasRoomModerator() =>
+        Users.Values.Any(user => user.Room == GetConnectedRoom() && user.Role == Role.Moderator);
 
     private bool ModeratorOnly()
     {
-        var room = GetConnectedRoom();
-        if (Users.Values.Any(x => x.Role == Role.Moderator && x.Room == room))
-        if (Users.Values.Any(x => x.Role == Role.Moderator))
+        if (!Users.TryGetValue(userId, out var user) || user.Room != GetConnectedRoom())
         {
-            if (role != Role.Moderator)
-            {
-                return true;
-            }
+            return true;
         }
-        return false;
-    }
 
+        return HasRoomModerator() && user.Role != Role.Moderator;
+    }
 
     public async ValueTask DisposeAsync()
     {
+        _hubService.OnChange -= StateHasChanged;
+        _hubService.OnUsersUpdated -= UsersUpdated;
+        _hubService.OnShowVotes -= ShowVotesUpdated;
+        _hubService.OnClearVotes -= ClearVotesUpdated;
+        _hubService.OnUserIDUpdated -= UserIDUpdated;
+        _hubService.OnUserLogOut -= UserLogout;
         await _hubService.Dispose();
     }
 }

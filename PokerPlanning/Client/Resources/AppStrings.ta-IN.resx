@@ -1,0 +1,279 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Not found" xml:space="preserve">
+    <value>காணப்படவில்லை</value>
+  </data>
+  <data name="Sorry, there's nothing at this address." xml:space="preserve">
+    <value>மன்னிக்கவும், இந்த முகவரியில் எதுவும் இல்லை.</value>
+  </data>
+  <data name="Poker Planning" xml:space="preserve">
+    <value>Poker Planning</value>
+  </data>
+  <data name="PLANNING, WITH EVERYONE IN THE ROOM" xml:space="preserve">
+    <value>திட்டமிடல், அறையில் அனைவரும்</value>
+  </data>
+  <data name="Better estimates." xml:space="preserve">
+    <value>சிறந்த மதிப்பீடுகள்.</value>
+  </data>
+  <data name="Stronger teams." xml:space="preserve">
+    <value>வலுவான அணிகள்.</value>
+  </data>
+  <data name="Bring your team together, share perspectives, and find a confident estimate for the work ahead." xml:space="preserve">
+    <value>உங்கள் குழுவை ஒன்றிணைக்கவும், முன்னோக்குகளைப் பகிர்ந்து கொள்ளவும், மேலும் எதிர்கால வேலைக்கான நம்பிக்கையான மதிப்பீட்டைக் கண்டறியவும்.</value>
+  </data>
+  <data name="Vote independently" xml:space="preserve">
+    <value>சுயேச்சையாக வாக்களியுங்கள்</value>
+  </data>
+  <data name="Reveal together" xml:space="preserve">
+    <value>ஒன்றாக வெளிப்படுத்துங்கள்</value>
+  </data>
+  <data name="Move forward as a team" xml:space="preserve">
+    <value>ஒரு குழுவாக முன்னேறுங்கள்</value>
+  </data>
+  <data name="Loading Poker Planning" xml:space="preserve">
+    <value>ஏற்றுகிறது Poker Planning</value>
+  </data>
+  <data name="Joining your planning room" xml:space="preserve">
+    <value>உங்கள் திட்டமிடல் அறையில் இணைகிறது</value>
+  </data>
+  <data name="Join your team" xml:space="preserve">
+    <value>உங்கள் அணியில் சேரவும்</value>
+  </data>
+  <data name="Choose a name and role to get started." xml:space="preserve">
+    <value>தொடங்குவதற்கு ஒரு பெயரையும் பாத்திரத்தையும் தேர்வு செய்யவும்.</value>
+  </data>
+  <data name="Your name and role are saved on this device." xml:space="preserve">
+    <value>இந்தச் சாதனத்தில் உங்கள் பெயர் மற்றும் பங்கு சேமிக்கப்பட்டுள்ளது.</value>
+  </data>
+  <data name="TEAM ESTIMATION" xml:space="preserve">
+    <value>குழு மதிப்பீடு</value>
+  </data>
+  <data name="Rooms" xml:space="preserve">
+    <value>அறைகள்</value>
+  </data>
+  <data name="Open rooms" xml:space="preserve">
+    <value>திறந்த அறைகள்</value>
+  </data>
+  <data name="Make every estimate a team decision." xml:space="preserve">
+    <value>ஒவ்வொரு மதிப்பீட்டையும் ஒரு குழு முடிவை எடுக்கவும்.</value>
+  </data>
+  <data name="View on GitHub" xml:space="preserve">
+    <value>GitHub இல் காண்க</value>
+  </data>
+  <data name="TEAM SPACES" xml:space="preserve">
+    <value>குழு இடங்கள்</value>
+  </data>
+  <data name="Planning rooms" xml:space="preserve">
+    <value>திட்டமிடல் அறைகள்</value>
+  </data>
+  <data name="New room" xml:space="preserve">
+    <value>புதிய அறை</value>
+  </data>
+  <data name="Connecting to planning rooms…" xml:space="preserve">
+    <value>திட்டமிடல் அறைகளுடன் இணைக்கிறது…</value>
+  </data>
+  <data name="{0} participants" xml:space="preserve">
+    <value>{0} பங்கேற்பாளர்கள்</value>
+  </data>
+  <data name="Current room" xml:space="preserve">
+    <value>இந்த அறையில்</value>
+  </data>
+  <data name="No active rooms yet" xml:space="preserve">
+    <value>இன்னும் செயலில் உள்ள அறைகள் இல்லை</value>
+  </data>
+  <data name="Create a room and invite your team to start estimating." xml:space="preserve">
+    <value>ஒரு அறையை உருவாக்கி, மதிப்பிடத் தொடங்க உங்கள் குழுவை அழைக்கவும்.</value>
+  </data>
+  <data name="Create a room" xml:space="preserve">
+    <value>ஒரு அறையை உருவாக்கவும்</value>
+  </data>
+  <data name="Give your team a shared space to plan together." xml:space="preserve">
+    <value>ஒன்றாக திட்டமிட உங்கள் குழுவிற்கு பகிரப்பட்ட இடத்தை வழங்கவும்.</value>
+  </data>
+  <data name="Room name" xml:space="preserve">
+    <value>அறையின் பெயர்</value>
+  </data>
+  <data name="Room name is required!" xml:space="preserve">
+    <value>அறையின் பெயர் தேவை!</value>
+  </data>
+  <data name="Sizing scale" xml:space="preserve">
+    <value>மதிப்பீட்டு அளவுகோல்</value>
+  </data>
+  <data name="Current (1-11)" xml:space="preserve">
+    <value>தற்போதைய (1-11)</value>
+  </data>
+  <data name="Fibonacci" xml:space="preserve">
+    <value>ஃபிபோனாச்சி</value>
+  </data>
+  <data name="T-shirt sizes" xml:space="preserve">
+    <value>டி-ஷர்ட் அளவுகள்</value>
+  </data>
+  <data name="Custom numbers" xml:space="preserve">
+    <value>தனிப்பயன் எண்கள்</value>
+  </data>
+  <data name="Custom sizes" xml:space="preserve">
+    <value>தனிப்பயன் அளவுகள்</value>
+  </data>
+  <data name="Separate sizes with commas, for example: 1, 2, 3, 5, 8." xml:space="preserve">
+    <value>அளவுகளை காற்புள்ளிகளால் பிரிக்கவும், எடுத்துக்காட்டு: 1, 2, 3, 5, 8.</value>
+  </data>
+  <data name="Enter 1 to 20 unique positive numbers separated by commas." xml:space="preserve">
+    <value>காற்புள்ளிகளால் பிரிக்கப்பட்ட 1 முதல் 20 தனித்த நேர்ம எண்களை உள்ளிடவும்.</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>ரத்து செய்</value>
+  </data>
+  <data name="Create room" xml:space="preserve">
+    <value>அறையை உருவாக்கவும்</value>
+  </data>
+  <data name="YOUR PROFILE" xml:space="preserve">
+    <value>உங்கள் சுயவிவரம்</value>
+  </data>
+  <data name="Account settings" xml:space="preserve">
+    <value>கணக்கு அமைப்புகள்</value>
+  </data>
+  <data name="Update the name and role your team sees in planning rooms." xml:space="preserve">
+    <value>திட்டமிடல் அறைகளில் உங்கள் குழு பார்க்கும் பெயரையும் பங்கையும் புதுப்பிக்கவும்.</value>
+  </data>
+  <data name="Username" xml:space="preserve">
+    <value>பயனர் பெயர்</value>
+  </data>
+  <data name="User name is required!" xml:space="preserve">
+    <value>பயனர் பெயர் தேவை!</value>
+  </data>
+  <data name="Role" xml:space="preserve">
+    <value>பங்கு</value>
+  </data>
+  <data name="Save changes" xml:space="preserve">
+    <value>மாற்றங்களைச் சேமிக்கவும்</value>
+  </data>
+  <data name="Log out" xml:space="preserve">
+    <value>வெளியேறு</value>
+  </data>
+  <data name="Name is required!" xml:space="preserve">
+    <value>பெயர் தேவை!</value>
+  </data>
+  <data name="Your name" xml:space="preserve">
+    <value>உங்கள் பெயர்</value>
+  </data>
+  <data name="Your role" xml:space="preserve">
+    <value>உங்கள் பங்கு</value>
+  </data>
+  <data name="Join planning" xml:space="preserve">
+    <value>திட்டமிடலில் சேரவும்</value>
+  </data>
+  <data name="IN THIS ROOM" xml:space="preserve">
+    <value>இந்த அறையில்</value>
+  </data>
+  <data name="Participants" xml:space="preserve">
+    <value>பங்கேற்பாளர்கள்</value>
+  </data>
+  <data name="TEAM MEMBER" xml:space="preserve">
+    <value>குழு உறுப்பினர்</value>
+  </data>
+  <data name="ESTIMATE" xml:space="preserve">
+    <value>மதிப்பீடு</value>
+  </data>
+  <data name="Voted" xml:space="preserve">
+    <value>வாக்களித்தார்</value>
+  </data>
+  <data name="Thinking" xml:space="preserve">
+    <value>யோசிக்கிறேன்</value>
+  </data>
+  <data name="Waiting for teammates to join." xml:space="preserve">
+    <value>அணியினர் சேர்வதற்குக் காத்திருக்கிறது.</value>
+  </data>
+  <data name="ACTIVE SESSION" xml:space="preserve">
+    <value>செயலில் அமர்வு</value>
+  </data>
+  <data name="Choose the estimate that feels right to you." xml:space="preserve">
+    <value>உங்களுக்குச் சரியாகத் தோன்றும் மதிப்பீட்டைத் தேர்ந்தெடுங்கள்.</value>
+  </data>
+  <data name="Copy invite link" xml:space="preserve">
+    <value>அழைப்பு இணைப்பை நகலெடுக்கவும்</value>
+  </data>
+  <data name="Live session" xml:space="preserve">
+    <value>நேரடி அமர்வு</value>
+  </data>
+  <data name="Invite link copied." xml:space="preserve">
+    <value>அழைப்பு இணைப்பு நகலெடுக்கப்பட்டது.</value>
+  </data>
+  <data name="Could not copy the invite link. Copy this URL from your browser: {0}" xml:space="preserve">
+    <value>அழைப்பு இணைப்பை நகலெடுக்க முடியவில்லை. இந்த URL ஐ உங்கள் உலாவியில் இருந்து நகலெடுக்கவும்: {0}</value>
+  </data>
+  <data name="This room link is invalid or the room is no longer available. Ask the room host for a new link." xml:space="preserve">
+    <value>இந்த அறை இணைப்பு தவறானது அல்லது அறை இனி கிடைக்காது. புதிய இணைப்பை அறை ஹோஸ்டிடம் கேளுங்கள்.</value>
+  </data>
+  <data name="Cast your vote" xml:space="preserve">
+    <value>வாக்களிக்கவும்</value>
+  </data>
+  <data name="Your estimate stays private until the reveal." xml:space="preserve">
+    <value>உங்கள் மதிப்பீடு வெளிப்படுத்தப்படும் வரை தனிப்பட்டதாக இருக்கும்.</value>
+  </data>
+  <data name="Team averages" xml:space="preserve">
+    <value>அணியின் சராசரி</value>
+  </data>
+  <data name="{0} average" xml:space="preserve">
+    <value>{0} சராசரி</value>
+  </data>
+  <data name="Custom estimate" xml:space="preserve">
+    <value>விருப்ப மதிப்பீடு</value>
+  </data>
+  <data name="Use estimate" xml:space="preserve">
+    <value>மதிப்பீட்டைப் பயன்படுத்தவும்</value>
+  </data>
+  <data name="Show my vote" xml:space="preserve">
+    <value>என் வாக்கைக் காட்டு</value>
+  </data>
+  <data name="Reveal all votes" xml:space="preserve">
+    <value>அனைத்து வாக்குகளையும் வெளிப்படுத்துங்கள்</value>
+  </data>
+  <data name="Reset round" xml:space="preserve">
+    <value>சுற்று மீட்டமை</value>
+  </data>
+  <data name="A moderator can reveal or reset the room's votes." xml:space="preserve">
+    <value>மதிப்பீட்டாளர் அறையின் வாக்குகளை வெளிப்படுத்தலாம் அல்லது மீட்டமைக்கலாம்.</value>
+  </data>
+  <data name="No moderator is in this room. Any participant can reveal or reset the votes." xml:space="preserve">
+    <value>இந்த அறையில் மதிப்பீட்டாளர் யாரும் இல்லை. எந்தவொரு பங்கேற்பாளரும் வாக்குகளை வெளிப்படுத்தலாம் அல்லது மீட்டமைக்கலாம்.</value>
+  </data>
+  <data name="No voters yet" xml:space="preserve">
+    <value>இதுவரை வாக்காளர்கள் இல்லை</value>
+  </data>
+  <data name="All votes in" xml:space="preserve">
+    <value>அனைத்து வாக்குகளும்</value>
+  </data>
+  <data name="{0} votes waiting" xml:space="preserve">
+    <value>{0} வாக்குகள் காத்திருக்கின்றன</value>
+  </data>
+  <data name="Developer" xml:space="preserve">
+    <value>டெவலப்பர்</value>
+  </data>
+  <data name="QA" xml:space="preserve">
+    <value>QA</value>
+  </data>
+  <data name="Observer" xml:space="preserve">
+    <value>பார்வையாளர்</value>
+  </data>
+  <data name="Moderator" xml:space="preserve">
+    <value>மதிப்பீட்டாளர்</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>மொழி</value>
+  </data>
+  <data name="Skip to main content" xml:space="preserve">
+    <value>முக்கிய உள்ளடக்கத்திற்குச் செல்லவும்</value>
+  </data>
+</root>

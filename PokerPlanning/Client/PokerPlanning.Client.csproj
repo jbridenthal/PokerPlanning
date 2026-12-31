@@ -1,7 +1,8 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
 
   <PropertyGroup>
-    <TargetFramework>net7.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
+    <BlazorWebAssemblyLoadAllGlobalizationData>true</BlazorWebAssemblyLoadAllGlobalizationData>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UserSecretsId>62c049a7-5c95-4ffb-90da-91b225bab3df</UserSecretsId>
@@ -10,16 +11,40 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Blazored.LocalStorage" Version="4.4.0" />
-    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="7.0.13" />
-    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="7.0.13" PrivateAssets="all" />
-    <PackageReference Include="Microsoft.AspNetCore.SignalR.Client" Version="7.0.13" />
-    <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.19.5" />
-    <PackageReference Include="MudBlazor" Version="6.11.0" />
+    <PackageReference Include="Blazored.LocalStorage" Version="4.5.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="11.0.1" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="11.0.1" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.AspNetCore.SignalR.Client" Version="11.0.1" />
+    <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.23.0" />
+    <PackageReference Include="MudBlazor" Version="9.17.0" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Shared\PokerPlanning.Shared.csproj" />
   </ItemGroup>
+
+  <Target Name="GenerateLanguagePackCatalog" BeforeTargets="CoreCompile">
+    <ItemGroup>
+      <_LocalizedLanguagePack Include="Resources\AppStrings.*.resx">
+      </_LocalizedLanguagePack>
+      <_LanguagePackCatalogLine Include="namespace PokerPlanning.Client.Services" />
+      <_LanguagePackCatalogLine Include="{" />
+      <_LanguagePackCatalogLine Include="internal static class GeneratedLanguagePackCatalog" />
+      <_LanguagePackCatalogLine Include="{" />
+      <_LanguagePackCatalogLine Include="    internal static readonly string[] ResourceNames = new[]" />
+      <_LanguagePackCatalogLine Include="    {" />
+      <_LanguagePackCatalogLine Include="        &quot;AppStrings.en&quot;," />
+      <_LanguagePackCatalogLine Include="@(_LocalizedLanguagePack->'        &quot;%(Filename)&quot;,')" />
+      <_LanguagePackCatalogLine Include="    }%3B" />
+      <_LanguagePackCatalogLine Include="}" />
+      <_LanguagePackCatalogLine Include="}" />
+      <Compile Include="$(IntermediateOutputPath)GeneratedLanguagePackCatalog.g.cs" />
+    </ItemGroup>
+    <WriteLinesToFile
+      File="$(IntermediateOutputPath)GeneratedLanguagePackCatalog.g.cs"
+      Lines="@(_LanguagePackCatalogLine)"
+      Overwrite="true"
+      WriteOnlyWhenDifferent="true" />
+  </Target>
 
 </Project>

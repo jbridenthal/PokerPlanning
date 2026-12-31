@@ -3,19 +3,63 @@
 
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>PokerPlanning</title>
     <base href="/" />
-    <link href="css/bootstrap/bootstrap.min.css" rel="stylesheet" />
-    <link href="css/app.css" rel="stylesheet" />
-    <link href="PokerPlanning.Client.styles.css" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap" rel="stylesheet" />
     <link href="_content/MudBlazor/MudBlazor.min.css" rel="stylesheet" />
+    <link href="PokerPlanning.Client.styles.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&amp;family=Noto+Sans+Arabic:wght@400;500;600;700;800&amp;family=Noto+Sans+Bengali:wght@400;500;600;700;800&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700;800&amp;family=Noto+Sans+Gujarati:wght@400;500;600;700;800&amp;family=Noto+Sans+Gurmukhi:wght@400;500;600;700;800&amp;family=Noto+Sans+Kannada:wght@400;500;600;700;800&amp;family=Noto+Sans+Malayalam:wght@400;500;600;700;800&amp;family=Noto+Nastaliq+Urdu:wght@400;500;600;700;800&amp;family=Noto+Sans+Tamil:wght@400;500;600;700;800&amp;family=Noto+Sans+Telugu:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=cards_stack&display=block" rel="stylesheet" />
+    <link href="css/app.css?v=27" rel="stylesheet" />
+    <script>
+        window.setDocumentCulture = (culture, isRightToLeft) => {
+            document.documentElement.lang = culture;
+            document.documentElement.dir = isRightToLeft ? "rtl" : "ltr";
+        };
+    </script>
 
 </head>
 
 <body>
-    <div id="app">Loading...</div>
+    <div id="app">
+        <div class="app-loading startup-loading">
+            <div class="startup-loading-content">
+                <div class="startup-welcome-intro">
+                    <div class="welcome-emblem" aria-hidden="true">
+                        <span class="material-symbols-outlined">cards_stack</span>
+                    </div>
+                    <div class="eyebrow">PLANNING, WITH EVERYONE IN THE ROOM</div>
+                    <h1 class="welcome-title">
+                        Better estimates.<br />
+                        <span>Stronger teams.</span>
+                    </h1>
+                    <p class="welcome-description">
+                        Bring your team together, share perspectives, and find a confident estimate for the work ahead.
+                    </p>
+                    <div class="welcome-benefits">
+                        <div class="welcome-benefit">
+                            <span class="benefit-index">01</span>
+                            <span>Vote independently</span>
+                        </div>
+                        <div class="welcome-benefit">
+                            <span class="benefit-index">02</span>
+                            <span>Reveal together</span>
+                        </div>
+                        <div class="welcome-benefit">
+                            <span class="benefit-index">03</span>
+                            <span>Move forward as a team</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="startup-loading-status" role="status" aria-live="polite">
+                    <span class="loading-ring" aria-hidden="true"></span>
+                    <span class="app-loading-label">Loading Poker Planning</span>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <div id="blazor-error-ui">
         An unhandled error has occurred.

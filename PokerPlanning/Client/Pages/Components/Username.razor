@@ -1,20 +1,39 @@
-﻿<div class="input-group">
-    <MudGrid>
-        <MudItem xs="8">
-            <MudTextField @bind-Value="UserNameSelection" Required="true" RequiredError="Name is required!" Label="Name" Variant="Variant.Text" Clearable="true"></MudTextField>
-        </MudItem>
-        <MudItem xs="8">
-            <MudSelect style="width:15rem" @bind-Value="SelectedRoleSelection" Label="Role" Variant="Variant.Outlined" AnchorOrigin="Origin.BottomCenter">
-                @foreach (Role item in Enum.GetValues(typeof(Role)))
-                {
-                    <MudSelectItem Value="@item">@item</MudSelectItem>
-                }
-            </MudSelect>
-        </MudItem>
-        <MudItem xs="12">
-            <MudButton Variant="Variant.Filled" Color="Color.Primary" @onclick="@(()=>OnConnectCallBack.InvokeAsync())" Disabled="IsConnectDisabled"><MudText>Connect</MudText></MudButton>
-        </MudItem>
-    </MudGrid>
+﻿@inject IStringLocalizer<AppStrings> L
+
+<div class="connect-form">
+    <MudTextField T="string"
+                  Value="@UserName"
+                  ValueChanged="@UserNameChanged"
+                  Immediate="true"
+                  Required="true"
+                  RequiredError="@L["Name is required!"]"
+                  MaxLength="32"
+                  Label="@L["Your name"]"
+                  Variant="Variant.Outlined"
+                  Adornment="Adornment.Start"
+                  AdornmentIcon="@Icons.Material.Filled.PersonOutline"
+                  Clearable="true"
+                  Class="connect-field" />
+    <MudSelect T="Role"
+               Value="@SelectedRole"
+               ValueChanged="@SelectedRoleChanged"
+               Label="@L["Your role"]"
+               Variant="Variant.Outlined"
+               AnchorOrigin="Origin.BottomCenter"
+               Class="connect-field">
+        @foreach (Role item in Enum.GetValues<Role>())
+        {
+            <MudSelectItem Value="@item">@L[AppStrings.RoleKey(item)]</MudSelectItem>
+        }
+    </MudSelect>
+    <MudButton Variant="Variant.Filled"
+               Color="Color.Primary"
+               EndIcon="@Icons.Material.Filled.ArrowForward"
+               OnClick="@(() => OnConnectCallBack.InvokeAsync())"
+               Disabled="@IsConnectDisabled"
+               Class="connect-button">
+        @L["Join planning"]
+    </MudButton>
 </div>
 
 @code {
@@ -33,17 +52,5 @@
     [Parameter]
     public EventCallback<Role> SelectedRoleChanged { get; set; }
 
-    private string UserNameSelection
-    {
-        get => UserName ?? string.Empty;
-        set => UserNameChanged.InvokeAsync(value);
-    }
-
-    private Role SelectedRoleSelection
-    {
-        get => SelectedRole;
-        set => SelectedRoleChanged.InvokeAsync(value);
-    }
-
-    public bool IsConnectDisabled => string.IsNullOrEmpty(UserName) || string.IsNullOrWhiteSpace(UserName);
+    public bool IsConnectDisabled => string.IsNullOrWhiteSpace(UserName);
 }

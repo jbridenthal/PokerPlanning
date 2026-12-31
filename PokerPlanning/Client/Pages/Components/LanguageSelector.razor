@@ -1,0 +1,20 @@
+@inject IStringLocalizer<AppStrings> L
+@inject LanguagePreferenceService LanguagePreference
+
+<MudSelect T="string"
+           Value="@LanguagePreference.CurrentCultureName"
+           ValueChanged="ChangeLanguage"
+           Label="@L["Language"]"
+           Variant="Variant.Outlined"
+           Dense="true"
+           Class="language-selector">
+    @foreach (var language in LanguagePreferenceService.Languages)
+    {
+        <MudSelectItem Value="@language.CultureName">@language.Name</MudSelectItem>
+    }
+</MudSelect>
+
+@code {
+    private Task ChangeLanguage(string cultureName) =>
+        LanguagePreference.ChangeLanguageAsync(cultureName);
+}

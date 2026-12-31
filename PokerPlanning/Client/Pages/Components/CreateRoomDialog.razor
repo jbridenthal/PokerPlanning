@@ -1,25 +1,88 @@
-﻿@inject ISnackbar Snackbar
+@inject IStringLocalizer<AppStrings> L
+@using PokerPlanning.Shared
 
-
-<MudDialog>
+<MudDialog DefaultFocus="DefaultFocus.FirstChild">
     <TitleContent>
-        <MudText Typo="Typo.h6">
-            <MudIcon Icon="@Icons.Material.Filled.Create" Class="mr-3 mb-n1"/>
-           CreateRoom
-        </MudText>
+        <div class="create-room-dialog-heading">
+            <div class="create-room-dialog-icon">
+                <MudIcon Icon="@Icons.Material.Filled.MeetingRoom" />
+            </div>
+            <div>
+                <MudText Class="eyebrow">@L["TEAM SPACES"]</MudText>
+                <MudText Typo="Typo.h6" HtmlTag="h2" Class="panel-title">@L["Create a room"]</MudText>
+                <MudText Class="panel-description">@L["Give your team a shared space to plan together."]</MudText>
+            </div>
+        </div>
     </TitleContent>
     <DialogContent>
-        <MudTextField @bind-Value="@newRoomName" Label="Room Name"/>
+        <MudStack Spacing="2">
+            <MudTextField T="string"
+                          @bind-Value="@newRoomName"
+                          Label="@L["Room name"]"
+                          Variant="Variant.Outlined"
+                          Required="true"
+                          RequiredError="@L["Room name is required!"]"
+                          MaxLength="48"
+                          Immediate="true"
+                          Class="create-room-dialog-field" />
+            <MudSelect T="EstimationDeck"
+                       @bind-Value="selectedDeck"
+                       Label="@L["Sizing scale"]"
+                       Variant="Variant.Outlined"
+                       Class="create-room-dialog-field">
+                <MudSelectItem Value="@EstimationDeck.Current">@L["Current (1-11)"]</MudSelectItem>
+                <MudSelectItem Value="@EstimationDeck.Fibonacci">@L["Fibonacci"]</MudSelectItem>
+                <MudSelectItem Value="@EstimationDeck.TShirt">@L["T-shirt sizes"]</MudSelectItem>
+                <MudSelectItem Value="@EstimationDeck.Custom">@L["Custom numbers"]</MudSelectItem>
+            </MudSelect>
+            @if (selectedDeck == EstimationDeck.Custom)
+            {
+                <MudTextField T="string"
+                              @bind-Value="customSizes"
+                              Label="@L["Custom sizes"]"
+                              Placeholder="1, 2, 3, 5, 8"
+                              Variant="Variant.Outlined"
+                              Immediate="true"
+                              Class="create-room-dialog-field" />
+                <MudText Typo="Typo.caption" Class="panel-description">
+                    @L["Separate sizes with commas, for example: 1, 2, 3, 5, 8."]
+                </MudText>
+                @if (!string.IsNullOrWhiteSpace(customSizes) && !HasValidSizing)
+                {
+                        <div role="alert">
+                            <MudText Color="Color.Error">
+                                @L["Enter 1 to 20 unique positive numbers separated by commas."]
+                            </MudText>
+                        </div>
+                }
+            }
+        </MudStack>
     </DialogContent>
     <DialogActions>
-        <MudButton OnClick="Cancel">Cancel</MudButton>
-        <MudButton Color="Color.Error" OnClick="CreateRoom">Create Room</MudButton>
+        <MudButton Variant="Variant.Outlined"
+                   Color="Color.Default"
+                   Class="create-room-dialog-action"
+                   OnClick="Cancel">
+            @L["Cancel"]
+        </MudButton>
+        <MudButton Color="Color.Primary"
+                   Variant="Variant.Filled"
+                   StartIcon="@Icons.Material.Filled.Add"
+                   Class="create-room-dialog-action"
+                   Disabled="@(!CanCreateRoom)"
+                   OnClick="CreateRoom">
+            @L["Create room"]
+        </MudButton>
     </DialogActions>
 </MudDialog>
 
 @code {
-    [CascadingParameter] MudDialogInstance MudDialog { get; set; }
+    [CascadingParameter] IMudDialogInstance MudDialog { get; set; } = null!;
     private string newRoomName = string.Empty;
+    private string customSizes = string.Empty;
+    private EstimationDeck selectedDeck = EstimationDeck.Current;
+    private bool HasValidSizing => EstimationDecks.TryGetVoteOptions(selectedDeck, customSizes, out _);
+    private bool CanCreateRoom => !string.IsNullOrWhiteSpace(newRoomName) && HasValidSizing;
 
     private void Cancel()
     {
@@ -28,7 +91,16 @@
 
     private void CreateRoom()
     {
-        //Snackbar.Add($"Room {newRoomName} Created", Severity.Success);
-        MudDialog.Close(DialogResult.Ok(newRoomName));
+        var roomName = newRoomName.Trim();
+        if (!string.IsNullOrWhiteSpace(roomName) &&
+            EstimationDecks.TryGetVoteOptions(selectedDeck, customSizes, out _))
+        {
+            MudDialog.Close(DialogResult.Ok(new CreateRoomRequest
+            {
+                RoomName = roomName,
+                Deck = selectedDeck,
+                CustomSizes = customSizes
+            }));
+        }
     }
 }

@@ -1,0 +1,279 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Not found" xml:space="preserve">
+    <value>見つかりません</value>
+  </data>
+  <data name="Sorry, there's nothing at this address." xml:space="preserve">
+    <value>申し訳ありませんが、このアドレスには何もありません。</value>
+  </data>
+  <data name="Poker Planning" xml:space="preserve">
+    <value>Poker Planning</value>
+  </data>
+  <data name="PLANNING, WITH EVERYONE IN THE ROOM" xml:space="preserve">
+    <value>部屋にいる全員と一緒に計画を立てる</value>
+  </data>
+  <data name="Better estimates." xml:space="preserve">
+    <value>より良い見積もり。</value>
+  </data>
+  <data name="Stronger teams." xml:space="preserve">
+    <value>より強力なチーム。</value>
+  </data>
+  <data name="Bring your team together, share perspectives, and find a confident estimate for the work ahead." xml:space="preserve">
+    <value>チームを結集し、視点を共有し、今後の作業に対する自信を持った見積もりを見つけてください。</value>
+  </data>
+  <data name="Vote independently" xml:space="preserve">
+    <value>独立して投票する</value>
+  </data>
+  <data name="Reveal together" xml:space="preserve">
+    <value>一緒に明らかにする</value>
+  </data>
+  <data name="Move forward as a team" xml:space="preserve">
+    <value>チームとして前進する</value>
+  </data>
+  <data name="Loading Poker Planning" xml:space="preserve">
+    <value>Poker Planningを読み込み中</value>
+  </data>
+  <data name="Joining your planning room" xml:space="preserve">
+    <value>計画室に参加する</value>
+  </data>
+  <data name="Join your team" xml:space="preserve">
+    <value>チームに参加しましょう</value>
+  </data>
+  <data name="Choose a name and role to get started." xml:space="preserve">
+    <value>開始するには、名前と役割を選択してください。</value>
+  </data>
+  <data name="Your name and role are saved on this device." xml:space="preserve">
+    <value>あなたの名前と役割がこのデバイスに保存されます。</value>
+  </data>
+  <data name="TEAM ESTIMATION" xml:space="preserve">
+    <value>チームの推定</value>
+  </data>
+  <data name="Rooms" xml:space="preserve">
+    <value>客室</value>
+  </data>
+  <data name="Open rooms" xml:space="preserve">
+    <value>オープンルーム</value>
+  </data>
+  <data name="Make every estimate a team decision." xml:space="preserve">
+    <value>すべての見積もりをチームの決定に基づいて決定します。</value>
+  </data>
+  <data name="View on GitHub" xml:space="preserve">
+    <value>GitHub で見る</value>
+  </data>
+  <data name="TEAM SPACES" xml:space="preserve">
+    <value>チームスペース</value>
+  </data>
+  <data name="Planning rooms" xml:space="preserve">
+    <value>企画室</value>
+  </data>
+  <data name="New room" xml:space="preserve">
+    <value>新しい部屋</value>
+  </data>
+  <data name="Connecting to planning rooms…" xml:space="preserve">
+    <value>プランニング ルームに接続中…</value>
+  </data>
+  <data name="{0} participants" xml:space="preserve">
+    <value>{0} 人の参加者</value>
+  </data>
+  <data name="Current room" xml:space="preserve">
+    <value>この部屋で</value>
+  </data>
+  <data name="No active rooms yet" xml:space="preserve">
+    <value>アクティブなルームはまだありません</value>
+  </data>
+  <data name="Create a room and invite your team to start estimating." xml:space="preserve">
+    <value>ルームを作成し、チームを招待して見積もりを開始します。</value>
+  </data>
+  <data name="Create a room" xml:space="preserve">
+    <value>部屋を作成する</value>
+  </data>
+  <data name="Give your team a shared space to plan together." xml:space="preserve">
+    <value>チームに共有スペースを与えて一緒に計画を立てましょう。</value>
+  </data>
+  <data name="Room name" xml:space="preserve">
+    <value>部屋名</value>
+  </data>
+  <data name="Room name is required!" xml:space="preserve">
+    <value>部屋名は必須です！</value>
+  </data>
+  <data name="Sizing scale" xml:space="preserve">
+    <value>見積もり尺度</value>
+  </data>
+  <data name="Current (1-11)" xml:space="preserve">
+    <value>現在（1-11）</value>
+  </data>
+  <data name="Fibonacci" xml:space="preserve">
+    <value>フィボナッチ</value>
+  </data>
+  <data name="T-shirt sizes" xml:space="preserve">
+    <value>Tシャツサイズ</value>
+  </data>
+  <data name="Custom numbers" xml:space="preserve">
+    <value>カスタム数値</value>
+  </data>
+  <data name="Custom sizes" xml:space="preserve">
+    <value>カスタムサイズ</value>
+  </data>
+  <data name="Separate sizes with commas, for example: 1, 2, 3, 5, 8." xml:space="preserve">
+    <value>サイズはカンマで区切ってください。例: 1, 2, 3, 5, 8。</value>
+  </data>
+  <data name="Enter 1 to 20 unique positive numbers separated by commas." xml:space="preserve">
+    <value>カンマ区切りで1～20個の重複しない正の数を入力してください。</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="Create room" xml:space="preserve">
+    <value>ルームを作成する</value>
+  </data>
+  <data name="YOUR PROFILE" xml:space="preserve">
+    <value>あなたのプロフィール</value>
+  </data>
+  <data name="Account settings" xml:space="preserve">
+    <value>アカウント設定</value>
+  </data>
+  <data name="Update the name and role your team sees in planning rooms." xml:space="preserve">
+    <value>計画室でチームに表示される名前と役割を更新します。</value>
+  </data>
+  <data name="Username" xml:space="preserve">
+    <value>ユーザー名</value>
+  </data>
+  <data name="User name is required!" xml:space="preserve">
+    <value>ユーザー名は必須です!</value>
+  </data>
+  <data name="Role" xml:space="preserve">
+    <value>役割</value>
+  </data>
+  <data name="Save changes" xml:space="preserve">
+    <value>変更を保存する</value>
+  </data>
+  <data name="Log out" xml:space="preserve">
+    <value>ログアウト</value>
+  </data>
+  <data name="Name is required!" xml:space="preserve">
+    <value>名前は必須です！</value>
+  </data>
+  <data name="Your name" xml:space="preserve">
+    <value>あなたの名前</value>
+  </data>
+  <data name="Your role" xml:space="preserve">
+    <value>あなたの役割</value>
+  </data>
+  <data name="Join planning" xml:space="preserve">
+    <value>参加計画</value>
+  </data>
+  <data name="IN THIS ROOM" xml:space="preserve">
+    <value>この部屋で</value>
+  </data>
+  <data name="Participants" xml:space="preserve">
+    <value>参加者</value>
+  </data>
+  <data name="TEAM MEMBER" xml:space="preserve">
+    <value>チームメンバー</value>
+  </data>
+  <data name="ESTIMATE" xml:space="preserve">
+    <value>見積もり</value>
+  </data>
+  <data name="Voted" xml:space="preserve">
+    <value>投票済み</value>
+  </data>
+  <data name="Thinking" xml:space="preserve">
+    <value>考える</value>
+  </data>
+  <data name="Waiting for teammates to join." xml:space="preserve">
+    <value>チームメイトの参加を待っています。</value>
+  </data>
+  <data name="ACTIVE SESSION" xml:space="preserve">
+    <value>アクティブなセッション</value>
+  </data>
+  <data name="Choose the estimate that feels right to you." xml:space="preserve">
+    <value>自分に合った見積もりを選択してください。</value>
+  </data>
+  <data name="Copy invite link" xml:space="preserve">
+    <value>招待リンクをコピーする</value>
+  </data>
+  <data name="Live session" xml:space="preserve">
+    <value>ライブセッション</value>
+  </data>
+  <data name="Invite link copied." xml:space="preserve">
+    <value>招待リンクがコピーされました。</value>
+  </data>
+  <data name="Could not copy the invite link. Copy this URL from your browser: {0}" xml:space="preserve">
+    <value>招待リンクをコピーできませんでした。ブラウザからこの URL をコピーします: {0}</value>
+  </data>
+  <data name="This room link is invalid or the room is no longer available. Ask the room host for a new link." xml:space="preserve">
+    <value>この部屋のリンクは無効であるか、部屋はもう利用できません。ルームホストに新しいリンクを依頼してください。</value>
+  </data>
+  <data name="Cast your vote" xml:space="preserve">
+    <value>投票してください</value>
+  </data>
+  <data name="Your estimate stays private until the reveal." xml:space="preserve">
+    <value>あなたの見積もりは公表されるまで非公開となります。</value>
+  </data>
+  <data name="Team averages" xml:space="preserve">
+    <value>チーム平均</value>
+  </data>
+  <data name="{0} average" xml:space="preserve">
+    <value>{0} 平均</value>
+  </data>
+  <data name="Custom estimate" xml:space="preserve">
+    <value>カスタム見積り</value>
+  </data>
+  <data name="Use estimate" xml:space="preserve">
+    <value>使用見積り</value>
+  </data>
+  <data name="Show my vote" xml:space="preserve">
+    <value>私の投票を表示</value>
+  </data>
+  <data name="Reveal all votes" xml:space="preserve">
+    <value>すべての投票を公開</value>
+  </data>
+  <data name="Reset round" xml:space="preserve">
+    <value>ラウンドをリセットする</value>
+  </data>
+  <data name="A moderator can reveal or reset the room's votes." xml:space="preserve">
+    <value>モデレータはルームの投票を公開またはリセットできます。</value>
+  </data>
+  <data name="No moderator is in this room. Any participant can reveal or reset the votes." xml:space="preserve">
+    <value>この部屋にはモデレーターはいません。参加者は誰でも投票を公開またはリセットできます。</value>
+  </data>
+  <data name="No voters yet" xml:space="preserve">
+    <value>まだ有権者はいません</value>
+  </data>
+  <data name="All votes in" xml:space="preserve">
+    <value>すべての投票が</value>
+  </data>
+  <data name="{0} votes waiting" xml:space="preserve">
+    <value>{0} 票が待機中</value>
+  </data>
+  <data name="Developer" xml:space="preserve">
+    <value>開発者</value>
+  </data>
+  <data name="QA" xml:space="preserve">
+    <value>QA</value>
+  </data>
+  <data name="Observer" xml:space="preserve">
+    <value>オブザーバー</value>
+  </data>
+  <data name="Moderator" xml:space="preserve">
+    <value>モデレータ</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="Skip to main content" xml:space="preserve">
+    <value>メインコンテンツへスキップ</value>
+  </data>
+</root>

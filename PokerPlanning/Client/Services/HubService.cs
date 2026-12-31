@@ -4,7 +4,7 @@
     {
         public delegate void UserUpdated(object sender, User user);
         public delegate void UsersUpdated(object sender, Dictionary<string, User> users);
-        public delegate void RoomsUpdated(object sender, Dictionary<string, List<string>> rooms);
+        public delegate void RoomsUpdated(object sender, Dictionary<string, int> rooms);
         public delegate void ShowVotesUpdated(object sender);
         public delegate void ClearVotesUpdated(object sender);
         public delegate void UserIDUpdated(object sender, string id);
@@ -28,8 +28,12 @@
         private void UpdateUserLogout() => OnUserLogOut.Invoke(this);
 
         public User CurrentUser { get; set; } = new();
+        public Dictionary<string, int> Rooms { get; private set; } = new(StringComparer.OrdinalIgnoreCase);
+        public Dictionary<string, string> RoomCodes { get; private set; } = new(StringComparer.OrdinalIgnoreCase);
+        public Dictionary<string, string[]> RoomVoteOptionsByName { get; private set; } = new(StringComparer.OrdinalIgnoreCase);
 
         const string LOCAL_STORAGE_NAME = "PokerPlanning.UserInfo";
+        const string LOCAL_STORAGE_USER_ID = "PokerPlanning.UserId";
         private HubConnection? hubConnection;
         private NavigationManager NavigationManager;
         private ILocalStorageService localStorage;
@@ -37,7 +41,6 @@
         private string userId = string.Empty;
         private Role role = Role.Observer;
         private Dictionary<string, User> Users = new Dictionary<string, User>();
-        private static Dictionary<string, List<string>> Rooms = new Dictionary<string, List<string>>();
 
         public HubService(NavigationManager navigationManager, ILocalStorageService localStorageService)
         {
@@ -54,13 +57,26 @@
 
         public async Task Connect()
         {
+            userId = await localStorage.GetItemAsync<string>(LOCAL_STORAGE_USER_ID) ?? string.Empty;
+            if (!Guid.TryParse(userId, out var parsedUserId))
+            {
+                userId = Guid.NewGuid().ToString("N");
+                await localStorage.SetItemAsync(LOCAL_STORAGE_USER_ID, userId);
+            }
+            else
+            {
+                userId = parsedUserId.ToString("N");
+            }
+
             hubConnection = new HubConnectionBuilder()
-            .WithUrl(NavigationManager.ToAbsoluteUri($"/pokerhub?username={userName}&role={role}"))
+            .WithUrl(NavigationManager.ToAbsoluteUri(
+                $"/pokerhub?username={Uri.EscapeDataString(userName)}&role={Uri.EscapeDataString(role.ToString())}&userId={userId}"))
             .WithAutomaticReconnect()
             .Build();
 
             CurrentUser = new User
             {
+                ID = userId,
                 Name = userName,
                 Role = role
             };
@@ -78,7 +94,26 @@
             hubConnection.On<Dictionary<string, User>>("RecieveUsers", (users) =>
             {
                 Users = users;
+                if (Users.TryGetValue(userId, out var currentUser))
+                {
+                    CurrentUser.Name = currentUser.Name;
+                    CurrentUser.Role = currentUser.Role;
+                    CurrentUser.Room = currentUser.Room;
+                    CurrentUser.HasVoted = currentUser.HasVoted;
+                    if (currentUser.Vote is not null || !currentUser.HasVoted)
+                    {
+                        CurrentUser.Vote = currentUser.Vote;
+                    }
+                }
+
                 UpdateUsers();
+                NotifyStateChanged();
+            });
+
+            hubConnection.On<string?>("ReceiveOwnVote", (vote) =>
+            {
+                CurrentUser.Vote = vote;
+                CurrentUser.HasVoted = !string.IsNullOrWhiteSpace(vote);
                 NotifyStateChanged();
             });
 
@@ -89,17 +124,30 @@
                 NotifyStateChanged();
             });
 
+            hubConnection.On("ClearVotes", () =>
+            {
+                CurrentUser.Vote = null;
+                CurrentUser.HasVoted = false;
+                UpdateClearVotes();
+                NotifyStateChanged();
+            });
 
-            hubConnection.On<Dictionary<string, List<string>>>("RecieveRooms", (rooms) =>
+            hubConnection.On<Dictionary<string, int>>("RecieveRooms", (rooms) =>
             {
                 Rooms = rooms;
                 UpdateRooms();
                 NotifyStateChanged();
             });
 
-            hubConnection.On("ClearVotes", () =>
+            hubConnection.On<string, string>("RecieveRoomCode", (room, code) =>
             {
-                UpdateClearVotes();
+                RoomCodes[room] = code;
+                NotifyStateChanged();
+            });
+
+            hubConnection.On<string, string[]>("RecieveRoomVoteOptions", (room, options) =>
+            {
+                RoomVoteOptionsByName[room] = options;
                 NotifyStateChanged();
             });
 
@@ -118,6 +166,8 @@
             if (hubConnection != null)
             {
                 await hubConnection.SendAsync("SendVote", vote);
+                CurrentUser.Vote = vote;
+                CurrentUser.HasVoted = true;
                 NotifyStateChanged();
             }
         }
@@ -147,6 +197,27 @@
                 await hubConnection.SendAsync("JoinRoom", room);
                 NotifyStateChanged();
             }
+        }
+
+        public async Task CreateRoom(CreateRoomRequest request)
+        {
+            if (hubConnection != null)
+            {
+                await hubConnection.InvokeAsync("CreateRoom", request);
+                NotifyStateChanged();
+            }
+        }
+
+        public async Task<bool> JoinRoomByCode(string code)
+        {
+            if (hubConnection == null)
+            {
+                return false;
+            }
+
+            var joined = await hubConnection.InvokeAsync<bool>("JoinRoomByCode", code);
+            NotifyStateChanged();
+            return joined;
         }
 
         public async Task UpdateUser(User user)
