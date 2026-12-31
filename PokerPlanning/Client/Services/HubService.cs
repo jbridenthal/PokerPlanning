@@ -28,8 +28,10 @@
         private void UpdateUserLogout() => OnUserLogOut.Invoke(this);
 
         public User CurrentUser { get; set; } = new();
+        public Dictionary<string, string> RoomCodes { get; private set; } = new(StringComparer.OrdinalIgnoreCase);
 
         const string LOCAL_STORAGE_NAME = "PokerPlanning.UserInfo";
+        const string LOCAL_STORAGE_USER_ID = "PokerPlanning.UserId";
         private HubConnection? hubConnection;
         private NavigationManager NavigationManager;
         private ILocalStorageService localStorage;
@@ -54,13 +56,26 @@
 
         public async Task Connect()
         {
+            userId = await localStorage.GetItemAsync<string>(LOCAL_STORAGE_USER_ID) ?? string.Empty;
+            if (!Guid.TryParse(userId, out var parsedUserId))
+            {
+                userId = Guid.NewGuid().ToString("N");
+                await localStorage.SetItemAsync(LOCAL_STORAGE_USER_ID, userId);
+            }
+            else
+            {
+                userId = parsedUserId.ToString("N");
+            }
+
             hubConnection = new HubConnectionBuilder()
-            .WithUrl(NavigationManager.ToAbsoluteUri($"/pokerhub?username={userName}&role={role}"))
+            .WithUrl(NavigationManager.ToAbsoluteUri(
+                $"/pokerhub?username={Uri.EscapeDataString(userName)}&role={Uri.EscapeDataString(role.ToString())}&userId={userId}"))
             .WithAutomaticReconnect()
             .Build();
 
             CurrentUser = new User
             {
+                ID = userId,
                 Name = userName,
                 Role = role
             };
@@ -94,6 +109,12 @@
             {
                 Rooms = rooms;
                 UpdateRooms();
+                NotifyStateChanged();
+            });
+
+            hubConnection.On<Dictionary<string, string>>("RecieveRoomCodes", (roomCodes) =>
+            {
+                RoomCodes = roomCodes;
                 NotifyStateChanged();
             });
 
@@ -147,6 +168,18 @@
                 await hubConnection.SendAsync("JoinRoom", room);
                 NotifyStateChanged();
             }
+        }
+
+        public async Task<bool> JoinRoomByCode(string code)
+        {
+            if (hubConnection == null)
+            {
+                return false;
+            }
+
+            var joined = await hubConnection.InvokeAsync<bool>("JoinRoomByCode", code);
+            NotifyStateChanged();
+            return joined;
         }
 
         public async Task UpdateUser(User user)

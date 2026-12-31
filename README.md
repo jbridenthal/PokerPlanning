@@ -8,4 +8,7 @@ This project was just a weekend project mainly to learn singalR and Blazor. Whil
 ## Deployment
 Use docker-compose.example.yml to deploy to a server using docker image. The app exposes port 8080 on the `pokerplanning_proxy` Docker network; attach your reverse proxy to that network and terminate HTTPS on the proxy at port 443.
 
+## Inviting teammates
+Open a planning room and select **Copy invite link** to share a direct room URL. Rooms and their invite codes use in-memory state, so they are not retained after the server restarts.
+
 

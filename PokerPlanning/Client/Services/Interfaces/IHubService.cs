@@ -3,6 +3,7 @@
     public interface IHubService
     {
         User CurrentUser { get; set; }
+        Dictionary<string, string> RoomCodes { get; }
         bool IsConnected { get; }
 
         event Action? OnChange;
@@ -19,6 +20,7 @@
         Task Connect(string setName, Enums.Role setRole);
         Task Dispose();
         Task JoinRoom(string room);
+        Task<bool> JoinRoomByCode(string code);
         Task Logout();
         Task SendVote(string vote);
         Task ShowVotes();

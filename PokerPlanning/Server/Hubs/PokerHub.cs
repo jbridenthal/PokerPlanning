@@ -1,25 +1,67 @@
 ﻿using Microsoft.AspNetCore.SignalR;
 using PokerPlanning.Shared;
+using System.Security.Cryptography;
 using static PokerPlanning.Shared.Enums;
 
 namespace PokerPlanning.Server.Hubs
 {
     public class PokerHub : Hub
     {
-        private static Dictionary<string, User> Users = new Dictionary<string, User>();
-        private static Dictionary<string,List<string>> Rooms = new Dictionary<string, List<string>>();
+        private static readonly Dictionary<string, User> Users = new();
+        private static readonly Dictionary<string, List<string>> Rooms = new();
+        private static readonly Dictionary<string, HashSet<string>> ConnectionsByUser = new();
+        private static readonly Dictionary<string, string> UserByConnection = new();
+        private static readonly object UserStateLock = new();
+        private static readonly Dictionary<string, string> RoomCodesByName = new(StringComparer.OrdinalIgnoreCase);
+        private static readonly Dictionary<string, string> RoomNamesByCode = new(StringComparer.OrdinalIgnoreCase);
+        private static readonly object RoomCodeLock = new();
         const string ROOM_LOBBY = "Lobby";
         public override async Task OnConnectedAsync()
         {
             var request = Context.GetHttpContext()?.Request;
 
             string? username = request != null ? request.Query["username"] : string.Empty;
-            string? role  = request != null ? request.Query["role"] : Role.Observer.ToString();
-            string? room = request != null ? request.Query["room"] : ROOM_LOBBY;
+            string? role = request != null ? request.Query["role"] : Role.Observer.ToString();
+            string requestedUserId = request?.Query["userId"].ToString() ?? string.Empty;
+            string userId = Guid.TryParse(requestedUserId, out var parsedUserId)
+                ? parsedUserId.ToString("N")
+                : Guid.NewGuid().ToString("N");
+            var userRole = Enum.TryParse<Role>(role, true, out var parsedRole) ? parsedRole : Role.Observer;
+            string room;
 
-            Users.Add(Context.ConnectionId, new User { Name = username, Role = (Role)Enum.Parse(typeof(Role), role ?? Role.Observer.ToString()) });
+            lock (UserStateLock)
+            {
+                if (!Users.TryGetValue(userId, out var user))
+                {
+                    user = new User { ID = userId, Name = username, Role = userRole };
+                    Users.Add(userId, user);
+                }
+                else
+                {
+                    user.Name = username;
+                    user.Role = userRole;
+                }
+
+                if (!ConnectionsByUser.TryGetValue(userId, out var connections))
+                {
+                    connections = new HashSet<string>(StringComparer.Ordinal);
+                    ConnectionsByUser.Add(userId, connections);
+                }
+
+                connections.Add(Context.ConnectionId);
+                UserByConnection.Add(Context.ConnectionId, userId);
+                room = user.Room ?? ROOM_LOBBY;
+                user.Room = room;
+                AddUserToRoom(userId, room);
+            }
+
+            if (!string.Equals(room, ROOM_LOBBY, StringComparison.OrdinalIgnoreCase))
+            {
+                GetOrCreateRoomCode(room);
+            }
+
+            await Groups.AddToGroupAsync(Context.ConnectionId, room);
             await SendUserId();
-            await JoinRoom(room ?? ROOM_LOBBY);
             await SendUsers();
             await SendRooms();
             await base.OnConnectedAsync();
@@ -32,9 +74,7 @@ namespace PokerPlanning.Server.Hubs
 
         public override async Task OnDisconnectedAsync(Exception? exception)
         {
-            var user = Users.FirstOrDefault(u => u.Key == Context.ConnectionId);
-            Users.Remove(Context.ConnectionId);
-            await LeaveRoom(user.Value.Room ?? "");
+            RemoveConnection(Context.ConnectionId);
             await SendUsers();
             await SendRooms();
             await base.OnDisconnectedAsync(exception);
@@ -42,105 +82,301 @@ namespace PokerPlanning.Server.Hubs
 
         public async Task SendUsers()
         {
-            await Clients.All.SendAsync("RecieveUsers", Users);
+            Dictionary<string, User> users;
+            lock (UserStateLock)
+            {
+                users = Users.ToDictionary(
+                    entry => entry.Key,
+                    entry => new User
+                    {
+                        ID = entry.Value.ID,
+                        Name = entry.Value.Name,
+                        Role = entry.Value.Role,
+                        Vote = entry.Value.Vote,
+                        Room = entry.Value.Room
+                    });
+            }
+
+            await Clients.All.SendAsync("RecieveUsers", users);
         }
 
         public async Task SendRooms()
         {
-            await Clients.All.SendAsync("RecieveRooms", Rooms);
+            Dictionary<string, List<string>> rooms;
+            lock (UserStateLock)
+            {
+                rooms = Rooms.ToDictionary(entry => entry.Key, entry => entry.Value.ToList());
+            }
+
+            await Clients.All.SendAsync("RecieveRoomCodes", GetRoomCodesSnapshot());
+            await Clients.All.SendAsync("RecieveRooms", rooms);
         }
 
         public async Task SendVote(string vote)
         {
-            Users.Where(x => x.Key == Context.ConnectionId).FirstOrDefault().Value.Vote = vote;
+            lock (UserStateLock)
+            {
+                if (TryGetCurrentUser(out var user))
+                {
+                    user.Vote = vote;
+                }
+            }
+
             await SendUsers();
         }
 
         public async Task ShowVotes()
         {
-
-            if (Users.ContainsKey(Context.ConnectionId) && Users[Context.ConnectionId].Room != null)
+            string? room;
+            lock (UserStateLock)
             {
-                await Clients.Group(Users[Context.ConnectionId].Room ?? "").SendAsync("ShowVotes");
+                room = TryGetCurrentUser(out var user) ? user.Room : null;
+            }
+
+            if (!string.IsNullOrWhiteSpace(room))
+            {
+                await Clients.Group(room).SendAsync("ShowVotes");
             }
         }
 
         public async Task ClearVotes()
         {
-            var room =  Users[Context.ConnectionId].Room;
-            foreach (var key in Users.Keys)
+            string? room;
+            lock (UserStateLock)
             {
-                if (Users[key].Room == room) { 
-                     Users[key].Vote = null;
+                room = TryGetCurrentUser(out var currentUser) ? currentUser.Room : null;
+                if (room != null)
+                {
+                    foreach (var user in Users.Values.Where(user => user.Room == room))
+                    {
+                        user.Vote = null;
+                    }
                 }
             }
+
             await Clients.Group(room ?? ROOM_LOBBY).SendAsync("ClearVotes");
             await SendUsers();
         }
 
-
         public async Task SendUserId()
         {
-            await Clients.Caller.SendAsync("RecieveUserId", Context.ConnectionId);
+            string? userId;
+            lock (UserStateLock)
+            {
+                UserByConnection.TryGetValue(Context.ConnectionId, out userId);
+            }
+
+            if (userId != null)
+            {
+                await Clients.Caller.SendAsync("RecieveUserId", userId);
+            }
         }
 
-        public async Task JoinRoom(string room) 
+        public async Task JoinRoom(string room)
         {
-            if(Users[Context.ConnectionId] != null && Users[Context.ConnectionId].Room != null)
+            if (string.IsNullOrWhiteSpace(room))
             {
-                await LeaveRoom(Users[Context.ConnectionId].Room ?? ""); 
+                return;
             }
-            Users[Context.ConnectionId].Room = room;
 
-            if(Rooms.ContainsKey(room))
+            string? oldRoom;
+            string[] connections;
+            lock (UserStateLock)
             {
-                Rooms[room].Add(Context.ConnectionId);
-            } 
-            else
-            {
-                Rooms.Add(room, new List<string> { Context.ConnectionId});
+                if (!TryGetCurrentUser(out var user) ||
+                    !UserByConnection.TryGetValue(Context.ConnectionId, out var userId))
+                {
+                    return;
+                }
+
+                oldRoom = user.Room;
+                if (!string.Equals(oldRoom, room, StringComparison.Ordinal))
+                {
+                    if (oldRoom != null)
+                    {
+                        RemoveUserFromRoom(userId, oldRoom);
+                    }
+
+                    user.Room = room;
+                    AddUserToRoom(userId, room);
+                }
+                else
+                {
+                    AddUserToRoom(userId, room);
+                }
+
+                connections = ConnectionsByUser[userId].ToArray();
             }
-            await Groups.AddToGroupAsync(Context.ConnectionId, room);
+
+            if (!string.Equals(room, ROOM_LOBBY, StringComparison.OrdinalIgnoreCase))
+            {
+                GetOrCreateRoomCode(room);
+            }
+
+            foreach (var connection in connections)
+            {
+                if (oldRoom != null && !string.Equals(oldRoom, room, StringComparison.Ordinal))
+                {
+                    await Groups.RemoveFromGroupAsync(connection, oldRoom);
+                }
+
+                await Groups.AddToGroupAsync(connection, room);
+            }
+
             await SendRooms();
             await SendUsers();
+        }
+
+        public async Task<bool> JoinRoomByCode(string code)
+        {
+            if (string.IsNullOrWhiteSpace(code))
+            {
+                return false;
+            }
+
+            string? roomName;
+            lock (RoomCodeLock)
+            {
+                RoomNamesByCode.TryGetValue(code.Trim(), out roomName);
+            }
+
+            if (roomName == null)
+            {
+                return false;
+            }
+
+            await JoinRoom(roomName);
+            return true;
+        }
+
+        private static string GetOrCreateRoomCode(string roomName)
+        {
+            lock (RoomCodeLock)
+            {
+                if (RoomCodesByName.TryGetValue(roomName, out var existingCode))
+                {
+                    return existingCode;
+                }
+
+                string code;
+                do
+                {
+                    code = Convert.ToHexString(RandomNumberGenerator.GetBytes(8));
+                }
+                while (RoomNamesByCode.ContainsKey(code));
+
+                RoomCodesByName.Add(roomName, code);
+                RoomNamesByCode.Add(code, roomName);
+                return code;
+            }
+        }
+
+        private static Dictionary<string, string> GetRoomCodesSnapshot()
+        {
+            lock (RoomCodeLock)
+            {
+                return new Dictionary<string, string>(RoomCodesByName, StringComparer.OrdinalIgnoreCase);
+            }
         }
 
         public async Task ChangeName(string name)
         {
-            Users[Context.ConnectionId].Name = name;
-            await SendUsers();
-        }
-        public async Task LeaveRoom(string room)
-        {
-            if (Rooms[room] != null)
+            lock (UserStateLock)
             {
-                if (Rooms[room].Count == 1) { 
-                Rooms.Remove(room); 
-                } 
-                else {
-                    Rooms[room].Remove(Context.ConnectionId);
-                 }
+                if (TryGetCurrentUser(out var user))
+                {
+                    user.Name = name;
+                }
             }
-            await Groups.RemoveFromGroupAsync(Context.ConnectionId, room);
-            await SendRooms();
+
             await SendUsers();
         }
 
         public async Task UpdateUser(User user)
         {
-            Users[Context.ConnectionId].Name = user.Name;
-            Users[Context.ConnectionId].Role = user.Role;
+            lock (UserStateLock)
+            {
+                if (TryGetCurrentUser(out var currentUser))
+                {
+                    currentUser.Name = user.Name;
+                    currentUser.Role = user.Role;
+                }
+            }
+
             await SendUsers();
         }
 
         public async Task Logout()
         {
-            var user = Users.FirstOrDefault(u => u.Key == Context.ConnectionId);
-            Users.Remove(Context.ConnectionId);
-            await LeaveRoom(user.Value.Room ?? "");
+            RemoveConnection(Context.ConnectionId);
             await SendUsers();
             await SendRooms();
             Context.Abort();
+        }
+
+        private bool TryGetCurrentUser(out User user)
+        {
+            if (UserByConnection.TryGetValue(Context.ConnectionId, out var userId) &&
+                Users.TryGetValue(userId, out var currentUser))
+            {
+                user = currentUser;
+                return true;
+            }
+
+            user = null!;
+            return false;
+        }
+
+        private static void AddUserToRoom(string userId, string room)
+        {
+            if (!Rooms.TryGetValue(room, out var users))
+            {
+                users = new List<string>();
+                Rooms.Add(room, users);
+            }
+
+            if (!users.Contains(userId, StringComparer.Ordinal))
+            {
+                users.Add(userId);
+            }
+        }
+
+        private static void RemoveUserFromRoom(string userId, string room)
+        {
+            if (!Rooms.TryGetValue(room, out var users))
+            {
+                return;
+            }
+
+            users.Remove(userId);
+            if (users.Count == 0)
+            {
+                Rooms.Remove(room);
+            }
+        }
+
+        private static void RemoveConnection(string connectionId)
+        {
+            lock (UserStateLock)
+            {
+                if (!UserByConnection.Remove(connectionId, out var userId) ||
+                    !ConnectionsByUser.TryGetValue(userId, out var connections))
+                {
+                    return;
+                }
+
+                connections.Remove(connectionId);
+                if (connections.Count > 0)
+                {
+                    return;
+                }
+
+                ConnectionsByUser.Remove(userId);
+                if (Users.Remove(userId, out var user) && user.Room != null)
+                {
+                    RemoveUserFromRoom(userId, user.Room);
+                }
+            }
         }
     }
 }

@@ -1,11 +1,21 @@
 @page "/"
+@page "/join/{RoomCode}"
 @using System.Globalization
+@using Microsoft.JSInterop
 @inject NavigationManager NavigationManager
+@inject IJSRuntime JSRuntime
 @inject Blazored.LocalStorage.ILocalStorageService localStorage
 @inject IHubService _hubService
 @implements IAsyncDisposable
 
 <PageTitle>Poker Planning</PageTitle>
+
+@if (!string.IsNullOrWhiteSpace(inviteError))
+{
+    <MudAlert Severity="Severity.Error" Variant="Variant.Outlined" Class="mb-4" role="alert">
+        @inviteError
+    </MudAlert>
+}
 
 @if (!IsConnected)
 {
@@ -62,10 +72,23 @@ else if (GetConnectedRoom() != LOBBY)
                 <MudText Typo="Typo.h4" Class="page-title">@GetConnectedRoom()</MudText>
                 <MudText Class="page-description">Choose the estimate that feels right to you.</MudText>
             </div>
-            <MudChip T="string" Icon="@Icons.Material.Filled.Circle" Color="Color.Success" Class="live-chip">
-                Live session
-            </MudChip>
+            <div class="d-flex align-center flex-wrap gap-2">
+                <MudButton Variant="Variant.Outlined"
+                           Color="Color.Primary"
+                           StartIcon="@Icons.Material.Filled.Link"
+                           Disabled="@string.IsNullOrWhiteSpace(GetCurrentRoomCode())"
+                           OnClick="CopyInviteLink">
+                    Copy invite link
+                </MudButton>
+                <MudChip T="string" Icon="@Icons.Material.Filled.Circle" Color="Color.Success" Class="live-chip">
+                    Live session
+                </MudChip>
+            </div>
         </header>
+        @if (!string.IsNullOrWhiteSpace(inviteLinkStatus))
+        {
+            <MudText Class="mb-3" role="status">@inviteLinkStatus</MudText>
+        }
 
         <div class="planning-grid">
             <MudPaper Elevation="0" Class="panel voting-panel">
@@ -184,6 +207,9 @@ else
 @code {
     private const string LOCAL_STORAGE_NAME = "PokerPlanning.UserInfo";
     private const string LOBBY = "Lobby";
+    [Parameter]
+    public string? RoomCode { get; set; }
+
     private decimal customVote { get; set; }
     private string userName { get; set; } = string.Empty;
     private string userId = string.Empty;
@@ -193,6 +219,9 @@ else
     private bool showVotes;
     private User? currentUser;
     private const string TBD = "TBD";
+    private string? lastProcessedInviteCode;
+    private string? inviteError;
+    private string? inviteLinkStatus;
 
     protected override async Task OnInitializedAsync()
     {
@@ -211,6 +240,18 @@ else
             StateHasChanged();
             await Connect();
         }
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (string.IsNullOrWhiteSpace(RoomCode))
+        {
+            lastProcessedInviteCode = null;
+            inviteError = null;
+            return;
+        }
+
+        await JoinInviteRoom();
     }
 
     private void UserLogout(object sender)
@@ -233,7 +274,56 @@ else
 
     private void ClearVotesUpdated(object sender) => showVotes = false;
 
-    private Task Connect() => _hubService.Connect(userName, role);
+    private async Task Connect()
+    {
+        await _hubService.Connect(userName, role);
+        await JoinInviteRoom();
+    }
+
+    private async Task JoinInviteRoom()
+    {
+        var code = RoomCode?.Trim();
+        if (string.IsNullOrWhiteSpace(code) ||
+            !_hubService.IsConnected ||
+            string.Equals(lastProcessedInviteCode, code, StringComparison.OrdinalIgnoreCase))
+        {
+            return;
+        }
+
+        inviteError = null;
+        inviteLinkStatus = null;
+        if (await _hubService.JoinRoomByCode(code))
+        {
+            lastProcessedInviteCode = code;
+            return;
+        }
+
+        lastProcessedInviteCode = code;
+        inviteError = "This room link is invalid or the room is no longer available. Ask the room host for a new link.";
+    }
+
+    private string? GetCurrentRoomCode() =>
+        _hubService.RoomCodes.TryGetValue(GetConnectedRoom(), out var code) ? code : null;
+
+    private async Task CopyInviteLink()
+    {
+        var code = GetCurrentRoomCode();
+        if (string.IsNullOrWhiteSpace(code))
+        {
+            return;
+        }
+
+        var inviteUrl = new Uri(new Uri(NavigationManager.BaseUri), $"join/{Uri.EscapeDataString(code)}").AbsoluteUri;
+        try
+        {
+            await JSRuntime.InvokeVoidAsync("navigator.clipboard.writeText", inviteUrl);
+            inviteLinkStatus = "Invite link copied.";
+        }
+        catch (JSException)
+        {
+            inviteLinkStatus = "Could not copy the invite link. Copy this URL from your browser: " + inviteUrl;
+        }
+    }
 
     private async Task HandleVoting(string vote)
     {
