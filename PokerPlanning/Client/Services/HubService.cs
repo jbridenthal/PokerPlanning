@@ -30,6 +30,7 @@
         public User CurrentUser { get; set; } = new();
         public Dictionary<string, List<string>> Rooms { get; private set; } = new(StringComparer.OrdinalIgnoreCase);
         public Dictionary<string, string> RoomCodes { get; private set; } = new(StringComparer.OrdinalIgnoreCase);
+        public Dictionary<string, string[]> RoomVoteOptionsByName { get; private set; } = new(StringComparer.OrdinalIgnoreCase);
 
         const string LOCAL_STORAGE_NAME = "PokerPlanning.UserInfo";
         const string LOCAL_STORAGE_USER_ID = "PokerPlanning.UserId";
@@ -126,6 +127,12 @@
                 NotifyStateChanged();
             });
 
+            hubConnection.On<Dictionary<string, string[]>>("RecieveRoomVoteOptions", (roomVoteOptions) =>
+            {
+                RoomVoteOptionsByName = roomVoteOptions;
+                NotifyStateChanged();
+            });
+
             hubConnection.On("ClearVotes", () =>
             {
                 UpdateClearVotes();
@@ -174,6 +181,15 @@
             if (hubConnection != null)
             {
                 await hubConnection.SendAsync("JoinRoom", room);
+                NotifyStateChanged();
+            }
+        }
+
+        public async Task CreateRoom(CreateRoomRequest request)
+        {
+            if (hubConnection != null)
+            {
+                await hubConnection.InvokeAsync("CreateRoom", request);
                 NotifyStateChanged();
             }
         }

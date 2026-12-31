@@ -129,18 +129,21 @@ else
                         </div>
                         @if (showVotes)
                         {
+                            @if (HasAverageVotes(Role.Dev) || HasAverageVotes(Role.QA))
+                            {
                             <div class="vote-average-summary" aria-label="@(L["Team averages"].Value)">
                                 @foreach (var voteRole in new[] { Role.Dev, Role.QA })
                                 {
-                                    @if (Users.Values.Any(user => user.Room == GetConnectedRoom() && user.Role == voteRole))
+                                    @if (HasAverageVotes(voteRole))
                                     {
                                         <div class="vote-average-card">
                                             <span class="vote-average-role">@L["{0} average", L[AppStrings.RoleKey(voteRole)].Value]</span>
-                                            <strong>@GetAverage(voteRole).ToString("0.##")</strong>
+                                            <strong>@GetAverageDisplay(voteRole)</strong>
                                         </div>
                                     }
                                 }
                             </div>
+                            }
                         }
                         else
                         {
@@ -150,7 +153,7 @@ else
                 </div>
 
                 <div class="vote-grid" role="group" aria-label="@(L["Cast your vote"].Value)">
-                    @foreach (var size in sizeValues)
+                    @foreach (var size in CurrentVoteOptions)
                     {
                         <MudButton Disabled="@GetVoteDisable()"
                                    Variant="@GetVoteColor(size.ToString())"
@@ -160,35 +163,28 @@ else
                             @size
                         </MudButton>
                     }
-                    <MudButton Disabled="@GetVoteDisable()"
-                               Variant="@GetVoteColor("?")"
-                               Color="Color.Primary"
-                               Class="@GetVoteClass("?")"
-                               OnClick="HandleUnknownVote">?</MudButton>
-                    <MudButton Disabled="@GetVoteDisable()"
-                               Variant="@GetVoteColor(TBD)"
-                               Color="Color.Primary"
-                               Class="@GetVoteClass(TBD)"
-                               OnClick="() => HandleVoting(TBD)">TBD</MudButton>
                 </div>
 
-                <div class="custom-vote-row">
-                    <MudNumericField T="decimal"
-                                     Disabled="@GetVoteDisable()"
-                                     Class="custom-vote-field"
-                                     HideSpinButtons="true"
-                                     Label="@L["Custom estimate"]"
-                                     @bind-Value="customVote"
-                                     Variant="Variant.Outlined"
-                                     Clearable />
-                    <MudButton Disabled="@GetVoteDisable()"
-                               Color="Color.Primary"
-                               Variant="Variant.Filled"
-                               Class="custom-vote-button"
-                               OnClick="() => HandleVoting(customVote.ToString(CultureInfo.InvariantCulture))">
-                        @L["Use estimate"]
-                    </MudButton>
-                </div>
+                @if (!IsTShirtDeck)
+                {
+                    <div class="custom-vote-row">
+                        <MudNumericField T="decimal"
+                                         Disabled="@GetVoteDisable()"
+                                         Class="custom-vote-field"
+                                         HideSpinButtons="true"
+                                         Label="@L["Custom estimate"]"
+                                         @bind-Value="customVote"
+                                         Variant="Variant.Outlined"
+                                         Clearable />
+                        <MudButton Disabled="@GetVoteDisable()"
+                                   Color="Color.Primary"
+                                   Variant="Variant.Filled"
+                                   Class="custom-vote-button"
+                                   OnClick="() => HandleVoting(customVote.ToString(CultureInfo.InvariantCulture))">
+                            @L["Use estimate"]
+                        </MudButton>
+                    </div>
+                }
 
                 <div class="vote-actions">
                     <MudButton Variant="Variant.Outlined"
@@ -246,12 +242,10 @@ else
     private decimal customVote { get; set; }
     private string userName { get; set; } = string.Empty;
     private string userId = string.Empty;
-    private readonly int[] sizeValues = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 };
     private Role role = Role.Observer;
     private Dictionary<string, User> Users = new();
     private bool showVotes;
     private User? currentUser;
-    private const string TBD = "TBD";
     private string? lastProcessedInviteCode;
     private string? inviteError;
     private string? inviteLinkStatus;
@@ -411,8 +405,6 @@ else
 
     private Task HandleShowVotes() => _hubService.ShowVotes();
 
-    private Task HandleUnknownVote() => HandleVoting("?");
-
     private Variant GetVoteColor(string vote)
     {
         Users.TryGetValue(userId, out var user);
@@ -448,6 +440,19 @@ else
     private string GetConnectedRoom() =>
         Users.TryGetValue(userId, out var user) ? user.Room ?? LOBBY : LOBBY;
 
+    private string[] CurrentVoteOptions
+    {
+        get
+        {
+            var room = GetConnectedRoom();
+            return _hubService.RoomVoteOptionsByName.FirstOrDefault(
+                entry => string.Equals(entry.Key, room, StringComparison.OrdinalIgnoreCase)).Value
+                ?? EstimationDecks.GetDefaultVoteOptions();
+        }
+    }
+
+    private bool IsTShirtDeck => EstimationDecks.IsTShirtDeck(CurrentVoteOptions);
+
     private int EligibleVoterCount =>
         Users.Values.Count(user =>
             user.Room == GetConnectedRoom() && user.Role is Role.Dev or Role.QA);
@@ -472,16 +477,46 @@ else
 
     private double GetAverage(Role role)
     {
-        var votes = Users.Values
-            .Where(user => user.Room == GetConnectedRoom() && user.Role == role)
-            .Select(user => user.Vote)
-            .OfType<string>()
-            .Where(vote => vote.IsNumeric())
-            .Select(vote => vote.SafeParseDouble())
-            .ToList();
+        var votes = new List<decimal>();
+        foreach (var user in Users.Values)
+        {
+            if (user.Room == GetConnectedRoom() &&
+                user.Role == role &&
+                decimal.TryParse(user.Vote, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var vote))
+            {
+                votes.Add(vote);
+            }
+        }
 
-        return votes.Count == 0 ? 0 : votes.Average();
+        return votes.Count == 0 ? 0 : (double)votes.Average();
     }
+
+    private string GetAverageDisplay(Role role)
+    {
+        if (IsTShirtDeck)
+        {
+            return EstimationDecks.GetTShirtAverage(
+                Users.Values
+                    .Where(user => user.Room == GetConnectedRoom() && user.Role == role)
+                    .Select(user => user.Vote)) ?? string.Empty;
+        }
+
+        return GetAverage(role).ToString("0.##");
+    }
+
+    private bool HasAverageVotes(Role role) =>
+        IsTShirtDeck
+            ? EstimationDecks.GetTShirtAverage(
+                Users.Values
+                    .Where(user => user.Room == GetConnectedRoom() && user.Role == role)
+                    .Select(user => user.Vote)) is not null
+            : HasNumericVotes(role);
+
+    private bool HasNumericVotes(Role role) =>
+        Users.Values.Any(user =>
+            user.Room == GetConnectedRoom() &&
+            user.Role == role &&
+            decimal.TryParse(user.Vote, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out _));
 
     private bool HasRoomModerator() =>
         Users.Values.Any(user => user.Room == GetConnectedRoom() && user.Role == Role.Moderator);

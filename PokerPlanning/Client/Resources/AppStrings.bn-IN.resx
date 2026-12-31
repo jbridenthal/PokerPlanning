@@ -108,6 +108,30 @@
   <data name="Room name is required!" xml:space="preserve">
     <value>রুমের নাম প্রয়োজন!</value>
   </data>
+  <data name="Sizing scale" xml:space="preserve">
+    <value>সাইজ নির্ধারণের স্কেল</value>
+  </data>
+  <data name="Current (1-11)" xml:space="preserve">
+    <value>বর্তমান (1-11)</value>
+  </data>
+  <data name="Fibonacci" xml:space="preserve">
+    <value>ফিবোনাচ্চি</value>
+  </data>
+  <data name="T-shirt sizes" xml:space="preserve">
+    <value>টি-শার্টের মাপ</value>
+  </data>
+  <data name="Custom numbers" xml:space="preserve">
+    <value>কাস্টম সংখ্যা</value>
+  </data>
+  <data name="Custom sizes" xml:space="preserve">
+    <value>কাস্টম মাপ</value>
+  </data>
+  <data name="Separate sizes with commas, for example: 1, 2, 3, 5, 8." xml:space="preserve">
+    <value>কমা দিয়ে মাপগুলো আলাদা করুন, যেমন: 1, 2, 3, 5, 8।</value>
+  </data>
+  <data name="Enter 1 to 20 unique positive numbers separated by commas." xml:space="preserve">
+    <value>কমা দিয়ে আলাদা করে ১ থেকে ২০টি অনন্য ধনাত্মক সংখ্যা লিখুন।</value>
+  </data>
   <data name="Cancel" xml:space="preserve">
     <value>বাতিল করুন</value>
   </data>

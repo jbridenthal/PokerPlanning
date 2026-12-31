@@ -14,6 +14,7 @@ namespace PokerPlanning.Server.Hubs
         private static readonly object UserStateLock = new();
         private static readonly Dictionary<string, string> RoomCodesByName = new(StringComparer.OrdinalIgnoreCase);
         private static readonly Dictionary<string, string> RoomNamesByCode = new(StringComparer.OrdinalIgnoreCase);
+        private static readonly Dictionary<string, string[]> RoomVoteOptionsByName = new(StringComparer.OrdinalIgnoreCase);
         private static readonly object RoomCodeLock = new();
         const string ROOM_LOBBY = "Lobby";
         public override async Task OnConnectedAsync()
@@ -53,6 +54,10 @@ namespace PokerPlanning.Server.Hubs
                 room = user.Room ?? ROOM_LOBBY;
                 user.Room = room;
                 AddUserToRoom(userId, room);
+                if (!string.Equals(room, ROOM_LOBBY, StringComparison.OrdinalIgnoreCase))
+                {
+                    RoomVoteOptionsByName.TryAdd(room, EstimationDecks.GetDefaultVoteOptions());
+                }
             }
 
             if (!string.Equals(room, ROOM_LOBBY, StringComparison.OrdinalIgnoreCase))
@@ -103,13 +108,50 @@ namespace PokerPlanning.Server.Hubs
         public async Task SendRooms()
         {
             Dictionary<string, List<string>> rooms;
+            Dictionary<string, string[]> roomVoteOptions;
             lock (UserStateLock)
             {
                 rooms = Rooms.ToDictionary(entry => entry.Key, entry => entry.Value.ToList());
+                roomVoteOptions = RoomVoteOptionsByName.ToDictionary(
+                    entry => entry.Key,
+                    entry => entry.Value.ToArray(),
+                    StringComparer.OrdinalIgnoreCase);
             }
 
             await Clients.All.SendAsync("RecieveRoomCodes", GetRoomCodesSnapshot());
             await Clients.All.SendAsync("RecieveRooms", rooms);
+            await Clients.All.SendAsync("RecieveRoomVoteOptions", roomVoteOptions);
+        }
+
+        public async Task CreateRoom(CreateRoomRequest request)
+        {
+            if (request is null)
+            {
+                throw new HubException("A room name and sizing scale are required.");
+            }
+
+            var roomName = request.RoomName?.Trim();
+            if (string.IsNullOrWhiteSpace(roomName) || roomName.Length > 48)
+            {
+                throw new HubException("Enter a room name of 1 to 48 characters.");
+            }
+
+            if (!EstimationDecks.TryGetVoteOptions(request.Deck, request.CustomSizes, out var voteOptions))
+            {
+                throw new HubException("Select a valid sizing scale and enter valid custom sizes.");
+            }
+
+            lock (UserStateLock)
+            {
+                if (!TryGetCurrentUser(out _))
+                {
+                    throw new HubException("Connect before creating a planning room.");
+                }
+
+                RoomVoteOptionsByName.TryAdd(roomName, voteOptions);
+            }
+
+            await JoinRoom(roomName);
         }
 
         public async Task SendVote(string vote)
@@ -207,6 +249,11 @@ namespace PokerPlanning.Server.Hubs
                 else
                 {
                     AddUserToRoom(userId, room);
+                }
+
+                if (!string.Equals(room, ROOM_LOBBY, StringComparison.OrdinalIgnoreCase))
+                {
+                    RoomVoteOptionsByName.TryAdd(room, EstimationDecks.GetDefaultVoteOptions());
                 }
 
                 connections = ConnectionsByUser[userId].ToArray();

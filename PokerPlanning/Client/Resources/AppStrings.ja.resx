@@ -108,6 +108,30 @@
   <data name="Room name is required!" xml:space="preserve">
     <value>部屋名は必須です！</value>
   </data>
+  <data name="Sizing scale" xml:space="preserve">
+    <value>見積もり尺度</value>
+  </data>
+  <data name="Current (1-11)" xml:space="preserve">
+    <value>現在（1-11）</value>
+  </data>
+  <data name="Fibonacci" xml:space="preserve">
+    <value>フィボナッチ</value>
+  </data>
+  <data name="T-shirt sizes" xml:space="preserve">
+    <value>Tシャツサイズ</value>
+  </data>
+  <data name="Custom numbers" xml:space="preserve">
+    <value>カスタム数値</value>
+  </data>
+  <data name="Custom sizes" xml:space="preserve">
+    <value>カスタムサイズ</value>
+  </data>
+  <data name="Separate sizes with commas, for example: 1, 2, 3, 5, 8." xml:space="preserve">
+    <value>サイズはカンマで区切ってください。例: 1, 2, 3, 5, 8。</value>
+  </data>
+  <data name="Enter 1 to 20 unique positive numbers separated by commas." xml:space="preserve">
+    <value>カンマ区切りで1～20個の重複しない正の数を入力してください。</value>
+  </data>
   <data name="Cancel" xml:space="preserve">
     <value>キャンセル</value>
   </data>

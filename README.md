@@ -10,9 +10,11 @@ If you enjoy using PokerPlanning and would like to support my work, you can [lea
 
 1. Open the app and enter your name and role. Your name and role are saved in your browser on this device.
 2. Create a planning room or join one of the open rooms. You can also join directly with an invite link.
-3. Developers and QA participants vote privately using an estimate from 1 to 11, `?`, `TBD`, or a custom number. Votes are hidden until revealed.
+3. Developers and QA participants vote privately using a card from the room's selected sizing deck. Votes are hidden until revealed.
 4. A moderator can reveal or reset the room's votes. If there is no moderator in the room, any participant can do so.
 5. Share **Copy invite link** with teammates to invite them directly to the active room.
+
+When creating a room, choose the current 1–11 scale, Fibonacci, T-shirt sizes, or a custom list of up to 20 unique positive numbers. The `?` and `TBD` options are available for every scale.
 
 Rooms, participants, and votes are held in server memory. They are lost when the server restarts; this app does not persist room data.
 

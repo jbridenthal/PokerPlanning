@@ -108,6 +108,30 @@
   <data name="Room name is required!" xml:space="preserve">
     <value>کمرے کا نام درکار ہے!</value>
   </data>
+  <data name="Sizing scale" xml:space="preserve">
+    <value>تخمینے کا پیمانہ</value>
+  </data>
+  <data name="Current (1-11)" xml:space="preserve">
+    <value>موجودہ (1-11)</value>
+  </data>
+  <data name="Fibonacci" xml:space="preserve">
+    <value>فبوناکی</value>
+  </data>
+  <data name="T-shirt sizes" xml:space="preserve">
+    <value>ٹی شرٹ کے سائز</value>
+  </data>
+  <data name="Custom numbers" xml:space="preserve">
+    <value>حسب ضرورت اعداد</value>
+  </data>
+  <data name="Custom sizes" xml:space="preserve">
+    <value>حسب ضرورت سائز</value>
+  </data>
+  <data name="Separate sizes with commas, for example: 1, 2, 3, 5, 8." xml:space="preserve">
+    <value>سائز کو کوما سے الگ کریں، مثال: 1، 2، 3، 5، 8۔</value>
+  </data>
+  <data name="Enter 1 to 20 unique positive numbers separated by commas." xml:space="preserve">
+    <value>کوما سے الگ کردہ 1 سے 20 منفرد مثبت اعداد درج کریں۔</value>
+  </data>
   <data name="Cancel" xml:space="preserve">
     <value>منسوخ کریں۔</value>
   </data>

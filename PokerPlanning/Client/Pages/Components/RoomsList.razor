@@ -108,9 +108,9 @@
         var dialog = await _dialogService.ShowAsync<CreateRoomDialog>();
         var result = await dialog.Result;
 
-        if (result is { Canceled: false, Data: string roomName } && !string.IsNullOrWhiteSpace(roomName))
+        if (result is { Canceled: false, Data: CreateRoomRequest request })
         {
-            await _hubService.JoinRoom(roomName);
+            await _hubService.CreateRoom(request);
             await CloseDrawerIfNeeded();
         }
     }

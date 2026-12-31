@@ -108,6 +108,30 @@
   <data name="Room name is required!" xml:space="preserve">
     <value>Le nom de la salle est obligatoire !</value>
   </data>
+  <data name="Sizing scale" xml:space="preserve">
+    <value>Échelle d’estimation</value>
+  </data>
+  <data name="Current (1-11)" xml:space="preserve">
+    <value>Actuel (1-11)</value>
+  </data>
+  <data name="Fibonacci" xml:space="preserve">
+    <value>Fibonacci</value>
+  </data>
+  <data name="T-shirt sizes" xml:space="preserve">
+    <value>Tailles de t-shirt</value>
+  </data>
+  <data name="Custom numbers" xml:space="preserve">
+    <value>Nombres personnalisés</value>
+  </data>
+  <data name="Custom sizes" xml:space="preserve">
+    <value>Tailles personnalisées</value>
+  </data>
+  <data name="Separate sizes with commas, for example: 1, 2, 3, 5, 8." xml:space="preserve">
+    <value>Séparez les tailles par des virgules, par exemple : 1, 2, 3, 5, 8.</value>
+  </data>
+  <data name="Enter 1 to 20 unique positive numbers separated by commas." xml:space="preserve">
+    <value>Saisissez de 1 à 20 nombres positifs uniques séparés par des virgules.</value>
+  </data>
   <data name="Cancel" xml:space="preserve">
     <value>Annuler</value>
   </data>

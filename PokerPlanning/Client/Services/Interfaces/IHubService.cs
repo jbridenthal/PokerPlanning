@@ -6,6 +6,7 @@
         Dictionary<string, List<string>> Rooms { get; }
         Dictionary<string, string> RoomCodes { get; }
         bool IsConnected { get; }
+        Dictionary<string, string[]> RoomVoteOptionsByName { get; }
 
         event Action? OnChange;
         event HubService.ClearVotesUpdated? OnClearVotes;
@@ -19,6 +20,7 @@
         Task ClearVotes();
         Task Connect();
         Task Connect(string setName, Enums.Role setRole);
+        Task CreateRoom(CreateRoomRequest request);
         Task Dispose();
         Task JoinRoom(string room);
         Task<bool> JoinRoomByCode(string code);

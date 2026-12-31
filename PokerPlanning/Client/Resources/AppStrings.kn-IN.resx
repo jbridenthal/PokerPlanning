@@ -108,6 +108,30 @@
   <data name="Room name is required!" xml:space="preserve">
     <value>ಕೋಣೆಯ ಹೆಸರು ಅಗತ್ಯವಿದೆ!</value>
   </data>
+  <data name="Sizing scale" xml:space="preserve">
+    <value>ಅಂದಾಜಿನ ಮಾಪಕ</value>
+  </data>
+  <data name="Current (1-11)" xml:space="preserve">
+    <value>ಪ್ರಸ್ತುತ (1-11)</value>
+  </data>
+  <data name="Fibonacci" xml:space="preserve">
+    <value>ಫಿಬೊನಾಚಿ</value>
+  </data>
+  <data name="T-shirt sizes" xml:space="preserve">
+    <value>ಟಿ-ಶರ್ಟ್ ಗಾತ್ರಗಳು</value>
+  </data>
+  <data name="Custom numbers" xml:space="preserve">
+    <value>ಕಸ್ಟಮ್ ಸಂಖ್ಯೆಗಳು</value>
+  </data>
+  <data name="Custom sizes" xml:space="preserve">
+    <value>ಕಸ್ಟಮ್ ಗಾತ್ರಗಳು</value>
+  </data>
+  <data name="Separate sizes with commas, for example: 1, 2, 3, 5, 8." xml:space="preserve">
+    <value>ಗಾತ್ರಗಳನ್ನು ಅಲ್ಪವಿರಾಮಗಳಿಂದ ಬೇರ್ಪಡಿಸಿ, ಉದಾಹರಣೆಗೆ: 1, 2, 3, 5, 8.</value>
+  </data>
+  <data name="Enter 1 to 20 unique positive numbers separated by commas." xml:space="preserve">
+    <value>ಅಲ್ಪವಿರಾಮಗಳಿಂದ ಬೇರ್ಪಡಿಸಿದ 1 ರಿಂದ 20 ಅನನ್ಯ ಧನಾತ್ಮಕ ಸಂಖ್ಯೆಗಳನ್ನು ನಮೂದಿಸಿ.</value>
+  </data>
   <data name="Cancel" xml:space="preserve">
     <value>ರದ್ದುಮಾಡು</value>
   </data>
