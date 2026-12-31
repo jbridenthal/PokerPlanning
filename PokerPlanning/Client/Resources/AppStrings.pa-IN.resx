@@ -249,4 +249,7 @@
   <data name="Language" xml:space="preserve">
     <value>ਭਾਸ਼ਾ</value>
   </data>
+  <data name="Skip to main content" xml:space="preserve">
+    <value>ਮੁੱਖ ਸਮੱਗਰੀ ਤੇ ਜਾਓ</value>
+  </data>
 </root>

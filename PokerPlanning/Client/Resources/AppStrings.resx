@@ -83,4 +83,5 @@
   <data name="Observer" xml:space="preserve"><value>Observer</value></data>
   <data name="Moderator" xml:space="preserve"><value>Moderator</value></data>
   <data name="Language" xml:space="preserve"><value>Language</value></data>
+  <data name="Skip to main content" xml:space="preserve"><value>Skip to main content</value></data>
 </root>

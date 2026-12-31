@@ -249,4 +249,7 @@
   <data name="Language" xml:space="preserve">
     <value>மொழி</value>
   </data>
+  <data name="Skip to main content" xml:space="preserve">
+    <value>முக்கிய உள்ளடக்கத்திற்குச் செல்லவும்</value>
+  </data>
 </root>

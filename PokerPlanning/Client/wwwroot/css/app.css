@@ -1,13 +1,13 @@
 :root {
     color-scheme: light;
     --app-ink: #20283a;
-    --app-muted: #6b7485;
+    --app-muted: #626b7c;
     --app-line: #e7eaf0;
     --app-surface: #ffffff;
     --app-accent: #6258e8;
     --app-accent-soft: #f0efff;
     --app-accent-line: #dfdcff;
-    --app-green: #128568;
+    --app-green: #0b6f53;
     --app-green-soft: #effaf6;
     --app-green-border: #cfeee4;
     --app-warning: #946200;
@@ -49,6 +49,33 @@ input {
 
 a {
     color: var(--app-accent);
+}
+
+:is(a, button, input, select, textarea, [role="button"], [role="combobox"], [tabindex]:not([tabindex="-1"])):focus-visible {
+    outline: 3px solid var(--app-accent);
+    outline-offset: 3px;
+}
+
+.app-main-content h1:focus {
+    outline: none;
+}
+
+.skip-link {
+    position: fixed;
+    z-index: 2000;
+    inset-block-start: 1rem;
+    inset-inline-start: 1rem;
+    transform: translateY(calc(-100% - 1.5rem));
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--app-accent);
+    border-radius: 0.75rem;
+    background: var(--app-surface);
+    color: var(--app-ink);
+    font-weight: 700;
+}
+
+.skip-link:focus-visible {
+    transform: translateY(0);
 }
 
 .app-shell {
@@ -211,8 +238,8 @@ a {
 }
 
 .header-controls .mud-button-root:focus-visible {
-    outline: 2px solid var(--app-accent);
-    outline-offset: 2px;
+    outline: 3px solid var(--app-accent);
+    outline-offset: 3px;
 }
 
 .header-user {
@@ -260,6 +287,13 @@ a {
 
 .app-shell-no-header .app-main {
     padding-top: 0;
+}
+
+.app-main-content {
+    display: flex;
+    min-height: 0;
+    flex: 1;
+    flex-direction: column;
 }
 
 .app-container {
@@ -475,7 +509,7 @@ a {
 }
 
 .benefit-index {
-    color: #9299a8;
+    color: #626b7c;
     font-size: 0.73rem;
     font-weight: 750;
     letter-spacing: 0.08em;
@@ -826,7 +860,7 @@ a {
 
 .participant-columns {
     padding: 0 0.35rem 0.65rem;
-    color: #9299a8;
+    color: #626b7c;
     font-size: 0.67rem;
     font-weight: 750;
     letter-spacing: 0.1em;
@@ -859,7 +893,7 @@ a {
     place-items: center;
     border-radius: 999px;
     background: var(--app-neutral-soft);
-    color: #737c8e;
+    color: #626b7c;
     font-size: 0.68rem;
     font-weight: 700;
 }
@@ -912,7 +946,7 @@ a {
     display: inline-flex;
     align-items: center;
     gap: 0.25rem;
-    color: #8a91a0;
+    color: #626b7c;
     font-size: 0.76rem;
 }
 
@@ -934,7 +968,7 @@ a {
 }
 
 .participant-role-label {
-    color: #81899a;
+    color: #626b7c;
     font-size: 0.75rem;
 }
 
@@ -1327,5 +1361,16 @@ a {
 
     .live-chip {
         font-size: 0.68rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }

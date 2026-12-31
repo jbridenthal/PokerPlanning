@@ -5,12 +5,12 @@
 <div class="user-information">
     <div class="user-information-heading">
         <MudText Class="eyebrow">@L["YOUR PROFILE"]</MudText>
-        <MudText Typo="Typo.h6" Class="panel-title">@L["Account settings"]</MudText>
+        <MudText Typo="Typo.h6" HtmlTag="h2" Class="panel-title">@L["Account settings"]</MudText>
         <MudText Class="panel-description">@L["Update the name and role your team sees in planning rooms."]</MudText>
     </div>
 
     <MudPaper Elevation="0" Class="user-profile-summary">
-        <MudAvatar Color="Color.Primary" Class="user-profile-avatar">@UserInitials</MudAvatar>
+        <MudAvatar Color="Color.Primary" Class="user-profile-avatar" aria-hidden="true">@UserInitials</MudAvatar>
         <div class="user-profile-copy">
             <MudText Class="user-profile-name">@username</MudText>
             <MudText Class="user-profile-role">@L[AppStrings.RoleKey(role)]</MudText>

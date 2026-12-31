@@ -12,5 +12,10 @@ Use docker-compose.example.yml to deploy to a server using docker image. The app
 Open a planning room and select **Copy invite link** to share a direct room URL. Rooms and their invite codes use in-memory state, so they are not retained after the server restarts.
 
 ## Adding a language pack
-Add a translated `AppStrings.<culture>.resx` file under `PokerPlanning/Client/Resources`, using the English `AppStrings.resx` keys and a valid .NET culture name (for example, `AppStrings.zh-CN.resx`). The build discovers these files and adds their cultures to the language selector automatically; the selector displays each culture's native name. No language list or application code needs to be updated.
+Copy `PokerPlanning/Client/Resources/AppStrings.CULTURE.resx.template` to `PokerPlanning/Client/Resources/AppStrings.<culture>.resx`, replacing `CULTURE` with a valid .NET culture name (for example, `zh-CN`). Translate the `<value>` text while keeping each `<data name>` key and formatting placeholder (such as `{0}`) unchanged. The English text in the template is provided as the source for translation.
+
+The build discovers `AppStrings.<culture>.resx` files and adds their cultures to the language selector automatically; the selector displays each culture's native name. The `.resx.template` file is only a starter template and is not included as a language pack. No language list or application code needs to be updated.
+
+## Accessibility
+The application aims to follow WCAG 2.2 AA. Accessibility changes should preserve keyboard operation, visible focus, meaningful heading structure, sufficient contrast, and reduced-motion preferences. Automated checks are useful but do not replace manual keyboard and screen-reader testing.
 

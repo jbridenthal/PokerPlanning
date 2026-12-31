@@ -4,6 +4,7 @@
 @implements IDisposable
 
 <CascadingValue Value="this">
+    <a class="skip-link" href="#main-content">@L["Skip to main content"]</a>
     <MudThemeProvider Theme="MyCustomTheme" />
     <MudPopoverProvider />
     <MudDialogProvider />
@@ -29,14 +30,18 @@
                                Class="header-action"
                                StartIcon="@Icons.Material.Filled.MeetingRoom"
                                aria-label="@L["Open rooms"]"
+                               aria-expanded="@_roomDrawerOpen"
+                               aria-controls="room-drawer"
                                OnClick="@DrawerToggle">
                         <span class="header-action-label">@L["Rooms"]</span>
                     </MudButton>
                     <MudButton Variant="Variant.Text"
                                Color="Color.Default"
                                Class="header-user"
+                               aria-expanded="@_userDrawerOpen"
+                               aria-controls="user-drawer"
                                OnClick="@UserDrawerToggle">
-                        <MudAvatar Size="Size.Small" Color="Color.Primary" Class="user-avatar">@UserInitials</MudAvatar>
+                        <MudAvatar Size="Size.Small" Color="Color.Primary" Class="user-avatar" aria-hidden="true">@UserInitials</MudAvatar>
                         <span class="header-user-copy">
                             <span class="header-user-name">@_hubService.CurrentUser?.Name</span>
                             <span class="header-user-role">@L[AppStrings.RoleKey(_hubService.CurrentUser?.Role ?? Role.Observer)]</span>
@@ -47,6 +52,7 @@
             </MudAppBar>
 
             <MudDrawer @bind-Open="_roomDrawerOpen"
+                       id="room-drawer"
                        Width="min(520px, 94vw)"
                        Elevation="0"
                        Anchor="Anchor.End"
@@ -56,6 +62,7 @@
                 <RoomsList DrawerMode="true" OnRoomSelected="CloseRoomDrawer" />
             </MudDrawer>
             <MudDrawer @bind-Open="_userDrawerOpen"
+                       id="user-drawer"
                        Width="min(520px, 94vw)"
                        Elevation="0"
                        Anchor="Anchor.End"
@@ -66,9 +73,11 @@
         }
 
         <MudMainContent Class="app-main">
-            <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="app-container">
-                @Body
-            </MudContainer>
+            <main id="main-content" tabindex="-1" class="app-main-content">
+                <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="app-container">
+                    @Body
+                </MudContainer>
+            </main>
             <footer class="app-footer">
                 <span class="app-footer-tagline">@L["Make every estimate a team decision."]</span>
                 <div class="footer-language-selector">
@@ -110,7 +119,7 @@
         PaletteLight = new PaletteLight
         {
             Primary = "#6258E8",
-            Secondary = "#128568",
+            Secondary = "#0B6F53",
             Tertiary = "#637083",
             Background = "#F6F7FB",
             Surface = "#FFFFFF",
@@ -119,9 +128,9 @@
             DrawerBackground = "#FFFFFF",
             DrawerText = "#20283A",
             TextPrimary = "#20283A",
-            TextSecondary = "#6B7485",
+            TextSecondary = "#626B7C",
             LinesDefault = "#E7EAF0",
-            LinesInputs = "#D9DEE8"
+            LinesInputs = "#858F9F"
         },
         Typography = new Typography
         {

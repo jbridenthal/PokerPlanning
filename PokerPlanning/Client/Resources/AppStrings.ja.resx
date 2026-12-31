@@ -249,4 +249,7 @@
   <data name="Language" xml:space="preserve">
     <value>言語</value>
   </data>
+  <data name="Skip to main content" xml:space="preserve">
+    <value>メインコンテンツへスキップ</value>
+  </data>
 </root>
