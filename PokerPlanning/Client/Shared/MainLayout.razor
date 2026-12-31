@@ -8,57 +8,58 @@
     <MudDialogProvider />
     <MudSnackbarProvider />
 
-    <MudLayout Class="app-shell">
-        <MudAppBar Fixed="false" Elevation="0" Class="app-header">
-            <MudAvatar Color="Color.Primary" Class="brand-mark">
-                <MudIcon Icon="@Icons.Material.Filled.Style" />
-            </MudAvatar>
-            <div class="brand-copy">
-                <MudText Typo="Typo.subtitle1" Class="brand-name">Poker Planning</MudText>
-                <MudText Typo="Typo.caption" Class="brand-caption">TEAM ESTIMATION</MudText>
-            </div>
+    <MudLayout Class="@(_hubService.IsConnected ? "app-shell" : "app-shell app-shell-no-header")">
+        @if (_hubService.IsConnected)
+        {
+            <MudAppBar Fixed="false" Elevation="0" Class="app-header">
+                <MudAvatar Color="Color.Primary" Class="brand-mark">
+                    <MudIcon Icon="@Icons.Material.Filled.Style" />
+                </MudAvatar>
+                <div class="brand-copy">
+                    <MudText Typo="Typo.subtitle1" Class="brand-name">Poker Planning</MudText>
+                    <MudText Typo="Typo.caption" Class="brand-caption">TEAM ESTIMATION</MudText>
+                </div>
 
-            <MudSpacer />
+                <MudSpacer />
 
-            <MudButton Variant="Variant.Text"
-                       Color="Color.Default"
-                       Class="header-action"
-                       Disabled="@DisableButtons"
-                       StartIcon="@Icons.Material.Filled.MeetingRoom"
-                       OnClick="@DrawerToggle">
-                Rooms
-            </MudButton>
-            <MudButton Variant="Variant.Text"
-                       Color="Color.Default"
-                       Class="header-user"
-                       Disabled="@DisableButtons"
-                       OnClick="@UserDrawerToggle">
-                <MudAvatar Size="Size.Small" Color="Color.Primary" Class="user-avatar">@UserInitials</MudAvatar>
-                <span class="header-user-copy">
-                    <span class="header-user-name">@_hubService.CurrentUser?.Name</span>
-                    <span class="header-user-role">@_hubService.CurrentUser?.Role</span>
-                </span>
-                <MudIcon Icon="@Icons.Material.Filled.ExpandMore" Size="Size.Small" />
-            </MudButton>
-        </MudAppBar>
+                <MudButton Variant="Variant.Text"
+                           Color="Color.Default"
+                           Class="header-action"
+                           StartIcon="@Icons.Material.Filled.MeetingRoom"
+                           OnClick="@DrawerToggle">
+                    Rooms
+                </MudButton>
+                <MudButton Variant="Variant.Text"
+                           Color="Color.Default"
+                           Class="header-user"
+                           OnClick="@UserDrawerToggle">
+                    <MudAvatar Size="Size.Small" Color="Color.Primary" Class="user-avatar">@UserInitials</MudAvatar>
+                    <span class="header-user-copy">
+                        <span class="header-user-name">@_hubService.CurrentUser?.Name</span>
+                        <span class="header-user-role">@_hubService.CurrentUser?.Role</span>
+                    </span>
+                    <MudIcon Icon="@Icons.Material.Filled.ExpandMore" Size="Size.Small" />
+                </MudButton>
+            </MudAppBar>
 
-        <MudDrawer @bind-Open="_roomDrawerOpen"
-                   Width="min(520px, 94vw)"
-                   Elevation="0"
-                   Anchor="Anchor.End"
-                   Variant="DrawerVariant.Temporary"
-                   ClipMode="DrawerClipMode.Never"
-                   Class="app-drawer room-drawer">
-            <RoomsList DrawerMode="true" />
-        </MudDrawer>
-        <MudDrawer @bind-Open="_userDrawerOpen"
-                   Width="min(420px, 94vw)"
-                   Elevation="0"
-                   Anchor="Anchor.End"
-                   Variant="DrawerVariant.Temporary"
-                   Class="app-drawer">
-            <UserInformation />
-        </MudDrawer>
+            <MudDrawer @bind-Open="_roomDrawerOpen"
+                       Width="min(520px, 94vw)"
+                       Elevation="0"
+                       Anchor="Anchor.End"
+                       Variant="DrawerVariant.Temporary"
+                       ClipMode="DrawerClipMode.Never"
+                       Class="app-drawer room-drawer">
+                <RoomsList DrawerMode="true" />
+            </MudDrawer>
+            <MudDrawer @bind-Open="_userDrawerOpen"
+                       Width="min(520px, 94vw)"
+                       Elevation="0"
+                       Anchor="Anchor.End"
+                       Variant="DrawerVariant.Temporary"
+                       Class="app-drawer user-drawer">
+                <UserInformation />
+            </MudDrawer>
+        }
 
         <MudMainContent Class="app-main">
             <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="app-container">
@@ -100,8 +101,6 @@
             LinesInputs = "#D9DEE8"
         },
     };
-
-    private bool DisableButtons => !_hubService.IsConnected;
 
     private string UserInitials
     {

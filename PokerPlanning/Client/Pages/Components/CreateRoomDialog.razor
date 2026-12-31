@@ -1,20 +1,41 @@
 <MudDialog DefaultFocus="DefaultFocus.FirstChild">
     <TitleContent>
-        <MudText Typo="Typo.h6">
-            <MudIcon Icon="@Icons.Material.Filled.Create" Class="mr-3 mb-n1"/>
-           Create a room
-        </MudText>
+        <div class="create-room-dialog-heading">
+            <div class="create-room-dialog-icon">
+                <MudIcon Icon="@Icons.Material.Filled.MeetingRoom" />
+            </div>
+            <div>
+                <MudText Class="eyebrow">TEAM SPACES</MudText>
+                <MudText Typo="Typo.h6" Class="panel-title">Create a room</MudText>
+                <MudText Class="panel-description">Give your team a shared space to plan together.</MudText>
+            </div>
+        </div>
     </TitleContent>
     <DialogContent>
-        <MudTextField @bind-Value="@newRoomName"
-                      Label="Room Name"
+        <MudTextField T="string"
+                      @bind-Value="@newRoomName"
+                      Label="Room name"
+                      Variant="Variant.Outlined"
                       Required="true"
                       MaxLength="48"
-                      Immediate="true" />
+                      Immediate="true"
+                      Class="create-room-dialog-field" />
     </DialogContent>
     <DialogActions>
-        <MudButton OnClick="Cancel">Cancel</MudButton>
-        <MudButton Color="Color.Primary" Disabled="@string.IsNullOrWhiteSpace(newRoomName)" OnClick="CreateRoom">Create room</MudButton>
+        <MudButton Variant="Variant.Outlined"
+                   Color="Color.Default"
+                   Class="create-room-dialog-action"
+                   OnClick="Cancel">
+            Cancel
+        </MudButton>
+        <MudButton Color="Color.Primary"
+                   Variant="Variant.Filled"
+                   StartIcon="@Icons.Material.Filled.Add"
+                   Class="create-room-dialog-action"
+                   Disabled="@string.IsNullOrWhiteSpace(newRoomName)"
+                   OnClick="CreateRoom">
+            Create room
+        </MudButton>
     </DialogActions>
 </MudDialog>
 

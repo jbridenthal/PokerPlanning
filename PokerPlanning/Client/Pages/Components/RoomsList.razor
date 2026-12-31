@@ -13,13 +13,32 @@
                    Color="Color.Primary"
                    StartIcon="@Icons.Material.Filled.Add"
                    Class="create-room-button"
+                   Disabled="@Loading"
                    Style="@(DrawerMode ? "width:100%;" : null)"
                    OnClick="CreateRoom">
             New room
         </MudButton>
     </div>
 
-    @if (Rooms.Keys.Any(k => k != LOBBY))
+    @if (Loading)
+    {
+        <div class="rooms-loading" role="status" aria-live="polite" aria-busy="true">
+            <MudText Class="panel-description">Connecting to planning rooms…</MudText>
+            <div class="room-loading-list" aria-hidden="true">
+                @for (var index = 0; index < 2; index++)
+                {
+                    <div class="room-loading-card">
+                        <span class="room-loading-icon"></span>
+                        <span class="room-loading-copy">
+                            <span class="room-loading-line room-loading-line-title"></span>
+                            <span class="room-loading-line room-loading-line-detail"></span>
+                        </span>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+    else if (Rooms.Keys.Any(k => k != LOBBY))
     {
         <div class="room-grid"
              style="@(DrawerMode ? "display:grid;grid-template-columns:minmax(0,1fr);align-content:start;flex:1;min-height:0;min-width:0;width:100%;overflow-y:auto;" : null)">
@@ -67,6 +86,9 @@
 
     [Parameter]
     public bool DrawerMode { get; set; }
+
+    [Parameter]
+    public bool Loading { get; set; }
 
     private Dictionary<string, List<string>> Rooms { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 

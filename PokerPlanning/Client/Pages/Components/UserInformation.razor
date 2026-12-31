@@ -1,40 +1,91 @@
 ﻿@inject IHubService _hubService;
 @implements IDisposable
 
-<MudGrid Class="pa-2">
-    <MudItem xs="12">
-        <MudForm @ref="form" @bind-IsValid="@success" @bind-Errors="@errors">
-            <MudTextField T="string" Label="Username" Required="true" MaxLength="32" @bind-Value="@username" RequiredError="User name is required!" />
-            <MudSelect T="Role" Label="Role" AnchorOrigin="Origin.BottomCenter" @bind-Value="@role">
-                @foreach (Role item in Enum.GetValues<Role>())
-                {
-                    <MudSelectItem Value="@item">@item</MudSelectItem>
-                }
-            </MudSelect>
-            <div class="d-flex align-center justify-space-between mt-6">
-                <MudButton Variant="Variant.Filled" Color="Color.Primary" Disabled="@(!success)" Class="ml-auto" OnClick="@(() => Save())"><MudText>Save</MudText></MudButton>
+<div class="user-information">
+    <div class="user-information-heading">
+        <MudText Class="eyebrow">YOUR PROFILE</MudText>
+        <MudText Typo="Typo.h6" Class="panel-title">Account settings</MudText>
+        <MudText Class="panel-description">Update the name and role your team sees in planning rooms.</MudText>
+    </div>
 
-                <MudButton Variant="Variant.Outlined" Color="Color.Primary" Class="ml-auto" OnClick="@(() => LogOut())"><MudText>Log out</MudText></MudButton>
-            </div>
-        </MudForm>
-    </MudItem>
-</MudGrid>
+    <MudPaper Elevation="0" Class="user-profile-summary">
+        <MudAvatar Color="Color.Primary" Class="user-profile-avatar">@UserInitials</MudAvatar>
+        <div class="user-profile-copy">
+            <MudText Class="user-profile-name">@username</MudText>
+            <MudText Class="user-profile-role">@role</MudText>
+        </div>
+    </MudPaper>
+
+    <MudForm @ref="form" @bind-IsValid="@success" @bind-Errors="@errors" Class="user-profile-form">
+        <MudTextField T="string"
+                      Label="Username"
+                      Variant="Variant.Outlined"
+                      Required="true"
+                      MaxLength="32"
+                      Immediate="true"
+                      @bind-Value="@username"
+                      RequiredError="User name is required!" />
+        <MudSelect T="Role"
+                   Label="Role"
+                   Variant="Variant.Outlined"
+                   AnchorOrigin="Origin.BottomCenter"
+                   @bind-Value="@role">
+            @foreach (Role item in Enum.GetValues<Role>())
+            {
+                <MudSelectItem Value="@item">@item</MudSelectItem>
+            }
+        </MudSelect>
+
+        <div class="user-profile-actions">
+            <MudButton Variant="Variant.Filled"
+                       Color="Color.Primary"
+                       Disabled="@(!success)"
+                       Class="user-profile-save"
+                       OnClick="Save">
+                Save changes
+            </MudButton>
+            <MudButton Variant="Variant.Outlined"
+                       Color="Color.Default"
+                       StartIcon="@Icons.Material.Filled.Logout"
+                       Class="user-profile-logout"
+                       OnClick="LogOut">
+                Log out
+            </MudButton>
+        </div>
+    </MudForm>
+</div>
 @code {
-    bool success;
-    string[] errors = { };
+    private bool success;
+    private string[] errors = { };
     private string _username = string.Empty;
     private Role? _role;
-    string username
+    private string username
     {
         get => string.IsNullOrEmpty(_username) ? _hubService.CurrentUser.Name ?? string.Empty : _username;
         set => _username = value;
     }
-    Role role 
+    private Role role
     {
         get => _role ?? _hubService.CurrentUser.Role;
         set => _role = value;
     }
-    MudForm? form;
+    private MudForm? form;
+    private string UserInitials
+    {
+        get
+        {
+            var name = username.Trim();
+            if (string.IsNullOrWhiteSpace(name))
+            {
+                return "?";
+            }
+
+            var words = name.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            return words.Length > 1
+                ? $"{words[0][0]}{words[^1][0]}".ToUpperInvariant()
+                : name[..Math.Min(2, name.Length)].ToUpperInvariant();
+        }
+    }
 
 
     protected override void OnInitialized()
@@ -42,13 +93,13 @@
         _hubService.OnChange += StateHasChanged;
     }
 
-    async Task Save()
+    private async Task Save()
     {
         var user = new User { Name = username, Role = role };
         await _hubService.UpdateUser(user);
     }
 
-    async Task LogOut()
+    private async Task LogOut()
     {
         await _hubService.Logout();
     }
