@@ -2,8 +2,7 @@
 @inject IHubService _hubService
 @implements IDisposable
 
-<div class="rooms-list @(DrawerMode ? "rooms-list-drawer" : string.Empty)"
-     style="@(DrawerMode ? "display:flex;flex-direction:column;box-sizing:border-box;width:100%;height:100%;min-height:0;padding:24px;" : null)">
+<div class="rooms-list @(DrawerMode ? "rooms-list-drawer" : string.Empty)">
     <div class="rooms-list-title">
         <MudText Class="eyebrow">TEAM SPACES</MudText>
         <MudText Typo="Typo.h6" Class="panel-title">Planning rooms</MudText>
@@ -14,7 +13,6 @@
                    StartIcon="@Icons.Material.Filled.Add"
                    Class="create-room-button"
                    Disabled="@Loading"
-                   Style="@(DrawerMode ? "width:100%;" : null)"
                    OnClick="CreateRoom">
             New room
         </MudButton>
@@ -40,14 +38,12 @@
     }
     else if (Rooms.Keys.Any(k => k != LOBBY))
     {
-        <div class="room-grid"
-             style="@(DrawerMode ? "display:grid;grid-template-columns:minmax(0,1fr);align-content:start;flex:1;min-height:0;min-width:0;width:100%;overflow-y:auto;" : null)">
+        <div class="room-grid">
             @foreach (var room in Rooms.Keys.Where(k => k != LOBBY))
             {
                 <MudButton Class="@GetRoomCardClass(room)"
                            Variant="Variant.Text"
                            FullWidth="true"
-                           Style="@(DrawerMode ? "width:100%;min-height:88px;" : null)"
                            OnClick="@(() => SelectRoom(room))">
                     <div class="room-card-content">
                         <span class="room-card-icon">

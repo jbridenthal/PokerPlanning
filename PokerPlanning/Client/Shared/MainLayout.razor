@@ -13,7 +13,7 @@
         {
             <MudAppBar Fixed="false" Elevation="0" Class="app-header">
                 <MudAvatar Color="Color.Primary" Class="brand-mark">
-                    <MudIcon Icon="@Icons.Material.Filled.Style" />
+                    <span class="material-symbols-outlined" aria-hidden="true">cards_stack</span>
                 </MudAvatar>
                 <div class="brand-copy">
                     <MudText Typo="Typo.subtitle1" Class="brand-name">Poker Planning</MudText>
@@ -22,24 +22,27 @@
 
                 <MudSpacer />
 
-                <MudButton Variant="Variant.Text"
-                           Color="Color.Default"
-                           Class="header-action"
-                           StartIcon="@Icons.Material.Filled.MeetingRoom"
-                           OnClick="@DrawerToggle">
-                    Rooms
-                </MudButton>
-                <MudButton Variant="Variant.Text"
-                           Color="Color.Default"
-                           Class="header-user"
-                           OnClick="@UserDrawerToggle">
-                    <MudAvatar Size="Size.Small" Color="Color.Primary" Class="user-avatar">@UserInitials</MudAvatar>
-                    <span class="header-user-copy">
-                        <span class="header-user-name">@_hubService.CurrentUser?.Name</span>
-                        <span class="header-user-role">@_hubService.CurrentUser?.Role</span>
-                    </span>
-                    <MudIcon Icon="@Icons.Material.Filled.ExpandMore" Size="Size.Small" />
-                </MudButton>
+                <div class="header-controls">
+                    <MudButton Variant="Variant.Text"
+                               Color="Color.Default"
+                               Class="header-action"
+                               StartIcon="@Icons.Material.Filled.MeetingRoom"
+                               aria-label="Open rooms"
+                               OnClick="@DrawerToggle">
+                        <span class="header-action-label">Rooms</span>
+                    </MudButton>
+                    <MudButton Variant="Variant.Text"
+                               Color="Color.Default"
+                               Class="header-user"
+                               OnClick="@UserDrawerToggle">
+                        <MudAvatar Size="Size.Small" Color="Color.Primary" Class="user-avatar">@UserInitials</MudAvatar>
+                        <span class="header-user-copy">
+                            <span class="header-user-name">@_hubService.CurrentUser?.Name</span>
+                            <span class="header-user-role">@_hubService.CurrentUser?.Role</span>
+                        </span>
+                        <MudIcon Icon="@Icons.Material.Filled.ExpandMore" Size="Size.Small" />
+                    </MudButton>
+                </div>
             </MudAppBar>
 
             <MudDrawer @bind-Open="_roomDrawerOpen"
@@ -57,7 +60,7 @@
                        Anchor="Anchor.End"
                        Variant="DrawerVariant.Temporary"
                        Class="app-drawer user-drawer">
-                <UserInformation />
+                <UserInformation OnSaved="CloseUserDrawer" />
             </MudDrawer>
         }
 
@@ -81,13 +84,14 @@
 @code {
     private bool _roomDrawerOpen;
     private bool _userDrawerOpen;
+    private static readonly string[] AppFontFamily = ["Noto Sans", "Segoe UI", "sans-serif"];
 
     private readonly MudTheme MyCustomTheme = new()
     {
         PaletteLight = new PaletteLight
         {
             Primary = "#6258E8",
-            Secondary = "#12A783",
+            Secondary = "#128568",
             Tertiary = "#637083",
             Background = "#F6F7FB",
             Surface = "#FFFFFF",
@@ -100,6 +104,23 @@
             LinesDefault = "#E7EAF0",
             LinesInputs = "#D9DEE8"
         },
+        Typography = new Typography
+        {
+            Default = new DefaultTypography { FontFamily = AppFontFamily },
+            H1 = new H1Typography { FontFamily = AppFontFamily },
+            H2 = new H2Typography { FontFamily = AppFontFamily },
+            H3 = new H3Typography { FontFamily = AppFontFamily },
+            H4 = new H4Typography { FontFamily = AppFontFamily },
+            H5 = new H5Typography { FontFamily = AppFontFamily },
+            H6 = new H6Typography { FontFamily = AppFontFamily },
+            Subtitle1 = new Subtitle1Typography { FontFamily = AppFontFamily },
+            Subtitle2 = new Subtitle2Typography { FontFamily = AppFontFamily },
+            Body1 = new Body1Typography { FontFamily = AppFontFamily },
+            Body2 = new Body2Typography { FontFamily = AppFontFamily },
+            Button = new ButtonTypography { FontFamily = AppFontFamily },
+            Caption = new CaptionTypography { FontFamily = AppFontFamily },
+            Overline = new OverlineTypography { FontFamily = AppFontFamily }
+        }
     };
 
     private string UserInitials
@@ -137,6 +158,8 @@
     }
 
     private void CloseRoomDrawer() => _roomDrawerOpen = false;
+
+    private void CloseUserDrawer() => _userDrawerOpen = false;
 
     public void Dispose()
     {

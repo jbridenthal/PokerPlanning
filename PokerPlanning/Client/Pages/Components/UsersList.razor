@@ -25,14 +25,6 @@
                     <span class="role-count">@roleUsers.Count</span>
                 </div>
 
-                @if ((item == Role.Dev || item == Role.QA) && ShowVotes)
-                {
-                    <div class="average-row">
-                        <span>Team average</span>
-                        <strong>@average(item).ToString("0.##")</strong>
-                    </div>
-                }
-
                 @foreach (User user in roleUsers)
                 {
                     <div class="participant-row">
@@ -101,16 +93,4 @@
             : name[..Math.Min(2, name.Length)].ToUpperInvariant();
     }
 
-    private double average(Role role)
-    {
-        var votes = Users.Values
-            .Where(x => x.Role == role && x.Room == Room)
-            .Select(x => x.Vote)
-            .OfType<string>()
-            .Where(vote => vote.IsNumeric())
-            .Select(vote => vote.SafeParseDouble())
-            .ToList();
-
-        return votes.Count == 0 ? 0 : votes.Average();
-    }
 }

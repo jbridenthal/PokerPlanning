@@ -22,7 +22,7 @@
     <section class="welcome-page">
         <div class="welcome-intro">
             <div class="welcome-emblem">
-                <MudIcon Icon="@Icons.Material.Filled.Style" />
+                <span class="material-symbols-outlined" aria-hidden="true">cards_stack</span>
             </div>
             <MudText Class="eyebrow">PLANNING, WITH EVERYONE IN THE ROOM</MudText>
             <MudText Typo="Typo.h2" Class="welcome-title">
@@ -116,12 +116,36 @@ else
 
         <div class="planning-grid">
             <MudPaper Elevation="0" Class="panel voting-panel">
-                <div class="panel-heading">
-                    <div>
+                <div class="panel-heading voting-panel-heading">
+                    <div class="voting-panel-copy">
                         <MudText Typo="Typo.h6" Class="panel-title">Cast your vote</MudText>
                         <MudText Class="panel-description">Your estimate stays private until the reveal.</MudText>
                     </div>
-                    <MudIcon Icon="@Icons.Material.Filled.HowToVote" Class="panel-heading-icon" />
+                    <div class="vote-panel-indicators">
+                        <div class="@VoteProgressClass" role="status" aria-live="polite">
+                            <span class="vote-progress-dot"></span>
+                            @VoteProgressLabel
+                        </div>
+                        @if (showVotes)
+                        {
+                            <div class="vote-average-summary" aria-label="Team averages">
+                                @foreach (var voteRole in new[] { Role.Dev, Role.QA })
+                                {
+                                    @if (Users.Values.Any(user => user.Room == GetConnectedRoom() && user.Role == voteRole))
+                                    {
+                                        <div class="vote-average-card">
+                                            <span class="vote-average-role">@voteRole average</span>
+                                            <strong>@GetAverage(voteRole).ToString("0.##")</strong>
+                                        </div>
+                                    }
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <MudIcon Icon="@Icons.Material.Filled.HowToVote" Class="panel-heading-icon" />
+                        }
+                    </div>
                 </div>
 
                 <div class="vote-grid">
@@ -422,6 +446,41 @@ else
 
     private string GetConnectedRoom() =>
         Users.TryGetValue(userId, out var user) ? user.Room ?? LOBBY : LOBBY;
+
+    private int EligibleVoterCount =>
+        Users.Values.Count(user =>
+            user.Room == GetConnectedRoom() && user.Role is Role.Dev or Role.QA);
+
+    private int PendingVoteCount =>
+        Users.Values.Count(user =>
+            user.Room == GetConnectedRoom() &&
+            user.Role is Role.Dev or Role.QA &&
+            string.IsNullOrWhiteSpace(user.Vote));
+
+    private string VoteProgressLabel => EligibleVoterCount == 0
+        ? "No voters yet"
+        : PendingVoteCount == 0
+            ? "All votes in"
+            : $"{PendingVoteCount} vote{(PendingVoteCount == 1 ? "" : "s")} waiting";
+
+    private string VoteProgressClass => EligibleVoterCount == 0
+        ? "vote-progress vote-progress-empty"
+        : PendingVoteCount == 0
+            ? "vote-progress vote-progress-complete"
+            : "vote-progress";
+
+    private double GetAverage(Role role)
+    {
+        var votes = Users.Values
+            .Where(user => user.Room == GetConnectedRoom() && user.Role == role)
+            .Select(user => user.Vote)
+            .OfType<string>()
+            .Where(vote => vote.IsNumeric())
+            .Select(vote => vote.SafeParseDouble())
+            .ToList();
+
+        return votes.Count == 0 ? 0 : votes.Average();
+    }
 
     private bool HasRoomModerator() =>
         Users.Values.Any(user => user.Room == GetConnectedRoom() && user.Role == Role.Moderator);

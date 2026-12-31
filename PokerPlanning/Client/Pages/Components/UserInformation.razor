@@ -55,6 +55,9 @@
     </MudForm>
 </div>
 @code {
+    [Parameter]
+    public EventCallback OnSaved { get; set; }
+
     private bool success;
     private string[] errors = { };
     private string _username = string.Empty;
@@ -97,6 +100,7 @@
     {
         var user = new User { Name = username, Role = role };
         await _hubService.UpdateUser(user);
+        await OnSaved.InvokeAsync();
     }
 
     private async Task LogOut()
