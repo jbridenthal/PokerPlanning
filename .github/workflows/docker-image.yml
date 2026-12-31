@@ -1,8 +1,15 @@
 name: Docker
-on: 
- push:
-   branches:
+on:
+  push:
+    branches:
       - master
+  pull_request:
+    branches:
+      - master
+
+permissions:
+  contents: read
+  packages: write
 
 env:
   REGISTRY: ghcr.io
@@ -22,6 +29,7 @@ jobs:
       run: "echo ${{github.ref}} > .gitref"
 
     - name: Log in to the Container registry
+      if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
       uses: docker/login-action@v1
       with:
         registry: ${{ env.REGISTRY }}
@@ -33,11 +41,14 @@ jobs:
       uses: docker/metadata-action@v3
       with:
         images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+        tags: |
+          type=ref,event=branch
+          type=ref,event=pr,suffix=-testing
 
     - name: Build and push Docker image
       uses: docker/build-push-action@v2
       with:
         context: .
-        push: true
+        push: ${{ github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository }}
         tags: ${{ steps.meta.outputs.tags }}
         labels: ${{ steps.meta.outputs.labels }}
