@@ -10,14 +10,14 @@
 
 <PageTitle>Poker Planning</PageTitle>
 
-@if (!string.IsNullOrWhiteSpace(inviteError))
+@if (!isInitializing && !string.IsNullOrWhiteSpace(inviteError))
 {
     <MudAlert Severity="Severity.Error" Variant="Variant.Outlined" Class="mb-4" role="alert">
         @inviteError
     </MudAlert>
 }
 
-@if (!IsConnected)
+@if (isInitializing || !IsConnected || GetConnectedRoom() == LOBBY)
 {
     <section class="welcome-page">
         <div class="welcome-intro">
@@ -49,21 +49,39 @@
         </div>
 
         <MudPaper Elevation="0" Class="welcome-card">
-            <div class="welcome-card-heading">
-                <MudText Typo="Typo.h5" Class="panel-title">Join your team</MudText>
-                <MudText Class="panel-description">Choose a name and role to get started.</MudText>
-            </div>
-            <Username @bind-UserName="@userName"
-                      @bind-SelectedRole="@role"
-                      OnConnectCallBack="Connect" />
-            <div class="welcome-card-note">
-                <MudIcon Icon="@Icons.Material.Filled.Lock" Size="Size.Small" />
-                <span>Your name and role are saved on this device.</span>
-            </div>
+            @if (isInitializing)
+            {
+                <div class="app-loading page-transition-loading" role="status" aria-live="polite">
+                    <span class="loading-ring" aria-hidden="true"></span>
+                    <span class="app-loading-label">
+                        @(string.IsNullOrWhiteSpace(RoomCode) ? "Loading Poker Planning" : "Joining your planning room")
+                    </span>
+                </div>
+            }
+            else if (!IsConnected)
+            {
+                <div class="welcome-card-heading">
+                    <MudText Typo="Typo.h5" Class="panel-title">Join your team</MudText>
+                    <MudText Class="panel-description">Choose a name and role to get started.</MudText>
+                </div>
+                <Username @bind-UserName="@userName"
+                          @bind-SelectedRole="@role"
+                          OnConnectCallBack="Connect" />
+                <div class="welcome-card-note">
+                    <MudIcon Icon="@Icons.Material.Filled.Lock" Size="Size.Small" />
+                    <span>Your name and role are saved on this device.</span>
+                </div>
+            }
+            else
+            {
+                <div class="landing-rooms">
+                    <RoomsList />
+                </div>
+            }
         </MudPaper>
     </section>
 }
-else if (GetConnectedRoom() != LOBBY)
+else
 {
     <section class="planning-page">
         <header class="page-heading">
@@ -187,22 +205,6 @@ else if (GetConnectedRoom() != LOBBY)
         </div>
     </section>
 }
-else
-{
-    <section class="workspace-page">
-        <header class="page-heading">
-            <div>
-                <MudText Class="eyebrow">YOUR WORKSPACE</MudText>
-                <MudText Typo="Typo.h4" Class="page-title">Find your planning room</MudText>
-                <MudText Class="page-description">Join an active session or create a room for your team.</MudText>
-            </div>
-        </header>
-
-        <MudPaper Elevation="0" Class="panel rooms-panel">
-            <RoomsList />
-        </MudPaper>
-    </section>
-}
 
 @code {
     private const string LOCAL_STORAGE_NAME = "PokerPlanning.UserInfo";
@@ -222,6 +224,7 @@ else
     private string? lastProcessedInviteCode;
     private string? inviteError;
     private string? inviteLinkStatus;
+    private bool isInitializing = true;
 
     protected override async Task OnInitializedAsync()
     {
@@ -232,13 +235,19 @@ else
         _hubService.OnUserIDUpdated += UserIDUpdated;
         _hubService.OnUserLogOut += UserLogout;
 
-        currentUser = await localStorage.GetItemAsync<User>(LOCAL_STORAGE_NAME);
-        if (currentUser != null && !string.IsNullOrWhiteSpace(currentUser.Name))
+        try
         {
-            userName = currentUser.Name;
-            role = currentUser.Role;
-            StateHasChanged();
-            await Connect();
+            currentUser = await localStorage.GetItemAsync<User>(LOCAL_STORAGE_NAME);
+            if (currentUser != null && !string.IsNullOrWhiteSpace(currentUser.Name))
+            {
+                userName = currentUser.Name;
+                role = currentUser.Role;
+                await Connect();
+            }
+        }
+        finally
+        {
+            isInitializing = false;
         }
     }
 
@@ -251,7 +260,23 @@ else
             return;
         }
 
-        await JoinInviteRoom();
+        if (_hubService.IsConnected &&
+            !string.Equals(lastProcessedInviteCode, RoomCode.Trim(), StringComparison.OrdinalIgnoreCase))
+        {
+            isInitializing = true;
+            try
+            {
+                await JoinInviteRoom();
+            }
+            finally
+            {
+                isInitializing = false;
+            }
+        }
+        else
+        {
+            await JoinInviteRoom();
+        }
     }
 
     private void UserLogout(object sender)
@@ -276,8 +301,16 @@ else
 
     private async Task Connect()
     {
-        await _hubService.Connect(userName, role);
-        await JoinInviteRoom();
+        isInitializing = true;
+        try
+        {
+            await _hubService.Connect(userName, role);
+            await JoinInviteRoom();
+        }
+        finally
+        {
+            isInitializing = false;
+        }
     }
 
     private async Task JoinInviteRoom()

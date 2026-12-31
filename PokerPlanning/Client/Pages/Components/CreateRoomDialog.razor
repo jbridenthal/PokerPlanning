@@ -1,4 +1,4 @@
-<MudDialog>
+<MudDialog DefaultFocus="DefaultFocus.FirstChild">
     <TitleContent>
         <MudText Typo="Typo.h6">
             <MudIcon Icon="@Icons.Material.Filled.Create" Class="mr-3 mb-n1"/>
@@ -6,7 +6,11 @@
         </MudText>
     </TitleContent>
     <DialogContent>
-        <MudTextField @bind-Value="@newRoomName" Label="Room Name" Required="true" MaxLength="48" />
+        <MudTextField @bind-Value="@newRoomName"
+                      Label="Room Name"
+                      Required="true"
+                      MaxLength="48"
+                      Immediate="true" />
     </DialogContent>
     <DialogActions>
         <MudButton OnClick="Cancel">Cancel</MudButton>

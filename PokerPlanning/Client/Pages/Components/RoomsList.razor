@@ -76,6 +76,8 @@
     {
         _hubService.OnChange += StateHasChanged;
         _hubService.OnRoomsUpdated += RoomsUpdated;
+        Rooms = _hubService.Rooms;
+        CurrentRoom = GetConnectedRoom();
     }
 
     private async Task CreateRoom()

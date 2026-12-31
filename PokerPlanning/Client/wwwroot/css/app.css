@@ -45,6 +45,11 @@ a {
     background: var(--app-background);
 }
 
+.page-transition-loading {
+    min-height: 15rem;
+    background: transparent;
+}
+
 .loading-ring {
     width: 3rem;
     height: 3rem;
@@ -287,6 +292,10 @@ a {
 
 .welcome-card {
     padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.landing-rooms .room-grid {
+    grid-template-columns: minmax(0, 1fr);
 }
 
 .welcome-card-heading {

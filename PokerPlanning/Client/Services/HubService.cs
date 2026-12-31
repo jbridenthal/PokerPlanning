@@ -28,6 +28,7 @@
         private void UpdateUserLogout() => OnUserLogOut.Invoke(this);
 
         public User CurrentUser { get; set; } = new();
+        public Dictionary<string, List<string>> Rooms { get; private set; } = new(StringComparer.OrdinalIgnoreCase);
         public Dictionary<string, string> RoomCodes { get; private set; } = new(StringComparer.OrdinalIgnoreCase);
 
         const string LOCAL_STORAGE_NAME = "PokerPlanning.UserInfo";
@@ -39,7 +40,6 @@
         private string userId = string.Empty;
         private Role role = Role.Observer;
         private Dictionary<string, User> Users = new Dictionary<string, User>();
-        private static Dictionary<string, List<string>> Rooms = new Dictionary<string, List<string>>();
 
         public HubService(NavigationManager navigationManager, ILocalStorageService localStorageService)
         {
