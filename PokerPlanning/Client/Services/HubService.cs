@@ -93,6 +93,14 @@
             hubConnection.On<Dictionary<string, User>>("RecieveUsers", (users) =>
             {
                 Users = users;
+                if (Users.TryGetValue(userId, out var currentUser))
+                {
+                    CurrentUser.Name = currentUser.Name;
+                    CurrentUser.Role = currentUser.Role;
+                    CurrentUser.Room = currentUser.Room;
+                    CurrentUser.Vote = currentUser.Vote;
+                }
+
                 UpdateUsers();
                 NotifyStateChanged();
             });

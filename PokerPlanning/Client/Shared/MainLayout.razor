@@ -49,7 +49,7 @@
                        Variant="DrawerVariant.Temporary"
                        ClipMode="DrawerClipMode.Never"
                        Class="app-drawer room-drawer">
-                <RoomsList DrawerMode="true" />
+                <RoomsList DrawerMode="true" OnRoomSelected="CloseRoomDrawer" />
             </MudDrawer>
             <MudDrawer @bind-Open="_userDrawerOpen"
                        Width="min(520px, 94vw)"
@@ -135,6 +135,8 @@
         _roomDrawerOpen = false;
         _userDrawerOpen = !_userDrawerOpen;
     }
+
+    private void CloseRoomDrawer() => _roomDrawerOpen = false;
 
     public void Dispose()
     {

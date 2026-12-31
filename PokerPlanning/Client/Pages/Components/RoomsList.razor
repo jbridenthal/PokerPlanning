@@ -48,7 +48,7 @@
                            Variant="Variant.Text"
                            FullWidth="true"
                            Style="@(DrawerMode ? "width:100%;min-height:88px;" : null)"
-                           OnClick="@(() => JoinRoom(room))">
+                           OnClick="@(() => SelectRoom(room))">
                     <div class="room-card-content">
                         <span class="room-card-icon">
                             <MudIcon Icon="@Icons.Material.Filled.MeetingRoom" />
@@ -90,6 +90,9 @@
     [Parameter]
     public bool Loading { get; set; }
 
+    [Parameter]
+    public EventCallback OnRoomSelected { get; set; }
+
     private Dictionary<string, List<string>> Rooms { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 
     private string CurrentRoom { get; set; } = string.Empty;
@@ -98,6 +101,7 @@
     {
         _hubService.OnChange += StateHasChanged;
         _hubService.OnRoomsUpdated += RoomsUpdated;
+        _hubService.OnUsersUpdated += UsersUpdated;
         Rooms = _hubService.Rooms;
         CurrentRoom = GetConnectedRoom();
     }
@@ -110,18 +114,32 @@
         if (result is { Canceled: false, Data: string roomName } && !string.IsNullOrWhiteSpace(roomName))
         {
             await _hubService.JoinRoom(roomName);
+            await CloseDrawerIfNeeded();
         }
     }
 
-    private Task JoinRoom(string room)
+    private async Task SelectRoom(string room)
     {
-        return _hubService.JoinRoom(room);
+        if (!string.Equals(room, CurrentRoom, StringComparison.OrdinalIgnoreCase))
+        {
+            await _hubService.JoinRoom(room);
+        }
+
+        await CloseDrawerIfNeeded();
+    }
+
+    private Task CloseDrawerIfNeeded() =>
+        DrawerMode ? OnRoomSelected.InvokeAsync() : Task.CompletedTask;
+
+    private void UsersUpdated(object sender, Dictionary<string, User> users)
+    {
+        CurrentRoom = GetConnectedRoom();
+        _ = InvokeAsync(StateHasChanged);
     }
 
     private void RoomsUpdated(object sender, Dictionary<string, List<string>> rooms)
     {
         Rooms = rooms;
-        CurrentRoom = GetConnectedRoom();
         _ = InvokeAsync(StateHasChanged);
     }
 
@@ -134,5 +152,6 @@
     {
         _hubService.OnChange -= StateHasChanged;
         _hubService.OnRoomsUpdated -= RoomsUpdated;
+        _hubService.OnUsersUpdated -= UsersUpdated;
     }
 }
