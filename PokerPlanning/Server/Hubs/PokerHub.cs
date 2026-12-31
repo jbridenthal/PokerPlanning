@@ -127,34 +127,38 @@ namespace PokerPlanning.Server.Hubs
 
         public async Task ShowVotes()
         {
-            string? room;
+            string room;
             lock (UserStateLock)
             {
-                room = TryGetCurrentUser(out var user) ? user.Room : null;
+                if (!TryGetCurrentUser(out var user))
+                {
+                    throw new HubException("You must be connected to a planning room to reveal votes.");
+                }
+
+                room = RequireVoteControlRoom(user);
             }
 
-            if (!string.IsNullOrWhiteSpace(room))
-            {
-                await Clients.Group(room).SendAsync("ShowVotes");
-            }
+            await Clients.Group(room).SendAsync("ShowVotes");
         }
 
         public async Task ClearVotes()
         {
-            string? room;
+            string room;
             lock (UserStateLock)
             {
-                room = TryGetCurrentUser(out var currentUser) ? currentUser.Room : null;
-                if (room != null)
+                if (!TryGetCurrentUser(out var user))
                 {
-                    foreach (var user in Users.Values.Where(user => user.Room == room))
-                    {
-                        user.Vote = null;
-                    }
+                    throw new HubException("You must be connected to a planning room to reset votes.");
+                }
+
+                room = RequireVoteControlRoom(user);
+                foreach (var roomUser in Users.Values.Where(roomUser => roomUser.Room == room))
+                {
+                    roomUser.Vote = null;
                 }
             }
 
-            await Clients.Group(room ?? ROOM_LOBBY).SendAsync("ClearVotes");
+            await Clients.Group(room).SendAsync("ClearVotes");
             await SendUsers();
         }
 
@@ -325,6 +329,24 @@ namespace PokerPlanning.Server.Hubs
 
             user = null!;
             return false;
+        }
+
+        private static string RequireVoteControlRoom(User user)
+        {
+            if (string.IsNullOrWhiteSpace(user.Room) ||
+                string.Equals(user.Room, ROOM_LOBBY, StringComparison.OrdinalIgnoreCase))
+            {
+                throw new HubException("Join a planning room before controlling votes.");
+            }
+
+            var moderatorPresent = Users.Values.Any(
+                roomUser => roomUser.Room == user.Room && roomUser.Role == Role.Moderator);
+            if (moderatorPresent && user.Role != Role.Moderator)
+            {
+                throw new HubException("Only the room moderator can reveal or reset votes while a moderator is present.");
+            }
+
+            return user.Room;
         }
 
         private static void AddUserToRoom(string userId, string room)
