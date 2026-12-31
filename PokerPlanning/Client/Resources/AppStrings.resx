@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Not found" xml:space="preserve"><value>Not found</value></data>
+  <data name="Sorry, there&apos;s nothing at this address." xml:space="preserve"><value>Sorry, there&apos;s nothing at this address.</value></data>
+  <data name="Poker Planning" xml:space="preserve"><value>Poker Planning</value></data>
+  <data name="PLANNING, WITH EVERYONE IN THE ROOM" xml:space="preserve"><value>PLANNING, WITH EVERYONE IN THE ROOM</value></data>
+  <data name="Better estimates." xml:space="preserve"><value>Better estimates.</value></data>
+  <data name="Stronger teams." xml:space="preserve"><value>Stronger teams.</value></data>
+  <data name="Bring your team together, share perspectives, and find a confident estimate for the work ahead." xml:space="preserve"><value>Bring your team together, share perspectives, and find a confident estimate for the work ahead.</value></data>
+  <data name="Vote independently" xml:space="preserve"><value>Vote independently</value></data>
+  <data name="Reveal together" xml:space="preserve"><value>Reveal together</value></data>
+  <data name="Move forward as a team" xml:space="preserve"><value>Move forward as a team</value></data>
+  <data name="Loading Poker Planning" xml:space="preserve"><value>Loading Poker Planning</value></data>
+  <data name="Joining your planning room" xml:space="preserve"><value>Joining your planning room</value></data>
+  <data name="Join your team" xml:space="preserve"><value>Join your team</value></data>
+  <data name="Choose a name and role to get started." xml:space="preserve"><value>Choose a name and role to get started.</value></data>
+  <data name="Your name and role are saved on this device." xml:space="preserve"><value>Your name and role are saved on this device.</value></data>
+  <data name="TEAM ESTIMATION" xml:space="preserve"><value>TEAM ESTIMATION</value></data>
+  <data name="Rooms" xml:space="preserve"><value>Rooms</value></data>
+  <data name="Open rooms" xml:space="preserve"><value>Open rooms</value></data>
+  <data name="Make every estimate a team decision." xml:space="preserve"><value>Make every estimate a team decision.</value></data>
+  <data name="View on GitHub" xml:space="preserve"><value>View on GitHub</value></data>
+  <data name="TEAM SPACES" xml:space="preserve"><value>TEAM SPACES</value></data>
+  <data name="Planning rooms" xml:space="preserve"><value>Planning rooms</value></data>
+  <data name="New room" xml:space="preserve"><value>New room</value></data>
+  <data name="Connecting to planning rooms…" xml:space="preserve"><value>Connecting to planning rooms…</value></data>
+  <data name="{0} participants" xml:space="preserve"><value>{0} participants</value></data>
+  <data name="Current room" xml:space="preserve"><value>In this room</value></data>
+  <data name="No active rooms yet" xml:space="preserve"><value>No active rooms yet</value></data>
+  <data name="Create a room and invite your team to start estimating." xml:space="preserve"><value>Create a room and invite your team to start estimating.</value></data>
+  <data name="Create a room" xml:space="preserve"><value>Create a room</value></data>
+  <data name="Give your team a shared space to plan together." xml:space="preserve"><value>Give your team a shared space to plan together.</value></data>
+  <data name="Room name" xml:space="preserve"><value>Room name</value></data>
+  <data name="Room name is required!" xml:space="preserve"><value>Room name is required!</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Create room" xml:space="preserve"><value>Create room</value></data>
+  <data name="YOUR PROFILE" xml:space="preserve"><value>YOUR PROFILE</value></data>
+  <data name="Account settings" xml:space="preserve"><value>Account settings</value></data>
+  <data name="Update the name and role your team sees in planning rooms." xml:space="preserve"><value>Update the name and role your team sees in planning rooms.</value></data>
+  <data name="Username" xml:space="preserve"><value>Username</value></data>
+  <data name="User name is required!" xml:space="preserve"><value>User name is required!</value></data>
+  <data name="Role" xml:space="preserve"><value>Role</value></data>
+  <data name="Save changes" xml:space="preserve"><value>Save changes</value></data>
+  <data name="Log out" xml:space="preserve"><value>Log out</value></data>
+  <data name="Name is required!" xml:space="preserve"><value>Name is required!</value></data>
+  <data name="Your name" xml:space="preserve"><value>Your name</value></data>
+  <data name="Your role" xml:space="preserve"><value>Your role</value></data>
+  <data name="Join planning" xml:space="preserve"><value>Join planning</value></data>
+  <data name="IN THIS ROOM" xml:space="preserve"><value>IN THIS ROOM</value></data>
+  <data name="Participants" xml:space="preserve"><value>Participants</value></data>
+  <data name="TEAM MEMBER" xml:space="preserve"><value>TEAM MEMBER</value></data>
+  <data name="ESTIMATE" xml:space="preserve"><value>ESTIMATE</value></data>
+  <data name="Voted" xml:space="preserve"><value>Voted</value></data>
+  <data name="Thinking" xml:space="preserve"><value>Thinking</value></data>
+  <data name="Waiting for teammates to join." xml:space="preserve"><value>Waiting for teammates to join.</value></data>
+  <data name="ACTIVE SESSION" xml:space="preserve"><value>ACTIVE SESSION</value></data>
+  <data name="Choose the estimate that feels right to you." xml:space="preserve"><value>Choose the estimate that feels right to you.</value></data>
+  <data name="Copy invite link" xml:space="preserve"><value>Copy invite link</value></data>
+  <data name="Live session" xml:space="preserve"><value>Live session</value></data>
+  <data name="Invite link copied." xml:space="preserve"><value>Invite link copied.</value></data>
+  <data name="Could not copy the invite link. Copy this URL from your browser: {0}" xml:space="preserve"><value>Could not copy the invite link. Copy this URL from your browser: {0}</value></data>
+  <data name="This room link is invalid or the room is no longer available. Ask the room host for a new link." xml:space="preserve"><value>This room link is invalid or the room is no longer available. Ask the room host for a new link.</value></data>
+  <data name="Cast your vote" xml:space="preserve"><value>Cast your vote</value></data>
+  <data name="Your estimate stays private until the reveal." xml:space="preserve"><value>Your estimate stays private until the reveal.</value></data>
+  <data name="Team averages" xml:space="preserve"><value>Team averages</value></data>
+  <data name="{0} average" xml:space="preserve"><value>{0} average</value></data>
+  <data name="Custom estimate" xml:space="preserve"><value>Custom estimate</value></data>
+  <data name="Use estimate" xml:space="preserve"><value>Use estimate</value></data>
+  <data name="Show my vote" xml:space="preserve"><value>Show my vote</value></data>
+  <data name="Reveal all votes" xml:space="preserve"><value>Reveal all votes</value></data>
+  <data name="Reset round" xml:space="preserve"><value>Reset round</value></data>
+  <data name="A moderator can reveal or reset the room&apos;s votes." xml:space="preserve"><value>A moderator can reveal or reset the room&apos;s votes.</value></data>
+  <data name="No moderator is in this room. Any participant can reveal or reset the votes." xml:space="preserve"><value>No moderator is in this room. Any participant can reveal or reset the votes.</value></data>
+  <data name="No voters yet" xml:space="preserve"><value>No voters yet</value></data>
+  <data name="All votes in" xml:space="preserve"><value>All votes in</value></data>
+  <data name="{0} votes waiting" xml:space="preserve"><value>{0} votes waiting</value></data>
+  <data name="Developer" xml:space="preserve"><value>Developer</value></data>
+  <data name="QA" xml:space="preserve"><value>QA</value></data>
+  <data name="Observer" xml:space="preserve"><value>Observer</value></data>
+  <data name="Moderator" xml:space="preserve"><value>Moderator</value></data>
+  <data name="Language" xml:space="preserve"><value>Language</value></data>
+</root>

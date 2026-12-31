@@ -1,11 +1,12 @@
 ﻿@inject IDialogService _dialogService
 @inject IHubService _hubService
+@inject IStringLocalizer<AppStrings> L
 @implements IDisposable
 
 <div class="rooms-list @(DrawerMode ? "rooms-list-drawer" : string.Empty)">
     <div class="rooms-list-title">
-        <MudText Class="eyebrow">TEAM SPACES</MudText>
-        <MudText Typo="Typo.h6" Class="panel-title">Planning rooms</MudText>
+        <MudText Class="eyebrow">@L["TEAM SPACES"]</MudText>
+        <MudText Typo="Typo.h6" Class="panel-title">@L["Planning rooms"]</MudText>
     </div>
     <div class="rooms-list-create">
         <MudButton Variant="Variant.Filled"
@@ -14,14 +15,14 @@
                    Class="create-room-button"
                    Disabled="@Loading"
                    OnClick="CreateRoom">
-            New room
+            @L["New room"]
         </MudButton>
     </div>
 
     @if (Loading)
     {
         <div class="rooms-loading" role="status" aria-live="polite" aria-busy="true">
-            <MudText Class="panel-description">Connecting to planning rooms…</MudText>
+            <MudText Class="panel-description">@L["Connecting to planning rooms…"]</MudText>
             <div class="room-loading-list" aria-hidden="true">
                 @for (var index = 0; index < 2; index++)
                 {
@@ -51,11 +52,11 @@
                         </span>
                         <span class="room-card-copy">
                             <span class="room-card-name">@room</span>
-                            <span class="room-card-meta">@Rooms[room].Count participant@(Rooms[room].Count == 1 ? "" : "s")</span>
+                            <span class="room-card-meta">@L["{0} participants", Rooms[room].Count]</span>
                         </span>
                         @if (room == CurrentRoom)
                         {
-                            <MudChip T="string" Size="Size.Small" Color="Color.Success" Class="room-current-chip">In this room</MudChip>
+                            <MudChip T="string" Size="Size.Small" Color="Color.Success" Class="room-current-chip">@L["Current room"]</MudChip>
                         }
                         else
                         {
@@ -72,8 +73,8 @@
             <MudAvatar Color="Color.Default" Class="rooms-empty-icon">
                 <MudIcon Icon="@Icons.Material.Filled.MeetingRoom" />
             </MudAvatar>
-            <MudText Typo="Typo.subtitle1" Class="rooms-empty-title">No active rooms yet</MudText>
-            <MudText Class="panel-description">Create a room and invite your team to start estimating.</MudText>
+            <MudText Typo="Typo.subtitle1" Class="rooms-empty-title">@L["No active rooms yet"]</MudText>
+            <MudText Class="panel-description">@L["Create a room and invite your team to start estimating."]</MudText>
         </div>
     }
 </div>

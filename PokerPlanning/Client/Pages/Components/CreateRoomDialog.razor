@@ -1,3 +1,5 @@
+@inject IStringLocalizer<AppStrings> L
+
 <MudDialog DefaultFocus="DefaultFocus.FirstChild">
     <TitleContent>
         <div class="create-room-dialog-heading">
@@ -5,18 +7,19 @@
                 <MudIcon Icon="@Icons.Material.Filled.MeetingRoom" />
             </div>
             <div>
-                <MudText Class="eyebrow">TEAM SPACES</MudText>
-                <MudText Typo="Typo.h6" Class="panel-title">Create a room</MudText>
-                <MudText Class="panel-description">Give your team a shared space to plan together.</MudText>
+                <MudText Class="eyebrow">@L["TEAM SPACES"]</MudText>
+                <MudText Typo="Typo.h6" Class="panel-title">@L["Create a room"]</MudText>
+                <MudText Class="panel-description">@L["Give your team a shared space to plan together."]</MudText>
             </div>
         </div>
     </TitleContent>
     <DialogContent>
         <MudTextField T="string"
                       @bind-Value="@newRoomName"
-                      Label="Room name"
+                      Label="@L["Room name"]"
                       Variant="Variant.Outlined"
                       Required="true"
+                      RequiredError="@L["Room name is required!"]"
                       MaxLength="48"
                       Immediate="true"
                       Class="create-room-dialog-field" />
@@ -26,7 +29,7 @@
                    Color="Color.Default"
                    Class="create-room-dialog-action"
                    OnClick="Cancel">
-            Cancel
+            @L["Cancel"]
         </MudButton>
         <MudButton Color="Color.Primary"
                    Variant="Variant.Filled"
@@ -34,7 +37,7 @@
                    Class="create-room-dialog-action"
                    Disabled="@string.IsNullOrWhiteSpace(newRoomName)"
                    OnClick="CreateRoom">
-            Create room
+            @L["Create room"]
         </MudButton>
     </DialogActions>
 </MudDialog>

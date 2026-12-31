@@ -35,7 +35,7 @@ body {
     margin: 0;
     background: var(--app-background);
     color: var(--app-ink);
-    font-family: "Noto Sans", "Segoe UI", sans-serif;
+    font-family: "Noto Sans", "Noto Nastaliq Urdu", "Noto Sans Arabic", "Noto Sans Bengali", "Noto Sans Devanagari", "Noto Sans Gujarati", "Noto Sans Gurmukhi", "Noto Sans Kannada", "Noto Sans Malayalam", "Noto Sans Tamil", "Noto Sans Telugu", "Segoe UI", sans-serif;
 }
 
 body {
@@ -52,7 +52,10 @@ a {
 }
 
 .app-shell {
+    display: flex;
     min-height: 100vh;
+    min-height: 100dvh;
+    flex-direction: column;
 }
 
 .app-loading {
@@ -250,12 +253,13 @@ a {
 
 .app-main {
     display: flex;
-    min-height: calc(100vh - 76px);
+    min-height: 0;
+    flex: 1;
     flex-direction: column;
 }
 
 .app-shell-no-header .app-main {
-    min-height: 100vh;
+    padding-top: 0;
 }
 
 .app-container {
@@ -393,6 +397,14 @@ a {
     border-top: 1px solid var(--app-line);
     color: var(--app-muted);
     font-size: 0.8rem;
+}
+
+.footer-language-selector {
+    width: min(100%, 220px);
+}
+
+.footer-language-selector .language-selector {
+    width: 100%;
 }
 
 .app-footer a {
@@ -594,6 +606,10 @@ a {
     margin-top: 1.5rem;
     color: var(--app-muted);
     font-size: 0.76rem;
+}
+
+.language-selector {
+    width: 100%;
 }
 
 .page-heading {
@@ -1204,10 +1220,6 @@ a {
         max-width: 6rem;
     }
 
-    .app-main {
-        min-height: calc(100vh - 64px);
-    }
-
     .app-container {
         padding: 1.5rem 1rem 2rem;
     }
@@ -1279,9 +1291,28 @@ a {
     }
 
     .app-footer {
-        min-height: 54px;
-        padding: 0 1rem;
+        display: grid;
+        min-height: 0;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            "tagline github"
+            "language language";
+        gap: 0.75rem 1rem;
+        padding: 1rem;
         font-size: 0.7rem;
+    }
+
+    .app-footer-tagline {
+        grid-area: tagline;
+    }
+
+    .footer-language-selector {
+        grid-area: language;
+    }
+
+    .app-footer > a {
+        grid-area: github;
+        justify-self: end;
     }
 }
 

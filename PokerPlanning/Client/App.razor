@@ -4,9 +4,14 @@
         <FocusOnNavigate RouteData="@routeData" Selector="h1" />
     </Found>
     <NotFound>
-        <PageTitle>Not found</PageTitle>
+        <PageTitle>@L["Not found"]</PageTitle>
         <LayoutView Layout="@typeof(MainLayout)">
-            <p role="alert">Sorry, there's nothing at this address.</p>
+            <p role="alert">@L["Sorry, there's nothing at this address."]</p>
         </LayoutView>
     </NotFound>
 </Router>
+
+@code {
+    [Inject]
+    private IStringLocalizer<AppStrings> L { get; set; } = null!;
+}

@@ -1,38 +1,41 @@
 ﻿@inject IHubService _hubService;
+@inject IStringLocalizer<AppStrings> L
 @implements IDisposable
 
 <div class="user-information">
     <div class="user-information-heading">
-        <MudText Class="eyebrow">YOUR PROFILE</MudText>
-        <MudText Typo="Typo.h6" Class="panel-title">Account settings</MudText>
-        <MudText Class="panel-description">Update the name and role your team sees in planning rooms.</MudText>
+        <MudText Class="eyebrow">@L["YOUR PROFILE"]</MudText>
+        <MudText Typo="Typo.h6" Class="panel-title">@L["Account settings"]</MudText>
+        <MudText Class="panel-description">@L["Update the name and role your team sees in planning rooms."]</MudText>
     </div>
 
     <MudPaper Elevation="0" Class="user-profile-summary">
         <MudAvatar Color="Color.Primary" Class="user-profile-avatar">@UserInitials</MudAvatar>
         <div class="user-profile-copy">
             <MudText Class="user-profile-name">@username</MudText>
-            <MudText Class="user-profile-role">@role</MudText>
+            <MudText Class="user-profile-role">@L[AppStrings.RoleKey(role)]</MudText>
         </div>
     </MudPaper>
 
+    <LanguageSelector />
+
     <MudForm @ref="form" @bind-IsValid="@success" @bind-Errors="@errors" Class="user-profile-form">
         <MudTextField T="string"
-                      Label="Username"
+                      Label="@L["Username"]"
                       Variant="Variant.Outlined"
                       Required="true"
                       MaxLength="32"
                       Immediate="true"
                       @bind-Value="@username"
-                      RequiredError="User name is required!" />
+                      RequiredError="@L["User name is required!"]" />
         <MudSelect T="Role"
-                   Label="Role"
+                   Label="@L["Role"]"
                    Variant="Variant.Outlined"
                    AnchorOrigin="Origin.BottomCenter"
                    @bind-Value="@role">
             @foreach (Role item in Enum.GetValues<Role>())
             {
-                <MudSelectItem Value="@item">@item</MudSelectItem>
+                <MudSelectItem Value="@item">@L[AppStrings.RoleKey(item)]</MudSelectItem>
             }
         </MudSelect>
 
@@ -42,14 +45,14 @@
                        Disabled="@(!success)"
                        Class="user-profile-save"
                        OnClick="Save">
-                Save changes
+                @L["Save changes"]
             </MudButton>
             <MudButton Variant="Variant.Outlined"
                        Color="Color.Default"
                        StartIcon="@Icons.Material.Filled.Logout"
                        Class="user-profile-logout"
                        OnClick="LogOut">
-                Log out
+                @L["Log out"]
             </MudButton>
         </div>
     </MudForm>

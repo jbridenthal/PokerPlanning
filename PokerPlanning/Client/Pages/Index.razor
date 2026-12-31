@@ -2,13 +2,14 @@
 @page "/join/{RoomCode}"
 @using System.Globalization
 @using Microsoft.JSInterop
+@inject IStringLocalizer<AppStrings> L
 @inject NavigationManager NavigationManager
 @inject IJSRuntime JSRuntime
 @inject Blazored.LocalStorage.ILocalStorageService localStorage
 @inject IHubService _hubService
 @implements IAsyncDisposable
 
-<PageTitle>Poker Planning</PageTitle>
+<PageTitle>@L["Poker Planning"]</PageTitle>
 
 @if (!isInitializing && !string.IsNullOrWhiteSpace(inviteError))
 {
@@ -24,26 +25,26 @@
             <div class="welcome-emblem">
                 <span class="material-symbols-outlined" aria-hidden="true">cards_stack</span>
             </div>
-            <MudText Class="eyebrow">PLANNING, WITH EVERYONE IN THE ROOM</MudText>
+            <MudText Class="eyebrow">@L["PLANNING, WITH EVERYONE IN THE ROOM"]</MudText>
             <MudText Typo="Typo.h2" Class="welcome-title">
-                Better estimates.<br />
-                <span>Stronger teams.</span>
+                @L["Better estimates."]<br />
+                <span>@L["Stronger teams."]</span>
             </MudText>
             <MudText Class="welcome-description">
-                Bring your team together, share perspectives, and find a confident estimate for the work ahead.
+                @L["Bring your team together, share perspectives, and find a confident estimate for the work ahead."]
             </MudText>
             <div class="welcome-benefits">
                 <div class="welcome-benefit">
                     <span class="benefit-index">01</span>
-                    <span>Vote independently</span>
+                    <span>@L["Vote independently"]</span>
                 </div>
                 <div class="welcome-benefit">
                     <span class="benefit-index">02</span>
-                    <span>Reveal together</span>
+                    <span>@L["Reveal together"]</span>
                 </div>
                 <div class="welcome-benefit">
                     <span class="benefit-index">03</span>
-                    <span>Move forward as a team</span>
+                    <span>@L["Move forward as a team"]</span>
                 </div>
             </div>
         </div>
@@ -60,22 +61,22 @@
                 <div class="app-loading page-transition-loading" role="status" aria-live="polite">
                     <span class="loading-ring" aria-hidden="true"></span>
                     <span class="app-loading-label">
-                        @(string.IsNullOrWhiteSpace(RoomCode) ? "Loading Poker Planning" : "Joining your planning room")
+                        @(string.IsNullOrWhiteSpace(RoomCode) ? L["Loading Poker Planning"].Value : L["Joining your planning room"].Value)
                     </span>
                 </div>
             }
             else if (!IsConnected)
             {
                 <div class="welcome-card-heading">
-                    <MudText Typo="Typo.h5" Class="panel-title">Join your team</MudText>
-                    <MudText Class="panel-description">Choose a name and role to get started.</MudText>
+                    <MudText Typo="Typo.h5" Class="panel-title">@L["Join your team"]</MudText>
+                    <MudText Class="panel-description">@L["Choose a name and role to get started."]</MudText>
                 </div>
                 <Username @bind-UserName="@userName"
                           @bind-SelectedRole="@role"
                           OnConnectCallBack="Connect" />
                 <div class="welcome-card-note">
                     <MudIcon Icon="@Icons.Material.Filled.Lock" Size="Size.Small" />
-                    <span>Your name and role are saved on this device.</span>
+                    <span>@L["Your name and role are saved on this device."]</span>
                 </div>
             }
             else
@@ -92,9 +93,9 @@ else
     <section class="planning-page">
         <header class="page-heading">
             <div>
-                <MudText Class="eyebrow">ACTIVE SESSION</MudText>
+                <MudText Class="eyebrow">@L["ACTIVE SESSION"]</MudText>
                 <MudText Typo="Typo.h4" Class="page-title">@GetConnectedRoom()</MudText>
-                <MudText Class="page-description">Choose the estimate that feels right to you.</MudText>
+                <MudText Class="page-description">@L["Choose the estimate that feels right to you."]</MudText>
             </div>
             <div class="d-flex align-center flex-wrap gap-2">
                 <MudButton Variant="Variant.Outlined"
@@ -102,10 +103,10 @@ else
                            StartIcon="@Icons.Material.Filled.Link"
                            Disabled="@string.IsNullOrWhiteSpace(GetCurrentRoomCode())"
                            OnClick="CopyInviteLink">
-                    Copy invite link
+                    @L["Copy invite link"]
                 </MudButton>
                 <MudChip T="string" Icon="@Icons.Material.Filled.Circle" Color="Color.Success" Class="live-chip">
-                    Live session
+                    @L["Live session"]
                 </MudChip>
             </div>
         </header>
@@ -118,8 +119,8 @@ else
             <MudPaper Elevation="0" Class="panel voting-panel">
                 <div class="panel-heading voting-panel-heading">
                     <div class="voting-panel-copy">
-                        <MudText Typo="Typo.h6" Class="panel-title">Cast your vote</MudText>
-                        <MudText Class="panel-description">Your estimate stays private until the reveal.</MudText>
+                        <MudText Typo="Typo.h6" Class="panel-title">@L["Cast your vote"]</MudText>
+                        <MudText Class="panel-description">@L["Your estimate stays private until the reveal."]</MudText>
                     </div>
                     <div class="vote-panel-indicators">
                         <div class="@VoteProgressClass" role="status" aria-live="polite">
@@ -128,13 +129,13 @@ else
                         </div>
                         @if (showVotes)
                         {
-                            <div class="vote-average-summary" aria-label="Team averages">
+                            <div class="vote-average-summary" aria-label="@(L["Team averages"].Value)">
                                 @foreach (var voteRole in new[] { Role.Dev, Role.QA })
                                 {
                                     @if (Users.Values.Any(user => user.Room == GetConnectedRoom() && user.Role == voteRole))
                                     {
                                         <div class="vote-average-card">
-                                            <span class="vote-average-role">@voteRole average</span>
+                                            <span class="vote-average-role">@L["{0} average", L[AppStrings.RoleKey(voteRole)].Value]</span>
                                             <strong>@GetAverage(voteRole).ToString("0.##")</strong>
                                         </div>
                                     }
@@ -176,7 +177,7 @@ else
                                      Disabled="@GetVoteDisable()"
                                      Class="custom-vote-field"
                                      HideSpinButtons="true"
-                                     Label="Custom estimate"
+                                     Label="@L["Custom estimate"]"
                                      @bind-Value="customVote"
                                      Variant="Variant.Outlined"
                                      Clearable />
@@ -185,7 +186,7 @@ else
                                Variant="Variant.Filled"
                                Class="custom-vote-button"
                                OnClick="() => HandleVoting(customVote.ToString(CultureInfo.InvariantCulture))">
-                        Use estimate
+                        @L["Use estimate"]
                     </MudButton>
                 </div>
 
@@ -195,34 +196,34 @@ else
                                StartIcon="@Icons.Material.Filled.Visibility"
                                Disabled="@PersonalShowDisabled()"
                                OnClick="() => showVotes = true">
-                        Show my vote
+                        @L["Show my vote"]
                     </MudButton>
                     <MudButton Variant="Variant.Filled"
                                Color="Color.Primary"
                                StartIcon="@Icons.Material.Filled.Groups"
                                Disabled="@ModeratorOnly()"
                                OnClick="HandleShowVotes">
-                        Reveal all votes
+                        @L["Reveal all votes"]
                     </MudButton>
                     <MudButton Variant="Variant.Text"
                                Color="Color.Default"
                                StartIcon="@Icons.Material.Filled.Refresh"
                                Disabled="@ModeratorOnly()"
                                OnClick="HandleClearVotes">
-                        Reset round
+                        @L["Reset round"]
                     </MudButton>
                 </div>
 
                 @if (ModeratorOnly())
                 {
                     <MudAlert Severity="Severity.Info" Variant="Variant.Outlined" Class="moderator-note">
-                        A moderator can reveal or reset the room's votes.
+                        @L["A moderator can reveal or reset the room's votes."]
                     </MudAlert>
                 }
                 else if (!HasRoomModerator())
                 {
                     <MudAlert Severity="Severity.Info" Variant="Variant.Outlined" Class="moderator-note">
-                        No moderator is in this room. Any participant can reveal or reset the votes.
+                        @L["No moderator is in this room. Any participant can reveal or reset the votes."]
                     </MudAlert>
                 }
             </MudPaper>
@@ -365,7 +366,7 @@ else
         }
 
         lastProcessedInviteCode = code;
-        inviteError = "This room link is invalid or the room is no longer available. Ask the room host for a new link.";
+        inviteError = L["This room link is invalid or the room is no longer available. Ask the room host for a new link."].Value;
     }
 
     private string? GetCurrentRoomCode() =>
@@ -383,11 +384,11 @@ else
         try
         {
             await JSRuntime.InvokeVoidAsync("navigator.clipboard.writeText", inviteUrl);
-            inviteLinkStatus = "Invite link copied.";
+            inviteLinkStatus = L["Invite link copied."].Value;
         }
         catch (JSException)
         {
-            inviteLinkStatus = "Could not copy the invite link. Copy this URL from your browser: " + inviteUrl;
+            inviteLinkStatus = L["Could not copy the invite link. Copy this URL from your browser: {0}", inviteUrl].Value;
         }
     }
 
@@ -458,10 +459,10 @@ else
             string.IsNullOrWhiteSpace(user.Vote));
 
     private string VoteProgressLabel => EligibleVoterCount == 0
-        ? "No voters yet"
+        ? L["No voters yet"].Value
         : PendingVoteCount == 0
-            ? "All votes in"
-            : $"{PendingVoteCount} vote{(PendingVoteCount == 1 ? "" : "s")} waiting";
+            ? L["All votes in"].Value
+            : L["{0} votes waiting", PendingVoteCount].Value;
 
     private string VoteProgressClass => EligibleVoterCount == 0
         ? "vote-progress vote-progress-empty"

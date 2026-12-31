@@ -1,4 +1,5 @@
 @inject IHubService _hubService
+@inject IStringLocalizer<AppStrings> L
 @inherits LayoutComponentBase
 @implements IDisposable
 
@@ -17,7 +18,7 @@
                 </MudAvatar>
                 <div class="brand-copy">
                     <MudText Typo="Typo.subtitle1" Class="brand-name">Poker Planning</MudText>
-                    <MudText Typo="Typo.caption" Class="brand-caption">TEAM ESTIMATION</MudText>
+                    <MudText Typo="Typo.caption" Class="brand-caption">@L["TEAM ESTIMATION"]</MudText>
                 </div>
 
                 <MudSpacer />
@@ -27,9 +28,9 @@
                                Color="Color.Default"
                                Class="header-action"
                                StartIcon="@Icons.Material.Filled.MeetingRoom"
-                               aria-label="Open rooms"
+                               aria-label="@L["Open rooms"]"
                                OnClick="@DrawerToggle">
-                        <span class="header-action-label">Rooms</span>
+                        <span class="header-action-label">@L["Rooms"]</span>
                     </MudButton>
                     <MudButton Variant="Variant.Text"
                                Color="Color.Default"
@@ -38,7 +39,7 @@
                         <MudAvatar Size="Size.Small" Color="Color.Primary" Class="user-avatar">@UserInitials</MudAvatar>
                         <span class="header-user-copy">
                             <span class="header-user-name">@_hubService.CurrentUser?.Name</span>
-                            <span class="header-user-role">@_hubService.CurrentUser?.Role</span>
+                            <span class="header-user-role">@L[AppStrings.RoleKey(_hubService.CurrentUser?.Role ?? Role.Observer)]</span>
                         </span>
                         <MudIcon Icon="@Icons.Material.Filled.ExpandMore" Size="Size.Small" />
                     </MudButton>
@@ -69,12 +70,15 @@
                 @Body
             </MudContainer>
             <footer class="app-footer">
-                <span>Make every estimate a team decision.</span>
+                <span class="app-footer-tagline">@L["Make every estimate a team decision."]</span>
+                <div class="footer-language-selector">
+                    <LanguageSelector />
+                </div>
                 <a href="https://github.com/jbridenthal/PokerPlanning"
                    target="_blank"
                    rel="noopener noreferrer">
                     <MudIcon Icon="@Icons.Custom.Brands.GitHub" Size="Size.Small" />
-                    <span>View on GitHub</span>
+                    <span>@L["View on GitHub"]</span>
                 </a>
             </footer>
         </MudMainContent>
@@ -84,7 +88,22 @@
 @code {
     private bool _roomDrawerOpen;
     private bool _userDrawerOpen;
-    private static readonly string[] AppFontFamily = ["Noto Sans", "Segoe UI", "sans-serif"];
+    private static readonly string[] AppFontFamily =
+    [
+        "Noto Sans",
+        "Noto Nastaliq Urdu",
+        "Noto Sans Arabic",
+        "Noto Sans Bengali",
+        "Noto Sans Devanagari",
+        "Noto Sans Gujarati",
+        "Noto Sans Gurmukhi",
+        "Noto Sans Kannada",
+        "Noto Sans Malayalam",
+        "Noto Sans Tamil",
+        "Noto Sans Telugu",
+        "Segoe UI",
+        "sans-serif"
+    ];
 
     private readonly MudTheme MyCustomTheme = new()
     {

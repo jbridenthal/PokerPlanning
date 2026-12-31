@@ -1,8 +1,10 @@
+﻿@inject IStringLocalizer<AppStrings> L
+
 <div class="participants-list">
     <div class="panel-heading">
         <div>
-            <MudText Class="eyebrow">IN THIS ROOM</MudText>
-            <MudText Typo="Typo.h6" Class="panel-title">Participants</MudText>
+            <MudText Class="eyebrow">@L["IN THIS ROOM"]</MudText>
+            <MudText Typo="Typo.h6" Class="panel-title">@L["Participants"]</MudText>
         </div>
         <MudChip T="string" Size="Size.Small" Class="participant-count">
             @Users.Values.Count(x => x.Room == Room)
@@ -10,8 +12,8 @@
     </div>
 
     <div class="participant-columns">
-        <span>TEAM MEMBER</span>
-        <span>ESTIMATE</span>
+        <span>@L["TEAM MEMBER"]</span>
+        <span>@L["ESTIMATE"]</span>
     </div>
 
     @foreach (Role item in Enum.GetValues(typeof(Role)))
@@ -21,7 +23,7 @@
         {
             <section class="role-group">
                 <div class="role-heading">
-                    <MudText Class="role-name">@item</MudText>
+                    <MudText Class="role-name">@L[AppStrings.RoleKey(item)]</MudText>
                     <span class="role-count">@roleUsers.Count</span>
                 </div>
 
@@ -35,7 +37,7 @@
                         <div class="participant-vote">
                             @if (item is Role.Observer or Role.Moderator)
                             {
-                                <span class="participant-role-label">@item</span>
+                                <span class="participant-role-label">@L[AppStrings.RoleKey(item)]</span>
                             }
                             else if (ShowVotes)
                             {
@@ -45,14 +47,14 @@
                             {
                                 <span class="vote-status vote-status-cast">
                                     <MudIcon Icon="@Icons.Material.Filled.Check" Size="Size.Small" />
-                                    Voted
+                                    @L["Voted"]
                                 </span>
                             }
                             else
                             {
                                 <span class="vote-status">
                                     <MudIcon Icon="@Icons.Material.Filled.MoreHoriz" Size="Size.Small" />
-                                    Thinking
+                                    @L["Thinking"]
                                 </span>
                             }
                         </div>
@@ -65,7 +67,7 @@
     @if (!Users.Values.Any(x => x.Room == Room))
     {
         <div class="participants-empty">
-            <MudText Class="panel-description">Waiting for teammates to join.</MudText>
+            <MudText Class="panel-description">@L["Waiting for teammates to join."]</MudText>
         </div>
     }
 </div>

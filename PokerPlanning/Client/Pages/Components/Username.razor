@@ -1,12 +1,14 @@
-﻿<div class="connect-form">
+﻿@inject IStringLocalizer<AppStrings> L
+
+<div class="connect-form">
     <MudTextField T="string"
                   Value="@UserName"
                   ValueChanged="@UserNameChanged"
                   Immediate="true"
                   Required="true"
-                  RequiredError="Name is required!"
+                  RequiredError="@L["Name is required!"]"
                   MaxLength="32"
-                  Label="Your name"
+                  Label="@L["Your name"]"
                   Variant="Variant.Outlined"
                   Adornment="Adornment.Start"
                   AdornmentIcon="@Icons.Material.Filled.PersonOutline"
@@ -15,13 +17,13 @@
     <MudSelect T="Role"
                Value="@SelectedRole"
                ValueChanged="@SelectedRoleChanged"
-               Label="Your role"
+               Label="@L["Your role"]"
                Variant="Variant.Outlined"
                AnchorOrigin="Origin.BottomCenter"
                Class="connect-field">
         @foreach (Role item in Enum.GetValues<Role>())
         {
-            <MudSelectItem Value="@item">@item</MudSelectItem>
+            <MudSelectItem Value="@item">@L[AppStrings.RoleKey(item)]</MudSelectItem>
         }
     </MudSelect>
     <MudButton Variant="Variant.Filled"
@@ -30,7 +32,7 @@
                OnClick="@(() => OnConnectCallBack.InvokeAsync())"
                Disabled="@IsConnectDisabled"
                Class="connect-button">
-        Join planning
+        @L["Join planning"]
     </MudButton>
 </div>
 
