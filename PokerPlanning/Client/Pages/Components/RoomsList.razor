@@ -52,7 +52,7 @@
                         </span>
                         <span class="room-card-copy">
                             <span class="room-card-name">@room</span>
-                            <span class="room-card-meta">@L["{0} participants", Rooms[room].Count]</span>
+                            <span class="room-card-meta">@L["{0} participants", Rooms[room]]</span>
                         </span>
                         @if (room == CurrentRoom)
                         {
@@ -90,7 +90,7 @@
     [Parameter]
     public EventCallback OnRoomSelected { get; set; }
 
-    private Dictionary<string, List<string>> Rooms { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+    private Dictionary<string, int> Rooms { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 
     private string CurrentRoom { get; set; } = string.Empty;
 
@@ -134,7 +134,7 @@
         _ = InvokeAsync(StateHasChanged);
     }
 
-    private void RoomsUpdated(object sender, Dictionary<string, List<string>> rooms)
+    private void RoomsUpdated(object sender, Dictionary<string, int> rooms)
     {
         Rooms = rooms;
         _ = InvokeAsync(StateHasChanged);

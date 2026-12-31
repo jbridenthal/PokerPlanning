@@ -314,10 +314,15 @@ else
 
     private void UsersUpdated(object sender, Dictionary<string, User> hubUsers)
     {
+        var previousRoom = GetConnectedRoom();
         Users = hubUsers;
         if (Users.TryGetValue(userId, out var current))
         {
             role = current.Role;
+            if (!string.Equals(previousRoom, current.Room, StringComparison.OrdinalIgnoreCase))
+            {
+                showVotes = false;
+            }
         }
     }
 
@@ -413,7 +418,9 @@ else
             return Variant.Filled;
         }
 
-        return user?.Vote == vote ? Variant.Filled : Variant.Outlined;
+        return _hubService.CurrentUser.Vote == vote || user?.Vote == vote
+            ? Variant.Filled
+            : Variant.Outlined;
     }
 
     private string GetVoteClass(string vote) =>
@@ -432,7 +439,8 @@ else
             return true;
         }
 
-        return user.Role is Role.Observer or Role.Moderator || string.IsNullOrWhiteSpace(user.Vote);
+        return user.Role is Role.Observer or Role.Moderator ||
+            string.IsNullOrWhiteSpace(_hubService.CurrentUser.Vote);
     }
 
     private bool IsConnected => _hubService.IsConnected;
@@ -461,7 +469,7 @@ else
         Users.Values.Count(user =>
             user.Room == GetConnectedRoom() &&
             user.Role is Role.Dev or Role.QA &&
-            string.IsNullOrWhiteSpace(user.Vote));
+            !user.HasVoted);
 
     private string VoteProgressLabel => EligibleVoterCount == 0
         ? L["No voters yet"].Value

@@ -4,7 +4,7 @@
     {
         public delegate void UserUpdated(object sender, User user);
         public delegate void UsersUpdated(object sender, Dictionary<string, User> users);
-        public delegate void RoomsUpdated(object sender, Dictionary<string, List<string>> rooms);
+        public delegate void RoomsUpdated(object sender, Dictionary<string, int> rooms);
         public delegate void ShowVotesUpdated(object sender);
         public delegate void ClearVotesUpdated(object sender);
         public delegate void UserIDUpdated(object sender, string id);
@@ -28,7 +28,7 @@
         private void UpdateUserLogout() => OnUserLogOut.Invoke(this);
 
         public User CurrentUser { get; set; } = new();
-        public Dictionary<string, List<string>> Rooms { get; private set; } = new(StringComparer.OrdinalIgnoreCase);
+        public Dictionary<string, int> Rooms { get; private set; } = new(StringComparer.OrdinalIgnoreCase);
         public Dictionary<string, string> RoomCodes { get; private set; } = new(StringComparer.OrdinalIgnoreCase);
         public Dictionary<string, string[]> RoomVoteOptionsByName { get; private set; } = new(StringComparer.OrdinalIgnoreCase);
 
@@ -99,10 +99,21 @@
                     CurrentUser.Name = currentUser.Name;
                     CurrentUser.Role = currentUser.Role;
                     CurrentUser.Room = currentUser.Room;
-                    CurrentUser.Vote = currentUser.Vote;
+                    CurrentUser.HasVoted = currentUser.HasVoted;
+                    if (currentUser.Vote is not null || !currentUser.HasVoted)
+                    {
+                        CurrentUser.Vote = currentUser.Vote;
+                    }
                 }
 
                 UpdateUsers();
+                NotifyStateChanged();
+            });
+
+            hubConnection.On<string?>("ReceiveOwnVote", (vote) =>
+            {
+                CurrentUser.Vote = vote;
+                CurrentUser.HasVoted = !string.IsNullOrWhiteSpace(vote);
                 NotifyStateChanged();
             });
 
@@ -113,29 +124,30 @@
                 NotifyStateChanged();
             });
 
+            hubConnection.On("ClearVotes", () =>
+            {
+                CurrentUser.Vote = null;
+                CurrentUser.HasVoted = false;
+                UpdateClearVotes();
+                NotifyStateChanged();
+            });
 
-            hubConnection.On<Dictionary<string, List<string>>>("RecieveRooms", (rooms) =>
+            hubConnection.On<Dictionary<string, int>>("RecieveRooms", (rooms) =>
             {
                 Rooms = rooms;
                 UpdateRooms();
                 NotifyStateChanged();
             });
 
-            hubConnection.On<Dictionary<string, string>>("RecieveRoomCodes", (roomCodes) =>
+            hubConnection.On<string, string>("RecieveRoomCode", (room, code) =>
             {
-                RoomCodes = roomCodes;
+                RoomCodes[room] = code;
                 NotifyStateChanged();
             });
 
-            hubConnection.On<Dictionary<string, string[]>>("RecieveRoomVoteOptions", (roomVoteOptions) =>
+            hubConnection.On<string, string[]>("RecieveRoomVoteOptions", (room, options) =>
             {
-                RoomVoteOptionsByName = roomVoteOptions;
-                NotifyStateChanged();
-            });
-
-            hubConnection.On("ClearVotes", () =>
-            {
-                UpdateClearVotes();
+                RoomVoteOptionsByName[room] = options;
                 NotifyStateChanged();
             });
 
@@ -154,6 +166,8 @@
             if (hubConnection != null)
             {
                 await hubConnection.SendAsync("SendVote", vote);
+                CurrentUser.Vote = vote;
+                CurrentUser.HasVoted = true;
                 NotifyStateChanged();
             }
         }

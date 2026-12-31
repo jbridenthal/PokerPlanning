@@ -3,7 +3,7 @@
     public interface IHubService
     {
         User CurrentUser { get; set; }
-        Dictionary<string, List<string>> Rooms { get; }
+        Dictionary<string, int> Rooms { get; }
         Dictionary<string, string> RoomCodes { get; }
         bool IsConnected { get; }
         Dictionary<string, string[]> RoomVoteOptionsByName { get; }

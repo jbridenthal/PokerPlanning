@@ -43,7 +43,7 @@
                             {
                                 <span class="revealed-vote">@(string.IsNullOrWhiteSpace(user.Vote) ? "—" : user.Vote)</span>
                             }
-                            else if (!string.IsNullOrWhiteSpace(user.Vote))
+                            else if (user.HasVoted)
                             {
                                 <span class="vote-status vote-status-cast">
                                     <MudIcon Icon="@Icons.Material.Filled.Check" Size="Size.Small" />
